@@ -47,9 +47,7 @@ export default {
         // Diseño 5 · Ruta
         bricolage: ['"Bricolage Grotesque Variable"', 'system-ui', 'sans-serif'],
         instrument: ['"Instrument Sans Variable"', 'system-ui', 'sans-serif'],
-        // Diseño 6 · Vitrina
-        rubik: ['"Rubik Variable"', 'system-ui', 'sans-serif'],
-        merienda: ['"Merienda Variable"', 'cursive'],
+        // Diseño 6 · Vitrina: Host Grotesk, en src/designs/d6/styles.css
       },
     },
   },

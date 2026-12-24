@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react'
-import { officeHours, vitrina, links, whatsappFab } from '../../../data/content.js'
-import { img } from '../../../data/assets.js'
-import Img from '../../../shared/Img.jsx'
+import { links, officeHours, vitrina, whatsappFab } from '../../../data/content.js'
 import { WhatsAppIcon } from '../../../shared/icons.jsx'
 import { external } from './ui.jsx'
 
@@ -12,8 +10,7 @@ function isOpen(now = new Date()) {
   return days.includes(local.getDay()) && local.getHours() >= from && local.getHours() < to
 }
 
-/** Botón de WhatsApp con la mascota asomada. El rótulo queda abierto solo si cabe
-    en el margen de la página; si no, sale al apuntar o enfocar. */
+/** Botón de WhatsApp. El rótulo sale al apuntar o enfocar. */
 export default function Fab() {
   const [open, setOpen] = useState(isOpen)
   useEffect(() => {
@@ -22,19 +19,14 @@ export default function Fab() {
   }, [])
 
   return (
-    <a href={links.whatsappVentas} {...external} aria-label={whatsappFab.label} className="d6-fab cc-fab group fixed bottom-3 right-3 z-40 flex items-center lg:bottom-6 lg:right-6">
-      <span className="d6-fab-label mr-[-30px] hidden rounded-l-full bg-superficie-clara py-2 pl-6 pr-11 leading-tight text-cafe-950 shadow-[0_12px_30px_-10px_rgb(var(--cafe-950)/0.5)] ring-1 ring-cafe-200 lg:block">
-        <span className="flex items-center gap-1.5 text-[0.8125rem] text-cafe-600">
-          <span className={`h-2 w-2 rounded-full ${open ? 'bg-hoja-600' : 'bg-cafe-300'}`} />
-          {open ? vitrina.fab.open : vitrina.fab.closed}
-        </span>
+    <a href={links.whatsappVentas} {...external} aria-label={whatsappFab.label} className="d6-fab cc-fab fixed bottom-3 right-3 z-40 lg:bottom-6 lg:right-6">
+      <span className="d6-fab-label">
+        <span className="block text-[0.875rem] text-cafe-600">{open ? vitrina.fab.open : vitrina.fab.closed}</span>
         <span className="block font-semibold">{vitrina.fab.cta}</span>
       </span>
-      <span className="relative">
-        <Img asset={img.mascotFace} alt="" className="absolute -top-[34px] left-1/2 hidden h-auto w-[50px] max-w-none -translate-x-1/2 transition-transform duration-300 ease-out group-hover:-translate-y-1.5 motion-reduce:transition-none lg:block" />
-        <span className="relative grid h-[54px] w-[54px] place-items-center rounded-full bg-wa text-wa-texto ring-[3px] ring-superficie-clara transition-colors group-hover:bg-wa-hover lg:h-[60px] lg:w-[60px]">
-          <WhatsAppIcon aria-hidden="true" className="h-7 w-7" />
-        </span>
+      <span className="relative grid h-[56px] w-[56px] place-items-center rounded-[18px] bg-wa text-wa-texto transition-colors lg:h-[60px] lg:w-[60px]">
+        <WhatsAppIcon aria-hidden="true" className="h-7 w-7" />
+        {open ? <span className="absolute -right-1 -top-1 h-4 w-4 rounded-full border-[3px] border-fondo-vitrina bg-hoja-500" /> : null}
       </span>
     </a>
   )

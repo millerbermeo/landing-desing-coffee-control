@@ -53,7 +53,7 @@ export const DESIGNS = [
   {
     id: 6,
     name: 'Vitrina',
-    tagline: 'Comercial y directo: módulos, pestañas y planes a la mano',
+    tagline: 'El producto en vivo: un lote recorre el sistema',
     bg: 'rgb(var(--fondo-vitrina))',
     curtain: 'rgb(var(--pergamino-400))',
     load: () => import('./d6/index.jsx'),

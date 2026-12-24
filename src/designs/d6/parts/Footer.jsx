@@ -19,7 +19,7 @@ export default function Footer() {
     <footer className="pb-28 pt-16 lg:pb-14">
       <Container>
         <div className="-mx-5 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:px-0">
-          <Img asset={img.mascotTimeline} className="mx-auto h-auto w-[720px] max-w-none sm:w-full sm:max-w-[1000px]" />
+          <Img data-timeline asset={img.mascotTimeline} className="mx-auto h-auto w-[720px] max-w-none sm:w-full sm:max-w-[1100px]" />
         </div>
         <div className="mt-14 grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.2fr]">
           <div className="sm:col-span-2 lg:col-span-1">

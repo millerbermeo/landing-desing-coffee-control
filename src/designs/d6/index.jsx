@@ -1,25 +1,26 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// DISEÑO 6 · VITRINA — comercial y directo
-// Toma la estructura de mascontrol.com.co (la marca hermana) y la lleva a los
-// cafés y la miel de Coffee Control: pestañas colgantes, mascota con globo,
-// "¿Te llamamos?", módulos con letrero, pestañas y bandas de color.
+// DISEÑO 6 · VITRINA — el producto en vivo
+// Parte de las ideas de mascontrol.com.co, la marca hermana (mascota, módulos,
+// "¿Te llamamos?"), con un lenguaje propio: en vez de describir el sistema, lo
+// enseña funcionando. Un lote de ejemplo recorre la página de la báscula al pago.
 //
-//   motion.js          todas las animaciones
-//   Home.jsx           vista Inicio
-//   Contact.jsx        vista Contacto
-//   parts/Header.jsx   pestañas de arriba, menú y menú móvil
-//   parts/CallMe.jsx   formulario "¿Te llamamos?" (sale por WhatsApp)
-//   parts/Tabs.jsx     "Tu comercializadora inteligente"
-//   parts/Pricing.jsx  planes y tabla comparativa
-//   parts/Footer.jsx   pie
-//   parts/Fab.jsx      botón flotante de WhatsApp
-//   parts/ui.jsx       botones, titulares, letreros, notas, ondas
+//   motion.js           todas las animaciones
+//   Home.jsx            vista Inicio
+//   Contact.jsx         vista Contacto
+//   parts/Header.jsx    menú con marca deslizante, avance de lectura, menú móvil
+//   parts/Console.jsx   pantalla de la portada, con movimientos que van entrando
+//   parts/Modules.jsx   los seis módulos: recorrido automático o carrusel
+//   parts/Panels.jsx    fotos que se abren
+//   parts/Lot.jsx       el recorrido del lote, fijo mientras se baja
+//   parts/Pricing.jsx   buscador de plan, tarjetas y tabla comparativa
+//   parts/CallMe.jsx    formulario "¿Te llamamos?" (sale por WhatsApp)
+//   parts/Footer.jsx    pie
+//   parts/Fab.jsx       botón flotante de WhatsApp
+//   parts/ui.jsx        botones, cifras, marco de pantalla
 //
-// Los rótulos propios están en `vitrina`, dentro de src/data/content.js.
+// Los rótulos y los datos de ejemplo están en `vitrina`, dentro de src/data/content.js.
 // ─────────────────────────────────────────────────────────────────────────────
-import '@fontsource-variable/rubik/wght.css'
-import '@fontsource-variable/rubik/wght-italic.css'
-import '@fontsource-variable/merienda/wght.css'
+import '@fontsource-variable/host-grotesk/wght.css'
 import './styles.css'
 
 import { referencePrices } from '../../data/content.js'
@@ -54,7 +55,7 @@ function PriceTape() {
 export default function Design({ page }) {
   const root = useDesignMotion(setup)
   return (
-    <div ref={root} className="d6 relative min-h-screen font-rubik">
+    <div ref={root} className="d6 relative min-h-screen">
       <button
         type="button"
         onClick={() => document.getElementById(MAIN_ID)?.focus()}

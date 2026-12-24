@@ -1,100 +1,167 @@
-import { ScrollTrigger, gsap } from '../../motion/engine.js'
+import { ScrollTrigger, gsap, riseLines } from '../../motion/engine.js'
+import { format } from './parts/ui.jsx'
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Movimiento de "Vitrina": alegre y corto. La mascota sale del disco de miel, el
-// globo salta, los letreros se cuelgan torcidos y la brocha subraya. Nada fija
-// la pantalla: quien viene a comparar planes baja a su ritmo.
+// Movimiento de "Vitrina": el de un sistema que trabaja. Las cifras cuentan, los
+// granos caen y llenan la gráfica. La escena fija es una sola:
+// el recorrido del lote. Lo que depende de elegir (módulos, paneles, planes) son
+// transiciones CSS en styles.css.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export default function setup({ $, $$, mode, hover, delay, on }) {
+export default function setup({ $, $$, mode, delay, hover, on }) {
   if (mode === 'off') return undefined
   const full = mode === 'full'
-  const cleanups = []
+  const finals = new Map() // cifra → texto final, para dejarla como estaba
+
+  const count = (el, vars = {}) => {
+    const to = Number(el.dataset.num)
+    const decimals = Number(el.dataset.decimals)
+    if (!finals.has(el)) finals.set(el, el.textContent)
+    const n = { v: 0 }
+    return gsap.to(n, {
+      v: to,
+      duration: 1.1,
+      ease: 'power3.out',
+      ...vars,
+      onStart: () => (el.textContent = format(0, decimals)),
+      onUpdate: () => (el.textContent = format(n.v, decimals)),
+    })
+  }
+  const inside = (box, selector) => [...box.querySelectorAll(selector)]
+
+  // ── Cabecera ───────────────────────────────────────────────────────────────
+  const header = $('[data-header]')
+  const paint = (self) => (header.dataset.solid = self.scroll() > 24)
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: paint, onRefresh: paint })
+  gsap.fromTo($('[data-progress]'), { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } })
 
   // ── Entrada ────────────────────────────────────────────────────────────────
-  const intro = gsap.timeline({ delay })
-  intro
-    .from($$('[data-hero]'), { opacity: 0, y: 26, stagger: 0.07 }, 0)
-    .from($$('[data-hero-disc]'), { scale: 0, duration: 0.8, ease: 'back.out(1.4)' }, 0.1)
-    .from($$('[data-hero-art]'), { opacity: 0, yPercent: 14, duration: 0.8 }, 0.25)
-  const points = $$('[data-hero-point]')
-  if (points.length) intro.from(points, { opacity: 0, y: 18, stagger: 0.06, duration: 0.5 }, 0.3)
-  const bubble = $('[data-hero-bubble]')
-  if (bubble) intro.from(bubble, { scale: 0, transformOrigin: '38% 115%', duration: 0.55, ease: 'back.out(1.8)' }, 0.75)
+  riseLines($('[data-hero-title]'), { scroll: false, delay: delay + 0.05 })
+  gsap.from($$('[data-hero]'), { opacity: 0, y: 24, stagger: 0.08, delay: delay + 0.25 })
+  const art = $('[data-hero-art]')
+  if (art) gsap.from(art, { yPercent: 100, duration: 0.9, delay: delay + 0.4 })
+
+  const win = $('[data-hero-window]')
+  if (win) {
+    const at = delay + 0.6
+    gsap.from(win, { opacity: 0, y: full ? 120 : 50, duration: 1, delay: delay + 0.35 })
+    inside(win, '[data-num]').forEach((el) => count(el, { delay: at }))
+    gsap.from(inside(win, '[data-row]'), { scaleX: 0, duration: 1, delay: at + 0.3 })
+    gsap.from(inside(win, '[data-paid]'), { scale: 0, ease: 'back.out(2)', duration: 0.5, delay: at + 1.3 })
+
+    // Los granos caen y llenan la semana, columna por columna
+    const heaps = inside(win, '.d6-heap').map((heap) => inside(heap, '[data-bean]'))
+    const chart = $('[data-beans]')
+    gsap.set(heaps.flat(), { opacity: 0 })
+    ScrollTrigger.create({
+      trigger: chart,
+      start: 'top bottom',
+      once: true,
+      onEnter: (self) => {
+        const wait = self.scroll() < 40 ? at : 0
+        // Recortada mientras caen, para que no pasen por encima de las cifras
+        gsap.set(chart, { clipPath: 'inset(-14px -8px 0px)' })
+        gsap.set(chart, { clearProps: 'clipPath', delay: wait + 2.4 })
+        heaps.forEach((beans, i) => {
+          const drop = { delay: wait + i * 0.09, stagger: 0.022 }
+          gsap.set(beans, { opacity: 1, ...drop })
+          gsap.fromTo(beans, { y: -260, rotation: (k) => (k % 2 ? 160 : -160) }, { y: 0, rotation: 0, duration: 0.55, ease: 'power2.in', ...drop, clearProps: 'transform' })
+        })
+      },
+    })
+
+    gsap.to($('[data-hero-bean]'), { rotation: 14, yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.d6-hero', start: 'top top', end: 'bottom top', scrub: 0.6 } })
+
+    // El celular va por delante: sube más rápido y sigue un poco al puntero
+    const phone = $('[data-hero-phone]')
+    if (full && phone) {
+      gsap.fromTo(phone, { opacity: 0, x: 80, rotation: 8 }, { opacity: 1, x: 0, rotation: 0, duration: 1.1, delay: at })
+      gsap.fromTo(phone, { y: 70 }, { y: -30, ease: 'none', scrollTrigger: { trigger: '.d6-hero', start: 'top top', end: 'bottom 60%', scrub: 0.5 } })
+      if (hover) {
+        const body = phone.firstElementChild
+        const x = gsap.quickTo(body, 'x', { duration: 0.8 })
+        const y = gsap.quickTo(body, 'y', { duration: 0.8 })
+        on($('.d6-hero'), 'pointermove', (e) => {
+          x((e.clientX / window.innerWidth - 0.5) * -22)
+          y((e.clientY / window.innerHeight - 0.5) * -16)
+        })
+      }
+    }
+  }
 
   // ── Revelados ──────────────────────────────────────────────────────────────
+  $$('[data-rise]').forEach((el) => riseLines(el))
+
   // Solo opacidad (revealBatch usa visibility): así se llega con el teclado a lo
   // que aún no se ha revelado.
   const reveals = $$('[data-reveal]')
   if (reveals.length) {
-    gsap.set(reveals, { opacity: 0, y: 34 })
+    gsap.set(reveals, { opacity: 0, y: 36 })
     ScrollTrigger.batch(reveals, {
-      start: 'top 88%',
+      start: 'top 90%',
       once: true,
-      onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, stagger: 0.08, overwrite: true, clearProps: 'transform' }),
+      onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, stagger: 0.09, overwrite: true, clearProps: 'transform,opacity' }),
     })
   }
 
-  $$('[data-stroke]').forEach((el) =>
-    gsap.fromTo(
-      el,
-      { '--trazo': 0 },
-      {
-        '--trazo': 1,
-        duration: 0.7,
-        ease: 'power2.inOut',
-        delay: el.closest('[data-hero]') ? delay + 0.5 : 0.35,
-        scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-      },
-    ),
-  )
+  const stat = $('#futuro [data-num]')
+  if (stat) count(stat, { scrollTrigger: { trigger: stat, start: 'top 90%', once: true } })
 
-  $$('[data-sign]').forEach((el) =>
-    gsap.from(el, { rotation: -14, scale: 0.8, duration: 0.7, delay: 0.15, ease: 'back.out(2.2)', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }),
-  )
+  const pop = $('[data-pop]')
+  if (pop) gsap.from(pop, { yPercent: 105, duration: 0.9, ease: 'back.out(1.2)', scrollTrigger: { trigger: pop.parentElement, start: 'top 80%', once: true } })
 
-  $$('[data-pop]').forEach((el) =>
-    gsap.from(el, { opacity: 0, y: full ? 90 : 40, scale: 0.92, transformOrigin: '50% 100%', duration: 0.8, scrollTrigger: { trigger: el, start: 'top 85%', once: true } }),
-  )
+  const film = $('[data-film]')
+  if (film) gsap.fromTo(film, { clipPath: 'inset(14% 12% 14% 12% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 24px)', ease: 'none', scrollTrigger: { trigger: film, start: 'top 90%', end: 'top 35%', scrub: 0.4 } })
 
-  $$('[data-bar]').forEach((el) =>
-    gsap.from(el, { scaleX: 0, duration: 0.9, delay: 0.25, ease: 'power2.inOut', scrollTrigger: { trigger: el, start: 'top 92%', once: true } }),
-  )
+  const inner = $('[data-inside]')
+  if (inner && full) gsap.fromTo(inner, { scale: 0.88, transformOrigin: '50% 0%' }, { scale: 1, ease: 'none', scrollTrigger: { trigger: inner, start: 'top 95%', end: 'top 35%', scrub: 0.4 } })
 
-  $$('[data-count]').forEach((el) => {
-    const to = Number(el.dataset.count)
-    const n = { v: 0 }
-    const paint = () => {
-      el.textContent = Math.round(n.v)
+  const drift = $('[data-drift]')
+  if (drift) gsap.fromTo(drift, { y: full ? 90 : 24 }, { y: full ? -50 : -12, ease: 'none', scrollTrigger: { trigger: drift.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.5 } })
+
+  const timeline = $('[data-timeline]')
+  if (timeline) gsap.fromTo(timeline, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'power2.inOut', scrollTrigger: { trigger: timeline, start: 'top 92%', once: true } })
+
+  // ── El recorrido del lote ──────────────────────────────────────────────────
+  const steps = $$('[data-lot-step]')
+  const play = (step) => {
+    inside(step, '[data-num]').forEach((el) => count(el, { overwrite: true }))
+    const from = (selector, a, b) => {
+      const targets = inside(step, selector)
+      if (targets.length) gsap.fromTo(targets, a, { ...b, overwrite: true })
     }
-    gsap.to(n, { v: to, duration: 1, ease: 'power2.out', onUpdate: paint, scrollTrigger: { trigger: el, start: 'top 95%', once: true, onEnter: paint } })
-    cleanups.push(() => {
-      el.textContent = to
-    })
-  })
-
-  if (full) {
-    $$('[data-waves]').forEach((el) =>
-      gsap.fromTo(el, { xPercent: -3 }, { xPercent: 3, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.5 } }),
-    )
+    from('[data-cell]', { opacity: 0, y: -26 }, { opacity: 1, y: 0, stagger: 0.03, duration: 0.45 })
+    from('[data-row]', { scaleX: 0 }, { scaleX: 1, stagger: 0.07, duration: 0.8 })
+    from('[data-arc]', { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 1.1 })
   }
 
-  // ── La mascota y su globo siguen un poco al cursor ─────────────────────────
-  const layers = $$('[data-depth]')
-  if (full && hover && layers.length) {
-    const moves = layers.map((el) => ({
-      depth: Number(el.dataset.depth),
-      x: gsap.quickTo(el, 'x', { duration: 0.8 }),
-      rot: gsap.quickTo(el, 'rotation', { duration: 0.8 }),
-    }))
-    on($('#inicio'), 'pointermove', (e) => {
-      const k = e.clientX / window.innerWidth - 0.5
-      moves.forEach(({ depth, x, rot }) => {
-        x(k * -depth * 2)
-        rot(k * depth * 0.12)
-      })
+  if (full && steps.length) {
+    let current = -1
+    const show = (i) => {
+      if (i === current) return
+      steps.forEach((s, k) => (s.dataset.active = k === i))
+      current = i
+      play(steps[i])
+    }
+    gsap.fromTo($$('[data-lot-fill]'), { scaleY: 0 }, { scaleY: 1, ease: 'none', duration: 1, stagger: 1, scrollTrigger: { trigger: '.d6-lot', start: 'top top', end: 'bottom bottom', scrub: 0.3 } })
+    ScrollTrigger.create({
+      trigger: '.d6-lot',
+      start: 'top 40%',
+      end: 'bottom bottom',
+      onEnter: () => show(0),
+      onUpdate: () => {
+        const box = $('.d6-lot').getBoundingClientRect()
+        const progress = -box.top / (box.height - window.innerHeight)
+        show(gsap.utils.clamp(0, steps.length - 1, Math.floor(progress * steps.length)))
+      },
     })
+  } else {
+    steps.forEach((step) => ScrollTrigger.create({ trigger: step.querySelector('.d6-lot-screen'), start: 'top 75%', once: true, onEnter: () => play(step) }))
   }
 
-  return () => cleanups.forEach((fn) => fn())
+  return () => {
+    finals.forEach((text, el) => (el.textContent = text))
+    steps.forEach((s, k) => (s.dataset.active = k === 0))
+    delete header.dataset.solid
+  }
 }

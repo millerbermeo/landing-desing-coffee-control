@@ -32,7 +32,7 @@ Abajo a la izquierda hay una píldora compacta con el diseño activo (por ejempl
 | 3 | **Bento** | Mosaico modular con navegación lateral, piezas que se inclinan en 3D y tablero de planes. | Gabarito + Figtree |
 | 4 | **Fique** | Inmersivo: escenas a pantalla completa con capas que siguen al cursor, recorrido horizontal y telón. | Big Shoulders Stencil + Archivo |
 | 5 | **Ruta** | Minimalista: blanco, una idea por pantalla, cursor de grano y selector de plan. | Bricolage Grotesque + Instrument Sans |
-| 6 | **Vitrina** | Comercial y directo, con la estructura de [mascontrol.com.co](https://mascontrol.com.co/): mascota con globo, «¿Te llamamos?», módulos con letrero, pestañas y planes. | Rubik + Merienda |
+| 6 | **Vitrina** | El producto en vivo: la semana contada en granos que caen, un lote que lo recorre con el scroll, módulos que avanzan solos, capturas reales del sistema y buscador de plan. Parte de ideas de [mascontrol.com.co](https://mascontrol.com.co/). | Host Grotesk |
 
 - También funciona con las teclas **1 – 6**.
 - El diseño elegido se recuerda en el navegador.
@@ -100,7 +100,7 @@ Todo está en **`src/data/content.js`**. Al cambiar algo ahí, cambia en los 6 d
 - Textos de cada sección
 - Planes: la tabla `MATRIX` tiene una fila por característica y una columna por plan (`true` incluido, `false` no incluido, o un valor como `'3'`)
 - **Precios de referencia:** en el sitio actual la cinta aparece sin valores. Agrega elementos en `referencePrices.items` (`{ label, value }`) y la cinta aparece sola en todos los diseños.
-- **Rótulos del diseño 6:** están en el bloque `vitrina`, al final del archivo. Resumen los textos generales; si cambias uno de esos, revisa también este bloque.
+- **Rótulos y datos de ejemplo del diseño 6:** están en el bloque `vitrina`, al final del archivo. Las cifras de sus pantallas son inventadas y en la página dicen «Datos de ejemplo». Las de «Así se ve por dentro» son capturas reales de la cuenta demo, en `src/designs/d6/capturas/`, con nombres, documentos y teléfonos ocultos: al renovarlas, ocúltalos también. Resumen los textos generales; si cambias uno de esos, revisa también este bloque.
 - **Horario:** además de `contact.hours` (el texto) está `officeHours` (los números), que el diseño 6 usa para saber si hay alguien atendiendo. Cámbialos juntos.
 - **«¿Te llamamos?»** (diseño 6): no hay servidor, así que abre WhatsApp con la solicitud ya escrita.
 

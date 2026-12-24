@@ -1,20 +1,16 @@
-import { FileDown, Headset, Mail, MapPin, Phone, ShoppingBag } from 'lucide-react'
-import { contact, contactPage, vitrina } from '../../data/content.js'
-import { bg, img } from '../../data/assets.js'
+import { FileDown, Mail, MapPin, Phone } from 'lucide-react'
+import { contact, contactPage } from '../../data/content.js'
+import { img } from '../../data/assets.js'
 import Img from '../../shared/Img.jsx'
 import CallMe from './parts/CallMe.jsx'
-import { Button, Container, Sign, Title, Waves, external } from './parts/ui.jsx'
-
-const SIGNS = { ventas: { Icon: ShoppingBag, tone: 'miel' }, soporte: { Icon: Headset, tone: 'cereza' } }
+import { Button, Container, external } from './parts/ui.jsx'
 
 function Row({ icon: Icon, href, out = false, children }) {
   const Tag = href ? 'a' : 'div'
   return (
-    <li>
-      <Tag {...(href ? { href, ...(out ? external : {}) } : {})} className={`flex min-h-[52px] items-center gap-3.5 text-[1.0625rem] ${href ? 'd6-link' : ''}`}>
-        <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-[12px] bg-pergamino-200 text-cafe-900">
-          <Icon size={19} strokeWidth={2.1} />
-        </span>
+    <li className="border-t border-cafe-950/10">
+      <Tag {...(href ? { href, ...(out ? external : {}) } : {})} className={`flex min-h-[64px] items-center gap-4 text-[1.0625rem] ${href ? 'd6-row' : ''}`}>
+        <Icon aria-hidden="true" size={20} strokeWidth={1.9} className="shrink-0 text-cafe-600" />
         <span className="min-w-0 [overflow-wrap:anywhere]">{children}</span>
       </Tag>
     </li>
@@ -24,62 +20,53 @@ function Row({ icon: Icon, href, out = false, children }) {
 export default function Contact() {
   return (
     <>
-      <section className="d6-hero relative isolate">
-        <span aria-hidden="true" className="d6-leaves absolute inset-0 -z-10" style={{ backgroundImage: bg(img.leavesContact) }} />
-        <Waves className="-z-10 text-pergamino-500" />
-        <Container className="grid items-end gap-x-10 gap-y-6 pt-12 sm:grid-cols-[1fr_auto] lg:pt-16">
-          <div className="pb-4 sm:pb-20 lg:pb-28">
-            <Title as="h1" data-hero text={contactPage.title} hi={contactPage.title} className="text-[2.875rem] sm:text-[4rem] lg:text-[5rem]" />
-            <p data-hero className="mt-5 max-w-[28rem] text-[1.25rem] text-cafe-800">
+      <section className="cc-oscuro overflow-clip bg-cafe-950 text-claro">
+        <Container className="grid items-end gap-x-16 gap-y-10 pt-14 lg:grid-cols-[1.2fr_1fr] lg:pt-20">
+          <div className="lg:pb-24">
+            <h1 data-hero-title className="d6-title text-[clamp(3rem,14.5vw,5rem)] !leading-[0.98] !tracking-[-0.05em] lg:text-[clamp(5rem,7.6vw,7.25rem)]">
+              {contactPage.title}
+            </h1>
+            <p data-hero className="mt-6 max-w-[28rem] text-[1.25rem] leading-snug text-claro-2">
               {contactPage.subtitle}
             </p>
-            <p data-hero className="mt-3 font-medium text-cafe-700">
+            <p data-hero className="mt-4 font-semibold">
               {contact.hours}
             </p>
           </div>
-          <div className="relative mx-auto w-[210px] sm:mx-0 sm:w-[240px] lg:mr-20 lg:w-[270px]">
-            <span aria-hidden="true" data-hero-disc className="absolute inset-x-[-12%] bottom-0 aspect-[1.12] rounded-t-full bg-pergamino-400" />
-            <div data-hero-art className="relative">
+          <div>
+            <div data-hero-art className="mx-auto -mb-4 w-[190px] lg:ml-0 lg:mr-auto lg:w-[210px]">
               <Img asset={img.mascotPhone} eager className="h-auto w-full" />
+            </div>
+            <div className="relative -mx-5 bg-superficie-oscura p-6 pb-12 sm:mx-0 sm:rounded-t-[28px] sm:p-8">
+              <CallMe />
             </div>
           </div>
         </Container>
       </section>
-      <section aria-label={vitrina.callMe.title} className="cc-oscuro relative isolate overflow-hidden bg-cafe-950 py-12 text-claro">
-        <Waves className="-z-10 text-pergamino-200" />
-        <Container className="!max-w-[1000px]">
-          <CallMe />
-        </Container>
-      </section>
-      <section className="py-20 lg:py-24">
+      <section className="py-20 lg:py-28">
         <Container>
-          <ul className="grid grid-cols-1 gap-7 lg:grid-cols-2">
-            {contactPage.cards.map((card) => {
-              const { Icon, tone } = SIGNS[card.key]
-              return (
-                <li key={card.key} data-reveal className="d6-module !items-stretch !p-6 !text-left sm:!p-10">
-                  <Sign as="h2" icon={Icon} tone={tone} className="self-start text-[1.5rem]">
-                    {card.title}
-                  </Sign>
-                  <ul className="mt-8 flex-1 space-y-2">
-                    <Row icon={MapPin}>{card.location}</Row>
-                    <Row icon={Phone} href={card.phoneHref}>
-                      {card.phoneDisplay}
-                    </Row>
-                    <Row icon={Mail} href={card.emailHref}>
-                      {card.email.split('@')[0]}@<wbr />
-                      {card.email.split('@')[1]}
-                    </Row>
-                    <Row icon={FileDown} href={card.download.href} out>
-                      {card.download.label}
-                    </Row>
-                  </ul>
-                  <Button tone="wa" href={card.cta.href} className="mt-8 w-full sm:w-auto sm:self-start">
-                    {card.cta.label}
-                  </Button>
-                </li>
-              )
-            })}
+          <ul className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            {contactPage.cards.map((card) => (
+              <li key={card.key} data-reveal className="flex flex-col rounded-[28px] bg-cafe-50 p-6 sm:p-10">
+                <h2 className="d6-title text-[2rem] sm:text-[2.5rem]">{card.title}</h2>
+                <ul className="mt-8 flex-1">
+                  <Row icon={MapPin}>{card.location}</Row>
+                  <Row icon={Phone} href={card.phoneHref}>
+                    {card.phoneDisplay}
+                  </Row>
+                  <Row icon={Mail} href={card.emailHref}>
+                    {card.email.split('@')[0]}@<wbr />
+                    {card.email.split('@')[1]}
+                  </Row>
+                  <Row icon={FileDown} href={card.download.href} out>
+                    {card.download.label}
+                  </Row>
+                </ul>
+                <Button tone="wa" href={card.cta.href} className="mt-8 sm:self-start">
+                  {card.cta.label}
+                </Button>
+              </li>
+            ))}
           </ul>
         </Container>
       </section>

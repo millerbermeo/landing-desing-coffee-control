@@ -1,5 +1,4 @@
 import { useId, useState } from 'react'
-import { Headset } from 'lucide-react'
 import { vitrina, whatsappWith } from '../../../data/content.js'
 import { WhatsAppIcon } from '../../../shared/icons.jsx'
 
@@ -27,18 +26,11 @@ export default function CallMe() {
   }
 
   return (
-    <div className="grid items-start gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]">
-      <div className="flex gap-4">
-        <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-[14px] bg-pergamino-400 text-cafe-950">
-          <Headset size={24} strokeWidth={2.2} />
-        </span>
-        <div>
-          <h2 className="text-[1.375rem] font-semibold leading-tight">{callMe.title}</h2>
-          <p className="mt-1.5 text-[0.9375rem] leading-snug text-claro-2">{callMe.body}</p>
-        </div>
-      </div>
+    <div>
+      <h2 className="text-[1.5rem] font-semibold tracking-[-0.02em]">{callMe.title}</h2>
+      <p className="mb-5 mt-1.5 text-claro-2">{callMe.body}</p>
       <form onSubmit={submit} noValidate>
-        <div className="flex flex-col gap-2 sm:flex-row sm:gap-0">
+        <div className="flex flex-col gap-2.5 sm:flex-row">
           <label htmlFor={`${id}-tel`} className="sr-only">
             {callMe.field}
           </label>
@@ -55,9 +47,9 @@ export default function CallMe() {
             }}
             aria-invalid={error}
             aria-describedby={`${id}-msg`}
-            className="h-[54px] w-full min-w-0 rounded-[12px] border-0 bg-superficie-clara px-5 text-[1.0625rem] text-cafe-950 placeholder:text-cafe-600 sm:flex-1 sm:rounded-r-none"
+            className="h-[54px] w-full min-w-0 rounded-[14px] border-0 bg-superficie-clara px-5 text-[1.0625rem] text-cafe-950 placeholder:text-cafe-600 sm:flex-1"
           />
-          <button type="submit" className="d6-btn d6-btn-wa !min-h-[54px] sm:!rounded-l-none">
+          <button type="submit" className="d6-btn d6-btn-wa !min-h-[54px]">
             <WhatsAppIcon aria-hidden="true" className="h-[18px] w-[18px]" />
             <span>{callMe.cta}</span>
           </button>
