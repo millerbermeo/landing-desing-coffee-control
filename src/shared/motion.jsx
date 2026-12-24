@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { lockSmoothScroll } from '../motion/engine.js'
 
 // Utilidades de movimiento sin dependencias. Todas respetan
 // "prefers-reduced-motion": si la persona pidió menos movimiento, el contenido
@@ -178,7 +179,9 @@ export function useLockBodyScroll(locked) {
     if (!locked) return undefined
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    const unlock = lockSmoothScroll()
     return () => {
+      unlock()
       document.body.style.overflow = previous
     }
   }, [locked])

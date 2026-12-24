@@ -4,9 +4,9 @@ import { PageLink } from '../../../app/AppContext.jsx'
 import { contact, links, loginLabel, nav, referencePrices, topbar } from '../../../data/content.js'
 import { bg, img } from '../../../data/assets.js'
 import Img from '../../../shared/Img.jsx'
-import { FacebookIcon, InstagramIcon, WhatsAppIcon } from '../../../shared/icons.jsx'
+import { CoffeeBeanIcon, FacebookIcon, InstagramIcon, WhatsAppIcon } from '../../../shared/icons.jsx'
 import { useEscape, useLockBodyScroll } from '../../../shared/motion.jsx'
-import { Container } from './ui.jsx'
+import { Container, external } from './ui.jsx'
 
 const MENU_ID = 'd1-menu'
 
@@ -15,8 +15,6 @@ export const SOCIALS = [
   { label: 'Instagram', href: links.instagram, Icon: InstagramIcon },
   { label: 'WhatsApp', href: links.whatsapp, Icon: WhatsAppIcon },
 ]
-
-const external = { target: '_blank', rel: 'noopener noreferrer' }
 
 /** Redes sociales como botones redondos de línea fina. */
 export function SocialLinks({ className = '' }) {
@@ -28,7 +26,7 @@ export function SocialLinks({ className = '' }) {
             href={href}
             {...external}
             aria-label={label}
-            className="grid h-11 w-11 place-items-center rounded-full border border-cafe-200 text-cafe-800 transition-colors hover:border-cafe-900 hover:bg-cafe-900 hover:text-[#FFFDF7]"
+            className="d1-disc h-11 w-11 text-cafe-800"
           >
             <Icon aria-hidden="true" className="h-[17px] w-[17px]" />
           </a>
@@ -38,33 +36,17 @@ export function SocialLinks({ className = '' }) {
   )
 }
 
-/** true cuando la guirnalda ya salió de la pantalla y la barra queda fija. */
-function useStuck() {
-  const ref = useRef(null)
-  const [stuck, setStuck] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el || typeof IntersectionObserver === 'undefined') return undefined
-    const io = new IntersectionObserver(([entry]) => setStuck(!entry.isIntersecting), {
-      rootMargin: '-36px 0px 0px 0px',
-    })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
-  return [ref, stuck]
-}
-
 function NavItem({ item, className, onNavigate }) {
   if (item.type === 'page') {
     return (
       <PageLink page={item.page} onClick={onNavigate} className={className}>
-        {item.label}
+        <span className="d1-ul">{item.label}</span>
       </PageLink>
     )
   }
   return (
     <a href={item.href} {...external} onClick={onNavigate} className={className}>
-      {item.label}
+      <span className="d1-ul">{item.label}</span>
     </a>
   )
 }
@@ -133,9 +115,10 @@ function MobileMenu({ open, onClose }) {
       aria-modal="true"
       aria-label="Menú"
       inert={!open}
+      data-lenis-prevent
       onKeyDown={onKeyDown}
-      className={`fixed inset-0 z-[150] flex flex-col overflow-y-auto bg-[#FFFDF7] transition-opacity duration-200 md:hidden ${
-        open ? 'visible opacity-100' : 'invisible opacity-0'
+      className={`fixed inset-0 z-[150] flex flex-col overflow-y-auto bg-fondo-cosecha transition duration-300 md:hidden ${
+        open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-4 opacity-0'
       }`}
     >
       <div aria-hidden="true" className="d1-garland shrink-0" style={{ backgroundImage: bg(img.foliage) }} />
@@ -149,8 +132,12 @@ function MobileMenu({ open, onClose }) {
 
       <nav aria-label="Menú principal" className="px-6 pt-4">
         <ul className="border-t border-cafe-200">
-          {nav.map((item) => (
-            <li key={item.label} className="border-b border-cafe-200">
+          {nav.map((item, i) => (
+            <li
+              key={item.label}
+              className={`border-b border-cafe-200 transition duration-500 ${open ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
+              style={{ transitionDelay: open ? `${80 + i * 50}ms` : '0ms' }}
+            >
               <NavItem
                 item={item}
                 onNavigate={onClose}
@@ -187,8 +174,24 @@ function MobileMenu({ open, onClose }) {
   )
 }
 
+// Etapas del grano, de la cereza al tueste oscuro: colores de la paleta.
+const RIPENESS = ['text-cereza-600', 'text-hoja-700', 'text-fique-400', 'text-cafe-600', 'text-cafe-950']
+
+/** Avance de la lectura: un grano que rueda por la línea y cambia de etapa. */
+function Progress() {
+  return (
+    <div aria-hidden="true" className="d1-track">
+      <div data-track-fill className="d1-track-fill" />
+      <div data-track-bean className="d1-track-bean">
+        {RIPENESS.map((tone, i) => (
+          <CoffeeBeanIcon key={tone} data-ripe size={30} className={tone} style={{ opacity: i ? 0 : 1 }} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export default function Header() {
-  const [garland, stuck] = useStuck()
   const [open, setOpen] = useState(false)
   const menuBtn = useRef(null)
 
@@ -208,36 +211,63 @@ export default function Header() {
 
   return (
     <>
-      {/* La guirnalda de cerezas: cabecera de la página, de lado a lado */}
-      <div ref={garland} aria-hidden="true" className="d1-garland d1-hang" style={{ backgroundImage: bg(img.foliage) }} />
+      {/* Datos de servicio: se van con el primer scroll */}
+      <div className="hidden bg-cafe-700 text-cafe-50 md:block">
+        <Container>
+          <ul className="flex h-10 items-center gap-7 text-[0.875rem] font-semibold">
+            <li className="hidden items-center gap-2 lg:flex">
+              <Clock aria-hidden="true" size={15} className="text-pergamino-200" />
+              {topbar.hours}
+            </li>
+            <li>
+              <a href={contact.emailHref} className="flex h-10 items-center gap-2">
+                <Mail aria-hidden="true" size={15} className="text-pergamino-200" />
+                <span className="d1-ul">{topbar.email}</span>
+              </a>
+            </li>
+            <li>
+              <a href={links.whatsapp} {...external} className="flex h-10 items-center gap-2">
+                <WhatsAppIcon aria-hidden="true" className="h-[15px] w-[15px] text-pergamino-200" />
+                <span className="d1-ul">{topbar.supportLabel}</span>
+              </a>
+            </li>
+            <li className="-mr-3 ml-auto">
+              <ul className="flex items-center">
+                {SOCIALS.map(({ label, href, Icon }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      {...external}
+                      aria-label={label}
+                      className="grid h-10 w-10 place-items-center transition-transform duration-300 hover:-translate-y-0.5 hover:text-pergamino-200 active:scale-90"
+                    >
+                      <Icon aria-hidden="true" className="h-[15px] w-[15px]" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          </ul>
+        </Container>
+      </div>
 
-      <header className="sticky top-0 z-50">
-        <div
-          aria-hidden="true"
-          className={`absolute inset-0 border-b border-cafe-200 bg-[#FFFDF7]/95 backdrop-blur-md transition-opacity duration-300 ${
-            stuck ? 'opacity-100' : 'opacity-0'
-          }`}
-        />
-        <Container className="relative flex h-[68px] items-center justify-between gap-6">
-          {/* El logo cuelga de la guirnalda mientras la página está arriba */}
-          <PageLink page="inicio" aria-label="Coffee Control, ir al inicio" className="relative shrink-0">
-            <Img
-              asset={img.logo}
-              eager
-              className={`h-[52px] w-auto origin-bottom-left transition-transform duration-300 ease-out ${
-                stuck ? '' : '-translate-y-1 scale-[1.3] md:scale-[1.12] lg:-translate-y-2 lg:scale-[1.55]'
-              }`}
-            />
+      <ReferencePrices />
+
+      <header className="sticky top-0 z-50 bg-fondo-cosecha">
+        <Container className="flex h-[68px] items-center justify-between gap-6">
+          <PageLink
+            page="inicio"
+            aria-label="Coffee Control, ir al inicio"
+            className="shrink-0 transition-transform duration-300 hover:scale-[1.04] active:scale-95"
+          >
+            <Img asset={img.logo} eager className="h-[50px] w-auto" />
           </PageLink>
 
           <nav aria-label="Principal" className="hidden md:block">
-            <ul className="flex items-center gap-1 lg:gap-3">
+            <ul className="flex items-center gap-2 lg:gap-6">
               {nav.map((item) => (
                 <li key={item.label}>
-                  <NavItem
-                    item={item}
-                    className="relative flex h-11 items-center px-3 text-[1.0625rem] font-bold text-cafe-900 transition-colors after:absolute after:bottom-0.5 after:left-1/2 after:h-[5px] after:w-[5px] after:-translate-x-1/2 after:rounded-full after:bg-cereza-600 after:opacity-0 hover:text-cafe-600 aria-[current=page]:after:opacity-100 lg:px-4"
-                  />
+                  <NavItem item={item} className="flex h-11 items-center px-3 text-[1.0625rem] font-bold text-cafe-900" />
                 </li>
               ))}
             </ul>
@@ -251,55 +281,15 @@ export default function Header() {
             aria-expanded={open}
             aria-controls={MENU_ID}
             onClick={() => setOpen(true)}
-            className="d1-btn d1-btn-line d1-btn-sm !bg-[#FFFDF7]/85 md:!hidden"
+            className="d1-btn d1-btn-line d1-btn-sm md:!hidden"
           >
             <Menu aria-hidden="true" size={18} />
             Menú
           </button>
         </Container>
+        <Progress />
       </header>
 
-      {/* "Fecha del periódico": horario, correo, soporte y redes bajo la cabecera */}
-      <div className="hidden md:block">
-        <Container>
-          <ul className="flex h-12 items-center border-y border-cafe-200 text-[0.9375rem] font-semibold text-cafe-700">
-            <li className="hidden items-center gap-2 border-r border-cafe-200 pr-6 lg:flex lg:h-5">
-              <Clock aria-hidden="true" size={16} className="text-cafe-500" />
-              {topbar.hours}
-            </li>
-            <li className="flex h-5 items-center border-r border-cafe-200 pr-6 lg:pl-6">
-              <a href={contact.emailHref} className="flex h-11 items-center gap-2 transition-colors hover:text-cafe-950">
-                <Mail aria-hidden="true" size={16} className="text-cafe-500" />
-                {topbar.email}
-              </a>
-            </li>
-            <li className="flex h-5 items-center pl-6">
-              <a href={links.whatsapp} {...external} className="flex h-11 items-center gap-2 transition-colors hover:text-cafe-950">
-                <WhatsAppIcon aria-hidden="true" className="h-4 w-4 text-hoja-700" />
-                {topbar.supportLabel}
-              </a>
-            </li>
-            <li className="ml-auto">
-              <ul className="flex items-center">
-                {SOCIALS.map(({ label, href, Icon }) => (
-                  <li key={label}>
-                    <a
-                      href={href}
-                      {...external}
-                      aria-label={label}
-                      className="grid h-11 w-11 place-items-center text-cafe-700 transition-colors hover:text-cafe-950"
-                    >
-                      <Icon aria-hidden="true" className="h-4 w-4" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </li>
-          </ul>
-        </Container>
-      </div>
-
-      <ReferencePrices />
       <MobileMenu open={open} onClose={close} />
     </>
   )

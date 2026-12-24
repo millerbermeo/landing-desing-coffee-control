@@ -4,11 +4,10 @@ import { brand, contact, links, loginLabel, nav, topbar } from '../../../data/co
 import { img } from '../../../data/assets.js'
 import Img from '../../../shared/Img.jsx'
 import { WhatsAppIcon } from '../../../shared/icons.jsx'
-import { Container } from './ui.jsx'
+import { Container, external } from './ui.jsx'
 import { SocialLinks } from './Header.jsx'
 
-const external = { target: '_blank', rel: 'noopener noreferrer' }
-const rowLink = 'flex min-h-[44px] items-center gap-3 transition-colors hover:text-cafe-950'
+const rowLink = 'flex min-h-[44px] items-center gap-3'
 
 /**
  * Pie de página. `band` pinta la franja de fique que lo separa del contenido
@@ -38,19 +37,19 @@ export default function Footer({ band = true }) {
             <li>
               <a href={contact.phoneHref} className={rowLink}>
                 <Phone aria-hidden="true" size={18} className="shrink-0 text-cafe-500" />
-                <span className="lining-nums">{contact.phoneDisplay}</span>
+                <span className="d1-ul lining-nums">{contact.phoneDisplay}</span>
               </a>
             </li>
             <li>
               <a href={contact.emailHref} className={rowLink}>
                 <Mail aria-hidden="true" size={18} className="shrink-0 text-cafe-500" />
-                <span className="break-all">{topbar.email}</span>
+                <span className="d1-ul">{topbar.email}</span>
               </a>
             </li>
             <li>
               <a href={links.whatsapp} {...external} className={rowLink}>
                 <WhatsAppIcon aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-hoja-700" />
-                {topbar.supportLabel}
+                <span className="d1-ul">{topbar.supportLabel}</span>
               </a>
             </li>
             <li className="flex min-h-[44px] items-center gap-3">
@@ -60,10 +59,15 @@ export default function Footer({ band = true }) {
           </ul>
         </div>
 
-        {/* El recorrido del café: la ilustración del pie original, a todo lo ancho.
-            En teléfonos se desliza de lado para que los personajes no queden diminutos. */}
-        <div className="-mx-6 mt-12 overflow-x-auto px-6 sm:mx-0 sm:overflow-visible sm:px-0 lg:mt-16">
-          <Img asset={img.mascotTimeline} className="h-auto w-[720px] max-w-none sm:w-full sm:max-w-full" />
+        {/* El recorrido del café: se descubre de izquierda a derecha con el scroll
+            (dos capas que se mueven en sentido contrario). En teléfonos se desliza
+            de lado para que los personajes no queden diminutos. */}
+        <div className="-mx-6 mt-12 overflow-x-auto px-6 sm:mx-0 sm:px-0 lg:mt-16">
+          <div className="w-[720px] overflow-clip sm:w-full">
+            <div data-walk className="overflow-clip">
+              <Img data-walk-img asset={img.mascotTimeline} className="h-auto w-full" />
+            </div>
+          </div>
         </div>
 
         <div className="mt-10 flex flex-col gap-4 border-t border-cafe-200 pt-6 text-[0.9375rem] text-cafe-700 md:flex-row md:items-center md:justify-between lg:mt-14">
@@ -72,19 +76,19 @@ export default function Footer({ band = true }) {
               {nav.map((item) => (
                 <li key={item.label}>
                   {item.type === 'page' ? (
-                    <PageLink page={item.page} className="flex min-h-[44px] items-center px-3 hover:text-cafe-600">
-                      {item.label}
+                    <PageLink page={item.page} className="flex min-h-[44px] items-center px-3">
+                      <span className="d1-ul">{item.label}</span>
                     </PageLink>
                   ) : (
-                    <a href={item.href} {...external} className="flex min-h-[44px] items-center px-3 hover:text-cafe-600">
-                      {item.label}
+                    <a href={item.href} {...external} className="flex min-h-[44px] items-center px-3">
+                      <span className="d1-ul">{item.label}</span>
                     </a>
                   )}
                 </li>
               ))}
               <li>
-                <a href={links.login} {...external} className="flex min-h-[44px] items-center px-3 hover:text-cafe-600">
-                  {loginLabel}
+                <a href={links.login} {...external} className="flex min-h-[44px] items-center px-3">
+                  <span className="d1-ul">{loginLabel}</span>
                 </a>
               </li>
             </ul>

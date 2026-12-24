@@ -7,13 +7,15 @@
 //
 // `bg` es el color de fondo base del diseño (se aplica al <body> y al theme-color
 // del navegador para que no haya destellos al cambiar de diseño).
+// `curtain` es el color de la cortina que da paso al diseño.
 
 export const DESIGNS = [
   {
     id: 1,
     name: 'Cosecha',
-    tagline: 'Editorial, claro y cálido',
+    tagline: 'Una historia que avanza con el scroll',
     bg: '#FFFDF7',
+    curtain: 'rgb(var(--cafe-700))',
     load: () => import('./d1/index.jsx'),
   },
   {
@@ -21,6 +23,7 @@ export const DESIGNS = [
     name: 'Tueste oscuro',
     tagline: 'Oscuro, cristal y brillo dorado',
     bg: '#150E0B',
+    curtain: 'rgb(var(--pergamino-200))',
     load: () => import('./d2/index.jsx'),
   },
   {
@@ -28,6 +31,7 @@ export const DESIGNS = [
     name: 'Bento',
     tagline: 'Mosaico de tarjetas',
     bg: '#F5EFE2',
+    curtain: 'rgb(var(--hoja-700))',
     load: () => import('./d3/index.jsx'),
   },
   {
@@ -35,6 +39,7 @@ export const DESIGNS = [
     name: 'Fique',
     tagline: 'Costal, esténcil y bloques',
     bg: '#F2E6CC',
+    curtain: 'rgb(var(--cafe-950))',
     load: () => import('./d4/index.jsx'),
   },
   {
@@ -42,6 +47,7 @@ export const DESIGNS = [
     name: 'Ruta',
     tagline: 'Recorrido del grano, a pantalla completa',
     bg: '#FFFFFF',
+    curtain: 'rgb(var(--cereza-600))',
     load: () => import('./d5/index.jsx'),
   },
 ]

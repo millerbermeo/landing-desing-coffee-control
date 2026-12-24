@@ -1,7 +1,9 @@
-import { Component, Suspense, lazy, useEffect } from 'react'
+import { Component, Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { AppProvider, useApp } from './app/AppContext.jsx'
+import Curtain from './app/Curtain.jsx'
 import DesignSwitcher from './app/DesignSwitcher.jsx'
 import { DESIGNS } from './designs/registry.js'
+import { ScrollTrigger, intro, lockSmoothScroll, scrollToTarget } from './motion/engine.js'
 
 // Un componente "lazy" por diseño: cada uno es un paquete aparte.
 const LAZY = Object.fromEntries(DESIGNS.map((d) => [d.id, lazy(d.load)]))
@@ -41,10 +43,77 @@ function Loading({ color }) {
   )
 }
 
+const metaOf = (id) => DESIGNS.find((d) => d.id === id) ?? DESIGNS[0]
+const same = (a, b) => a.design === b.design && a.page === b.page
+
+// Avisa cuando el diseño que tiene al lado ya se montó: sus efectos corren
+// antes que este, así que las animaciones nuevas ya existen.
+function Ready({ onReady }) {
+  useEffect(() => onReady(), [onReady])
+  return null
+}
+
 function Stage() {
-  const { design, page } = useApp()
-  const meta = DESIGNS.find((d) => d.id === design) ?? DESIGNS[0]
+  const { design, page, takeSection } = useApp()
+  // `wanted` es lo que pide el selector; `shown`, lo que está en pantalla.
+  // Entre uno y otro pasa la cortina.
+  const wanted = useRef(null)
+  wanted.current = { design, page }
+  const [shown, setShown] = useState({ design, page })
+  const curtain = useRef(null)
+  const busy = useRef(false)
+  const mounted = useRef(null)
+  const [turn, setTurn] = useState(0)
+
+  const meta = metaOf(shown.design)
   const Design = LAZY[meta.id]
+  const onReady = useCallback(() => mounted.current?.(), [])
+
+  useEffect(() => {
+    if (busy.current || same(shown, wanted.current)) return
+    busy.current = true
+    const from = shown
+
+    const run = async () => {
+      const unlock = lockSmoothScroll()
+      let dir = 1
+      try {
+        const first = wanted.current
+        dir = first.design === from.design ? 1 : Math.sign(first.design - from.design)
+        await Promise.all([
+          curtain.current.cover(metaOf(first.design).curtain, dir),
+          metaOf(first.design).load().catch(() => null), // el error lo muestra DesignBoundary
+        ])
+
+        // Si mientras tanto se pidió otra pestaña, vale la última.
+        const next = wanted.current
+        if (!same(next, from)) {
+          intro.delay = 0.3
+          const ready = new Promise((resolve) => {
+            mounted.current = resolve
+            setTimeout(resolve, 4000) // nunca dejar la cortina puesta
+          })
+          setShown(next)
+          await ready
+          mounted.current = null
+        }
+
+        // La página nueva siempre arranca arriba, o en la sección pedida.
+        scrollToTarget(0, { immediate: true })
+        ScrollTrigger.refresh()
+        const section = document.getElementById(takeSection() ?? '')
+        if (section) scrollToTarget(section, { immediate: true })
+      } finally {
+        unlock()
+        intro.delay = 0.1
+      }
+      await curtain.current?.uncover(dir)
+      // Vuelve a mirar por si se pidió otra pestaña durante la transición.
+      busy.current = false
+      setTurn((n) => n + 1)
+    }
+    run()
+  }, [design, page, shown, turn, takeSection])
 
   // Fondo del <body> y color de la barra del navegador acordes al diseño activo
   useEffect(() => {
@@ -56,19 +125,23 @@ function Stage() {
   // Título de la pestaña según la vista
   useEffect(() => {
     document.title =
-      page === 'contacto'
+      shown.page === 'contacto'
         ? 'Contacto · Coffee Control'
         : 'Coffee Control · Software para comercializadoras, trilladoras y cooperativas de café'
-  }, [page])
+  }, [shown.page])
 
   return (
-    <DesignBoundary key={meta.id}>
-      <Suspense fallback={<Loading color={meta.bg} />}>
-        <div key={`${meta.id}-${page}`} className="cc-fade-in">
-          <Design page={page} />
-        </div>
-      </Suspense>
-    </DesignBoundary>
+    <>
+      <DesignBoundary key={meta.id}>
+        <Suspense fallback={<Loading color={meta.bg} />}>
+          <div key={`${meta.id}-${shown.page}`}>
+            <Design page={shown.page} />
+            <Ready onReady={onReady} />
+          </div>
+        </Suspense>
+      </DesignBoundary>
+      <Curtain ref={curtain} />
+    </>
   )
 }
 

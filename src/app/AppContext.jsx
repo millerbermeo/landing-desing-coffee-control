@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { DESIGNS } from '../designs/registry.js'
+import { scrollToTarget } from '../motion/engine.js'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Estado global mínimo, sin librerías:
@@ -31,13 +32,10 @@ function readInitialDesign() {
 const pageFromHash = () => (window.location.hash.replace(/^#\/?/, '').startsWith('contacto') ? 'contacto' : 'inicio')
 const hashForPage = (page) => (page === 'contacto' ? '#/contacto' : '#/')
 
-export const prefersReducedMotion = () =>
-  typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-
 export function scrollToSection(id) {
   const el = document.getElementById(id)
   if (!el) return false
-  el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' })
+  scrollToTarget(el)
   return true
 }
 
@@ -53,22 +51,19 @@ export function AppProvider({ children }) {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
-  // Al cambiar de vista: ir a la sección pedida o al inicio de la página
-  useEffect(() => {
+  // La sección pedida al cambiar de vista. La consume <Stage> cuando la vista
+  // nueva ya está montada.
+  const takeSection = useCallback(() => {
     const section = pendingSection.current
     pendingSection.current = null
-    const raf = requestAnimationFrame(() => {
-      if (section && scrollToSection(section)) return
-      window.scrollTo({ top: 0, behavior: 'auto' })
-    })
-    return () => cancelAnimationFrame(raf)
-  }, [page])
+    return section
+  }, [])
 
   const go = useCallback(
     (nextPage = 'inicio', section) => {
       if (nextPage === page) {
         if (section) scrollToSection(section)
-        else window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+        else scrollToTarget(0)
         return
       }
       pendingSection.current = section ?? null
@@ -86,10 +81,12 @@ export function AppProvider({ children }) {
     } catch {
       /* sin persistencia */
     }
-    window.scrollTo({ top: 0, behavior: 'auto' })
   }, [])
 
-  const value = useMemo(() => ({ design, setDesign, page, go }), [design, setDesign, page, go])
+  const value = useMemo(
+    () => ({ design, setDesign, page, go, takeSection }),
+    [design, setDesign, page, go, takeSection],
+  )
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>
 }
 

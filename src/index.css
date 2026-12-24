@@ -36,18 +36,21 @@
   }
 }
 
-/* Entrada suave al cambiar de diseño o de vista */
-@keyframes cc-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+/* Scroll suave (Lenis) */
+html.lenis,
+html.lenis body {
+  height: auto;
 }
 
-.cc-fade-in {
-  animation: cc-fade-in 0.28s ease-out;
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* Renglones con máscara (ver riseLines en src/motion/engine.js). El margen
+   extra evita que la máscara corte tildes y descendentes. */
+.cc-line-mask {
+  padding-block: 0.14em 0.24em;
+  margin-block: -0.14em -0.24em;
 }
 
 /* Cinta en movimiento: ver src/shared/Marquee.jsx */
@@ -73,7 +76,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cc-fade-in,
   .cc-marquee-track {
     animation: none;
   }
