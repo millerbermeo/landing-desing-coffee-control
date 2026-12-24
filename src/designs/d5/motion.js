@@ -20,7 +20,7 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
     .timeline({ delay })
     .from(beanEl, { x: () => -far(), duration: 0.8, ease: 'power2.inOut' }, 0.3)
     .from(beanEl.firstElementChild, { rotation: -720, duration: 0.8, ease: 'power2.inOut' }, 0.3)
-    .from($('[data-hero-dots]'), { clipPath: 'inset(0 100% 0 0)', duration: 0.8, ease: 'power2.inOut' }, 0.3)
+    .from($('[data-hero-dots]'), { xPercent: -100, duration: 0.8, ease: 'power2.inOut' }, 0.3)
     .from($$('[data-hero-art]'), { opacity: 0, y: 60, scale: 0.94, duration: 0.8 }, 0.35)
     .from($$('[data-hero-fade]'), { opacity: 0, y: 24, stagger: 0.08 }, 0.5)
 
