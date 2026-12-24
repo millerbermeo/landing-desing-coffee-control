@@ -246,7 +246,7 @@ Los oficios que se nombran (bodeguero, analista, catador, cajero) son una lectur
 
 ## 5. Reemplazo de «Así se ve por dentro»
 
-**Hecho en la rama `feat/mejoras-ui-ux`.** Esa sección del diseño 6 enseñaba cuatro capturas literales del sistema. No era la intención: las capturas se entregaron como referencia para diseñar. Ahora la reemplaza **«Del pago al despacho»**, con tres piezas dibujadas que se pueden usar. Empieza donde termina «Un lote, de la báscula al pago» y sigue el mismo lote, el 0248.
+**Hecho.** Esa sección del diseño 6 enseñaba cuatro capturas literales del sistema. No era la intención: las capturas se entregaron como referencia para diseñar. Ahora la reemplaza **«Del pago al despacho»**, con tres piezas dibujadas que se pueden usar. Empieza donde termina «Un lote, de la báscula al pago» y sigue el mismo lote, el 248.
 
 1. **La mezcla.** Una balanza. Cada costal se para en su factor y pesa según sus kilos; el punto donde se equilibra es el factor promedio. Al agregar o quitar lotes cambian el promedio, el precio de compra ponderado y los kilos (4.10).
 2. **El despacho.** Un camión que se carga con un control. Los costales que faltan quedan en silueta y el estado pasa de «Pendiente» a «Completo» (4.11).
@@ -265,49 +265,55 @@ Las tres son una sola cuenta: los kilos de la mezcla son el pedido que se despac
 
 ## 6. Diferencias entre la landing y el sistema
 
-Los textos no se corrigieron. Las líneas son de `src/data/content.js`.
+**Los textos se corrigieron el 24 de diciembre de 2026 en los seis diseños.** Casi todos viven en `src/data/content.js`. Esta tabla guarda qué decía la landing, qué hace el sistema y cómo quedó.
 
-### El sistema dice otra cosa
+### Falta por decidir
 
-| N.° | La landing dice | Líneas | El sistema |
+| N.° | La landing dice | El sistema | Qué falta |
 |---|---|---|---|
-| 1 | El plan Avanzado trae 1 inventario y 1 bodega | 146, 147 | La tabla de planes de Soporte dice 2 y 2 |
-| 2 | El plan Básico no trae «Reportes control de calidad» | 160 | La misma tabla dice que sí |
-| 3 | Convierte cereza a seco | 120, 140, 326, 371, 400 | No hay módulo ni fila en sus planes. Solo existe el dato «Kg cereza por árbol» |
-| 4 | Cupos por líneas | 114 | El cupo es uno solo por caficultor, en kilos |
-| 5 | Ejemplo: factor 92 con base 94 da + $400 por kilo y $20.500.000 | 331, 336, 362, 363, 405, 417, 428, 450 | Con su regla de 1 % por punto da + $320, $16.320 por kilo y $20.400.000 |
-| 6 | Soporte en el +57 312 347 6030 | 10, 22 | Dentro del sistema aparece el +1 (475) 268-9360 |
-| 7 | Facturación electrónica en Avanzado y Premium | 158 | El sistema la tiene, pero su tabla de planes no la nombra. Conviene confirmar en qué plan va |
+| 6 | Soporte en el +57 312 347 6030 | Dentro del sistema aparece el +1 (475) 268-9360 | Confirmar cuál es el vigente. No se cambió |
+| 7 | Facturación electrónica en Avanzado y Premium | La tiene, pero su tabla de planes no la nombra | Confirmar en qué plan va. No se cambió |
+| 14 | Café en depósito, en Premium | Está en su tabla de planes, pero no se halló dónde se usa | Confirmar que funciona. Se dejó, porque la tabla la ofrece |
+| 15 | Créditos para asociados, en Premium | Igual. Lo más cercano son los anticipos y el saldo a favor | Confirmar que funciona. Se dejó por la misma razón |
 
-### La landing promete de más
+### El sistema decía otra cosa
 
-| N.° | La landing dice | Líneas | El sistema |
+| N.° | La landing decía | El sistema | Ahora |
 |---|---|---|---|
-| 8 | Destare «totalmente automático» | 215, 411 | Se escriben la cantidad, el tipo de empaque y el peso bruto; el cálculo sí es automático. No se halló conexión con básculas |
-| 9 | Pruebas de taza «de forma automatizada» | 215, 413 | El catador escribe las diez notas. Lo automático es el puntaje, el descuento por defectos y el radar |
-| 10 | «Automatiza 100 % los procesos» | 83 | Digitaliza el registro y los cálculos. Pesar, muestrear y catar siguen siendo manuales |
-| 11 | Trazabilidad «hasta que se vende o exporta» | 83 | Llega hasta la venta y el despacho. No hay módulo de exportación; «% Exp» es un indicador de calidad |
-| 12 | La productividad «aumentará en un 300 %» | 208, 487 | Ningún dato del sistema lo respalda |
-| 13 | «Bonificaciones por calidad» | 108 | También descuenta cuando el factor supera la base |
+| 1 | El plan Avanzado trae 1 inventario y 1 bodega | La tabla de planes de Soporte dice 2 y 2 | 2 inventarios y 2 bodegas |
+| 2 | El plan Básico no trae «Reportes control de calidad» | La misma tabla dice que sí | Lo trae. Básico queda en 15 de 27, Avanzado en 20 y Premium en 27 |
+| 3 | Convierte cereza a seco | No hay módulo ni fila en sus planes. Solo existe el dato «Kg cereza por árbol» | Se quitó la fila y toda mención de cereza |
+| 4 | Cupos por líneas | El cupo es uno solo por caficultor, en kilos | «Cupo en kilos para cada uno» |
+| 5 | Ejemplo: factor 92 con base 94 da + $400 por kilo y $20.500.000 | Con su regla de 1 % por punto da + $320 | $16.320 por kilo y $20.400.000. Los cinco lotes de la mezcla siguen la misma regla |
+| 23 | Muestra de 250 g para un lote de 1.250 kg | Usa 300 g cuando el lote pasa de 999 kg netos | 300 g y 228,3 g de almendra sana, que dan el mismo factor 92 |
+| 24 | Destare de 20 costales: 12 kg | El caso comprobado son 20 tulas de 600 g | «Destare de 20 tulas» |
 
-### No se encontró el módulo
+### La landing prometía de más
 
-| N.° | La landing dice | Líneas | El sistema |
+| N.° | La landing decía | El sistema | Ahora |
 |---|---|---|---|
-| 14 | Café en depósito | 144, 388, 496 | Está en las dos tablas de planes, pero no se halló dónde se usa |
-| 15 | Créditos para asociados | 153, 396, 496 | Igual. Lo más cercano son los anticipos y el saldo a favor |
+| 8 | Destare «totalmente automático» | Se escriben la cantidad, el tipo de empaque y el peso bruto; el cálculo sí es automático. No se halló conexión con básculas | «Destare de tulas y costales calculado al instante» |
+| 9 | Pruebas de taza «de forma automatizada» | El catador escribe las diez notas. Lo automático es el puntaje, el descuento por defectos y el radar | «El catador pone las notas y el puntaje sale automático» |
+| 10 | «Automatiza 100 % los procesos» | Digitaliza el registro y los cálculos. Pesar, muestrear y catar siguen siendo manuales | «Digitaliza los procesos y automatiza sus cálculos» |
+| 11 | Trazabilidad «hasta que se vende o exporta» | Llega hasta la venta y el despacho. No hay módulo de exportación; «% Exp» es un indicador de calidad | «Hasta que se vende y se despacha» |
+| 12 | La productividad «aumentará en un 300 %» | Ningún dato del sistema lo respalda | «Más de 20 reportes», que sí se comprobó (4.12) |
+| 13 | «Bonificaciones por calidad» | También descuenta cuando el factor supera la base | «Bonificaciones o descuentos» |
+| 25 | El diseño 5 mostraba un «100 %» gigante junto a la frase del punto 10 | Lo completo es la historia de cada ingreso, en el Kardex | «100 % trazable, del ingreso al despacho» |
 
 ### Nombres distintos
 
-| N.° | La landing dice | Líneas | El sistema dice |
+| N.° | La landing decía | El sistema dice | Ahora |
 |---|---|---|---|
-| 16 | Cafeteros | 112, 301 | Caficultores o Proveedor |
-| 17 | Transformación | 118 | Silo y Trilla |
-| 18 | Pagada | 331 | Facturado o Liquidado |
-| 19 | Calidad ponderada | 378 | Promedio del factor |
-| 20 | Aroma, en una taza de 5 notas | 420 a 426 | Fragancia/Aroma, en una taza de 10 |
-| 21 | Existencias por Cereza, Verde, Seco y Trilla | 325 a 330 | Existencias por línea: Corriente, Verde, Pasilla, Mojado, Excelso… |
-| 22 | Lote 0248 | 331, 356, 409, 437, 450 | Guía o Ingreso N.° 457; en ventas, Lote de envío AS141 |
+| 16 | Cafeteros | Caficultores o Proveedor | Caficultores |
+| 17 | Transformación | Silo y Trilla | Silo y trilla |
+| 18 | Pagada | Facturado o Liquidado | Liquidado |
+| 19 | Calidad ponderada | Promedio del factor | Factor promedio |
+| 20 | Aroma, en una taza de 5 notas | Fragancia/Aroma, en una taza de 10 | Las diez notas del ejemplo real, que suman 84,5 |
+| 21 | Existencias por Cereza, Verde, Seco y Trilla | Existencias por línea: Corriente, Verde, Pasilla, Mojado, Excelso… | Verde, Corriente, Excelso y Pasilla |
+| 22 | Lote 0248 | Guía o Ingreso N.° 457; en ventas, Lote de envío AS141 | Ingreso N.º 248. «Lote» queda como palabra común |
+| 26 | Bonificación por factor | Sobre precio | Sobreprecio por factor |
+
+La fila «Inventario de tulas y costales» se dejó: el sistema la llama «Recepción y devolución de tulas y costales», pero habla de lo mismo.
 
 ### Lo que sí se cumple
 

@@ -80,7 +80,9 @@ export const hero = {
   eyebrow: 'Transformamos tu empresa',
   title: '¿Para qué sirve Coffee Control?',
   body:
-    'Digitaliza y automatiza 100% los procesos operativos y administrativos de tu cooperativa o compraventa de café. Coffee Control genera una trazabilidad completa desde que el café ingresa hasta que se vende o exporta. Olvida los registros manuales o en Excel, con nuestro sistema tendrás información precisa y organizada en tiempo real',
+    'Digitaliza los procesos operativos y administrativos de tu cooperativa o compraventa de café, y automatiza sus cálculos. Coffee Control genera una trazabilidad completa desde que el café ingresa hasta que se vende y se despacha. Olvida los registros manuales o en Excel, con nuestro sistema tendrás información precisa y organizada en tiempo real',
+  // Cifra grande del diseño 5. Resume la trazabilidad completa que cuenta el texto.
+  stat: { value: 100, suffix: '%', label: 'trazable, del ingreso al despacho' },
   ctaPrimary: { label: 'Precios', section: 'precios' }, // baja a la sección de precios
   ctaSecondary: { label: 'Contactar', href: links.whatsapp }, // WhatsApp
 }
@@ -105,19 +107,19 @@ export const features = {
       key: 'liquidacion',
       title: 'Liquidación',
       body:
-        'Calcula de forma automática los precios por línea y bonificaciones por calidad en las compras teniendo en cuenta el factor.',
+        'Calcula de forma automática los precios por línea y las bonificaciones o descuentos por calidad en las compras, teniendo en cuenta el factor.',
     },
     {
       key: 'cafeteros',
-      title: 'Cafeteros',
+      title: 'Caficultores',
       body:
-        'Registro de perfil, múltiples reportes en tiempo real e historial de cafeteros y fincas. Sellos de calidad y cupos por líneas.',
+        'Registro de perfil, múltiples reportes en tiempo real e historial de caficultores y fincas. Sellos de calidad y cupo en kilos para cada uno.',
     },
     {
       key: 'transformacion',
-      title: 'Transformación',
+      title: 'Silo y trilla',
       body:
-        'Proceso completamente digital para conversión de café verde a seco, cereza a seco o de seco a trilla. Inventarios y gastos de patios.',
+        'Proceso completamente digital para pasar el café de verde a seco en el silo, y de seco a excelso en la trilla. Mermas, inventarios y gastos de patios.',
     },
     {
       key: 'ventas',
@@ -129,6 +131,8 @@ export const features = {
 }
 
 // Tabla de precios ------------------------------------------------------------
+// Sigue la tabla de planes que el sistema muestra en Soporte: si cambia allá,
+// cámbiala aquí. «Facturación electrónica» es la única fila que allá no aparece.
 // Cada fila: [característica, Básico, Avanzado, Premium]
 //   true  → incluido   ·   false → no incluido   ·   texto → valor específico
 const MATRIX = [
@@ -137,14 +141,13 @@ const MATRIX = [
   ['Laboratorio', false, true, true],
   ['Proceso de trilla', false, false, true],
   ['Conversión café verde', false, false, true],
-  ['Conversión café cereza', false, false, true],
   ['Anuncios a clientes', false, true, true],
   ['Anuncios de caficultores', false, true, true],
   ['Liquidación de compra', true, true, true],
   ['Café en depósito', false, false, true],
   ['Precio base por línea', true, true, true],
-  ['Inventarios', '1', '1', '3'],
-  ['Bodegas', '1', '1', '3'],
+  ['Inventarios', '1', '2', '3'],
+  ['Bodegas', '1', '2', '3'],
   ['Inventario de tulas y costales', true, true, true],
   ['Líneas / Cupos', true, true, true],
   ['Ventas / Despachos', true, true, true],
@@ -157,7 +160,7 @@ const MATRIX = [
   ['Caja', true, true, true],
   ['Facturación electrónica', false, true, true],
   ['Reportes en tiempo real', true, true, true],
-  ['Reportes control de calidad', false, true, true],
+  ['Reportes control de calidad', true, true, true],
   ['Soporte', true, true, true],
   ['Actualizaciones', true, true, true],
 ]
@@ -185,9 +188,9 @@ export const pricing = {
   license: 'Licencia 1 año',
   cta: 'Más información', // cada plan abre su enlace de WhatsApp (plan.href)
 
-  // Para tarjetas: cada plan con su lista completa de 28 características.
+  // Para tarjetas: cada plan con su lista completa de características.
   //   plan.features = [{ label, included }]
-  //   plan.includedCount = cuántas de las 28 incluye
+  //   plan.includedCount = cuántas incluye
   plans: PLAN_BASE.map((plan, i) => {
     const features = MATRIX.map(([label, ...cols]) => ({
       label: rowLabel(label, cols[i]),
@@ -197,7 +200,7 @@ export const pricing = {
   }),
 
   // Para tabla comparativa: una fila por característica.
-  //   row = { label, values: [básico, avanzado, premium] }  (true | false | '1' | '3')
+  //   row = { label, values: [básico, avanzado, premium] }  (true | false | '1' | '2' | '3')
   comparison: MATRIX.map(([label, ...values]) => ({ label, values })),
   totalFeatures: MATRIX.length,
 }
@@ -205,14 +208,16 @@ export const pricing = {
 export const future = {
   title: 'Prepara tu empresa para el futuro',
   body:
-    'Con nuestra herramienta la productividad de la empresa aumentará en un 300%, ya que todos los procesos se automatizan y la información se centraliza de forma organizada en un solo lugar. Generar un informe te tomará nada más segundos, tomar decisiones acertadas en poco tiempo y desde cualquier sitio. Nuestro sistema es compatible con todo tipo de dispositivos.',
+    'Con nuestra herramienta la empresa será más productiva, ya que los cálculos se automatizan y la información se centraliza de forma organizada en un solo lugar. Con más de 20 reportes, generar un informe te tomará nada más segundos, y podrás tomar decisiones acertadas en poco tiempo y desde cualquier sitio. Nuestro sistema es compatible con todo tipo de dispositivos.',
+  // Cifra grande de los diseños 5 y 6. Son los reportes que hoy trae el sistema.
+  stat: { prefix: '+', value: 20, label: 'reportes para filtrar y descargar' },
   cta: { label: 'Contactar', href: links.whatsapp },
 }
 
 export const automate = {
   title: 'Automatiza procesos con Coffee Control',
   body:
-    'La digitalización y automatización de procesos u operaciones lleva a que se ahorre mucho tiempo y recursos ahora podrás realizar ingresos de lotes con destare de tulas y costales totalmente automáticos. Genera análisis de factor de forma digital y ejecuta pruebas de laboratorio o taza de forma automatizada. Crea liquidaciones teniendo en cuenta factor y variables de precios.',
+    'La digitalización y automatización de procesos u operaciones lleva a que se ahorre mucho tiempo y recursos. Ahora podrás registrar ingresos de lotes con el destare de tulas y costales calculado al instante. Genera análisis de factor de forma digital y registra las pruebas de laboratorio o taza: el catador pone las notas y el puntaje sale automático. Crea liquidaciones teniendo en cuenta factor y variables de precios.',
   videoTitle: 'Coffee Control: comercializadoras, cooperativas y trilladoras',
   youtubeId: links.youtubeId,
 }
@@ -298,14 +303,15 @@ export const vitrina = {
       'Para saber cuánto café tienes.',
       'Para seguir cada lote.',
       'Para liquidar cada compra.',
-      'Para conocer a tus cafeteros.',
+      'Para conocer a tus caficultores.',
       'Para vender y despachar.',
       'Para controlar todo tu café.',
     ],
     checks: ['Licencia de 1 año', 'Soporte incluido', 'Actualizaciones incluidas', 'En todos tus dispositivos'],
   },
 
-  // Pantalla de la portada. La suma de `stock` es el café en bodega.
+  // Pantalla de la portada. La suma de `stock`, una fila por línea de café, es el
+  // café en bodega.
   console: {
     title: 'Ingresos de la semana',
     purchases: 'Compras',
@@ -323,17 +329,17 @@ export const vitrina = {
     ],
     stockTitle: 'Café en bodega',
     stock: [
-      { label: 'Cereza', kg: 6200 },
       { label: 'Verde', kg: 9850 },
-      { label: 'Seco', kg: 24700 },
-      { label: 'Trilla', kg: 7500 },
+      { label: 'Corriente', kg: 24700 },
+      { label: 'Excelso', kg: 7500 },
+      { label: 'Pasilla', kg: 6200 },
     ],
-    paid: { label: 'Liquidación de compra', total: 20500000, lot: 'Lote 0248', done: 'Pagada' },
+    paid: { label: 'Liquidación de compra', total: 20400000, lot: 'Ingreso N.º 248', done: 'Liquidado' },
     feedTitle: 'Movimientos',
     feed: [
       { label: 'Ingreso a bodega', value: '1.250 kg' },
       { label: 'Análisis de factor', value: '92,0' },
-      { label: 'Liquidación de compra', value: '$ 20.500.000' },
+      { label: 'Liquidación de compra', value: '$ 20.400.000' },
       { label: 'Despacho a cliente', value: '5.000 kg' },
       { label: 'Anticipo registrado', value: '$ 800.000' },
       { label: 'Prueba de taza', value: '84,5' },
@@ -348,19 +354,19 @@ export const vitrina = {
     message: (name) => `Hola, quiero más información sobre el módulo de ${name} de Coffee Control.`,
     cards: {
       inventarios: [
-        { label: 'Seco', value: '24.700 kg', bar: 1 },
+        { label: 'Corriente', value: '24.700 kg', bar: 1 },
         { label: 'Verde', value: '9.850 kg', bar: 0.4 },
-        { label: 'Trilla', value: '7.500 kg', bar: 0.3 },
+        { label: 'Excelso', value: '7.500 kg', bar: 0.3 },
       ],
       trazabilidad: [
-        { label: 'Compra', value: 'Lote 0248' },
+        { label: 'Compra', value: 'Ingreso N.º 248' },
         { label: 'Calidad', value: 'Factor 92,0' },
         { label: 'Venta', value: 'Despachado' },
       ],
       liquidacion: [
         { label: 'Peso neto', value: '1.250 kg' },
-        { label: 'Precio con bonificación', value: '$ 16.400' },
-        { label: 'Total', value: '$ 20.500.000' },
+        { label: 'Precio por kilo', value: '$ 16.320' },
+        { label: 'Total', value: '$ 20.400.000' },
       ],
       cafeteros: [
         { label: 'Fincas', value: '2' },
@@ -368,14 +374,14 @@ export const vitrina = {
         { label: 'Cupo usado', value: '60 %', bar: 0.6 },
       ],
       transformacion: [
-        { label: 'Entra en cereza', value: '1.000 kg', bar: 1 },
-        { label: 'Sale en seco', value: '200 kg', bar: 0.2 },
-        { label: 'Gastos de patio', value: '$ 180.000' },
+        { label: 'Entra en verde', value: '1.000 kg', bar: 1 },
+        { label: 'Sale en seco', value: '530 kg', bar: 0.53 },
+        { label: 'Gastos de patios', value: '$ 180.000' },
       ],
       ventas: [
         { label: 'Despacho', value: '5.000 kg' },
-        { label: 'Compra ponderada', value: '$ 16.120' },
-        { label: 'Calidad ponderada', value: '92,4' },
+        { label: 'Compra ponderada', value: '$ 16.256' },
+        { label: 'Factor promedio', value: '92,4' },
       ],
     },
   },
@@ -397,44 +403,57 @@ export const vitrina = {
     },
     trazabilidad: {
       body: 'Sigue cada lote desde la compra hasta la venta.',
-      rows: ['Liquidación de compra', 'Ventas / Despachos', 'Proceso de trilla', 'Conversión café cereza'],
+      rows: ['Liquidación de compra', 'Ventas / Despachos', 'Proceso de trilla', 'Conversión café verde'],
     },
   },
 
-  // Un lote de punta a punta. Las cuentas cuadran entre pantallas:
-  //   1.262 − 12 = 1.250 kg · 17.500 ÷ 190,2 = 92,0 · 1.250 × 16.400 = 20.500.000
+  // Un lote de punta a punta. Las cuentas cuadran entre pantallas y siguen las
+  // reglas del sistema:
+  //   Destare: 20 tulas × 600 g = 12 kg · 1.262 − 12 = 1.250 kg
+  //   Factor: muestra × 70 ÷ almendra sana = 300 × 70 ÷ 228,3 = 92,0
+  //     (la muestra es de 300 g porque el lote pasa de 999 kg; si no, es de 250 g)
+  //   Puntaje: promedio de las diez notas × 10 = 84,5
+  //   Precio: 1 % de la base por cada punto de factor. 94 − 92 = 2 %, o sea $ 320
+  //   Total: 1.250 × 16.320 = 20.400.000
   lot: {
     title: 'Un lote, de la báscula al pago',
     intro: 'La digitalización y automatización de procesos ahorra mucho tiempo y recursos. Así pasa un lote por el sistema.',
-    name: 'Lote 0248',
+    name: 'Ingreso N.º 248',
     steps: [
-      { key: 'ingreso', title: 'Ingreso', body: 'El destare de tulas y costales es totalmente automático.' },
+      { key: 'ingreso', title: 'Ingreso', body: 'Con el peso bruto y las tulas, el destare sale solo.' },
       { key: 'factor', title: 'Análisis de factor', body: 'Se genera de forma digital a partir de la muestra.' },
-      { key: 'taza', title: 'Laboratorio y taza', body: 'Las pruebas se ejecutan de forma automatizada.' },
+      { key: 'taza', title: 'Laboratorio y taza', body: 'El catador pone las notas y el sistema da el puntaje.' },
       { key: 'liquidacion', title: 'Liquidación', body: 'Toma el factor y las variables de precios, y calcula el pago.' },
     ],
     ingreso: { bags: 20, gross: 1262, tare: 12, net: 1250 },
-    factor: { sample: '250 g', good: '190,2 g', value: 92, base: 94, max: 110, min: 80 },
+    factor: { sample: '300 g', good: '228,3 g', value: 92, base: 94, max: 110, min: 80 },
     taza: {
       score: 84.5,
       notes: [
-        { label: 'Aroma', value: 7.75 },
+        { label: 'Fragancia/Aroma', value: 7.75 },
         { label: 'Sabor', value: 8 },
+        { label: 'Sabor residual', value: 7.75 },
         { label: 'Acidez', value: 7.5 },
         { label: 'Cuerpo', value: 7.75 },
         { label: 'Balance', value: 7.5 },
+        { label: 'Uniformidad', value: 10 },
+        { label: 'Taza limpia', value: 10 },
+        { label: 'Dulzor', value: 10 },
+        { label: 'General', value: 8.25 },
       ],
     },
-    liquidacion: { net: '1.250 kg', price: '$ 16.000', bonus: '+ $ 400', final: '$ 16.400', total: 20500000 },
+    liquidacion: { net: '1.250 kg', price: '$ 16.000', bonus: '+ $ 320', final: '$ 16.320', total: 20400000 },
   },
 
   // El mismo lote después del pago: se mezcla con otros en una venta, sale en
   // camión y queda en el historial. Son dibujos, no pantallas del sistema.
   // Con los lotes marcados `on`, las cuentas dan lo mismo que la ficha de Ventas:
-  //   5.000 kg · factor 92,4 · $ 16.120 por kilo
+  //   5.000 kg · factor 92,4 · $ 16.256 por kilo
+  // Los precios salen de la misma regla del lote: base de $ 16.000 con factor 94,
+  // y 1 % por cada punto de diferencia.
   sale: {
     title: 'Del pago al despacho',
-    intro: 'El lote 0248 ya está pagado. Ahora entra a una venta, sale en camión y deja su historia completa.',
+    intro: 'El lote 248 ya está pagado. Ahora entra a una venta, sale en camión y deja su historia completa.',
     blend: {
       title: 'La mezcla',
       body: 'Agrega o quita lotes. El factor y el precio de compra se ponderan por kilos.',
@@ -446,11 +465,11 @@ export const vitrina = {
       from: 90,
       to: 97,
       lots: [
-        { id: '0251', kg: 1500, factor: 90.6, price: 16700, on: true },
-        { id: '0248', kg: 1250, factor: 92, price: 16400, on: true, own: true }, // el del recorrido: siempre va
-        { id: '0239', kg: 1250, factor: 93.2, price: 15800, on: true },
-        { id: '0244', kg: 1000, factor: 94.6, price: 15300, on: true },
-        { id: '0255', kg: 750, factor: 96.2, price: 14900, on: false },
+        { id: '251', kg: 1500, factor: 90.6, price: 16544, on: true },
+        { id: '248', kg: 1250, factor: 92, price: 16320, on: true, own: true }, // el del recorrido: siempre va
+        { id: '239', kg: 1250, factor: 93.2, price: 16128, on: true },
+        { id: '244', kg: 1000, factor: 94.6, price: 15904, on: true },
+        { id: '255', kg: 750, factor: 96.2, price: 15648, on: false },
       ],
     },
     load: {
@@ -469,7 +488,7 @@ export const vitrina = {
     log: {
       title: 'La historia del lote',
       body: 'Cada movimiento guarda la hora, el responsable y el inventario antes y después.',
-      stock: 'Café seco en bodega',
+      stock: 'Línea Corriente en bodega',
       before: 'Antes',
       after: 'Después',
       same: 'Igual',
@@ -483,8 +502,6 @@ export const vitrina = {
       ],
     },
   },
-
-  future: { value: 300, suffix: '%', label: 'más productividad' },
 
   pricing: {
     best: 'El más completo',

@@ -101,6 +101,7 @@ Todo está en **`src/data/content.js`**. Al cambiar algo ahí, cambia en los 6 d
 - Planes: la tabla `MATRIX` tiene una fila por característica y una columna por plan (`true` incluido, `false` no incluido, o un valor como `'3'`)
 - **Precios de referencia:** en el sitio actual la cinta aparece sin valores. Agrega elementos en `referencePrices.items` (`{ label, value }`) y la cinta aparece sola en todos los diseños.
 - **Rótulos y datos de ejemplo del diseño 6:** están en el bloque `vitrina`, al final del archivo. Las cifras de sus pantallas son inventadas y en la página dicen «Datos de ejemplo». Resumen los textos generales; si cambias uno de esos, revisa también este bloque. En «Del pago al despacho» (`vitrina.sale`) los promedios y los totales se calculan solos a partir de los lotes.
+- **Cifras grandes:** `hero.stat` (diseño 5) y `future.stat` (diseños 5 y 6). Si cambias una, revisa que el párrafo de al lado diga lo mismo.
 - **Horario:** además de `contact.hours` (el texto) está `officeHours` (los números), que el diseño 6 usa para saber si hay alguien atendiendo. Cámbialos juntos.
 - **«¿Te llamamos?»** (diseño 6): no hay servidor, así que abre WhatsApp con la solicitud ya escrita.
 
@@ -127,12 +128,18 @@ Las texturas sin unión del diseño 4 (`fique.jpg` y `follaje.jpg`) están en `s
 
 ## Qué se conservó y qué cambió frente al sitio actual
 
-Se conservó todo el contenido: textos, las 6 características, los 3 planes con sus 28 filas, precios, video, enlaces de WhatsApp de cada plan, propuesta comercial, teléfono, correo, horario, redes y todas las imágenes.
+Se conservó el contenido: las 6 características, los 3 planes con sus precios, el video, los enlaces de WhatsApp de cada plan, la propuesta comercial, el teléfono, el correo, el horario, las redes y todas las imágenes. Los textos solo cambiaron donde no coincidían con el sistema.
 
 Cambios deliberados, iguales en los 6 diseños:
 
 - **Los títulos y el menú ahora son texto real**, no imágenes (antes "Algunas características", "Tabla de precios", los nombres de los planes y los botones del menú eran PNG). Se ven nítidos en cualquier pantalla, los lee Google y los lectores de pantalla. Las imágenes originales siguen declaradas en `assets.js` (`img.legacy`) por si las quieres reutilizar.
-- **Ortografía:** se corrigieron tildes y erratas ("Registró de perfil" → "Registro de perfil", "Conversion" → "Conversión", "Creditos" → "Créditos", "Cafe en deposito" → "Café en depósito", "Facturación electronica" → "electrónica", "Analitica" → "Analítica", "lineas" → "Líneas", "MAS INFORMACIÓN" → "Más información", "Soporte Tecnico" → "Soporte Técnico"). El resto del texto está tal cual.
+- **Ortografía:** se corrigieron tildes y erratas ("Registró de perfil" → "Registro de perfil", "Conversion" → "Conversión", "Creditos" → "Créditos", "Cafe en deposito" → "Café en depósito", "Facturación electronica" → "electrónica", "Analitica" → "Analítica", "lineas" → "Líneas", "MAS INFORMACIÓN" → "Más información", "Soporte Tecnico" → "Soporte Técnico").
+- **Textos ajustados al sistema:** la landing ya no promete lo que el sistema no hace.
+  - Salieron «100 % automatizado», «300 % más productividad», la exportación y la conversión de café cereza.
+  - «Cafeteros» ahora es «Caficultores», y «Transformación» es «Silo y trilla», como en el sistema.
+  - La tabla de planes sigue la que el sistema muestra en Soporte: son 27 filas, Avanzado trae 2 inventarios y 2 bodegas, y Básico incluye los reportes de control de calidad.
+  - Las cifras de ejemplo del diseño 6 usan las reglas reales de destare, factor, puntaje y precio.
+  - La lista completa, con lo que falta por decidir, está en `.claude/SISTEMA.md`, sección 6.
 - **Teléfono:** se muestra como `+57 312 347 6030` y al tocarlo llama (`tel:`). El número es el mismo.
 - **Precios de referencia:** hoy la cinta del sitio no tiene valores, así que queda oculta hasta que agregues datos (ver arriba).
 - **Video:** muestra la miniatura y carga el reproductor de YouTube solo al pulsar reproducir (la página abre más rápido).

@@ -1,5 +1,5 @@
 import { Phone, Play } from 'lucide-react'
-import { automate, callUs, contact, features, future, smart, vitrina } from '../../data/content.js'
+import { automate, callUs, contact, features, future, smart } from '../../data/content.js'
 import { img } from '../../data/assets.js'
 import Img from '../../shared/Img.jsx'
 import VideoEmbed from '../../shared/VideoEmbed.jsx'
@@ -69,7 +69,7 @@ function Film() {
 }
 
 function Future() {
-  const { value, suffix, label } = vitrina.future
+  const { prefix, value, label } = future.stat
   return (
     <section id="futuro" className="lg:px-6">
       <div className="mx-auto max-w-[1560px] bg-pergamino-400 lg:rounded-[36px]">
@@ -87,10 +87,10 @@ function Future() {
               </Button>
               <p className="flex items-center gap-3 leading-tight">
                 <span className="text-[3rem] font-semibold leading-none tracking-[-0.05em] tabular-nums">
+                  {prefix}
                   <Num value={value} />
-                  {suffix}
                 </span>
-                <span className="w-[7.5rem]">{label}</span>
+                <span className="w-[9rem]">{label}</span>
               </p>
             </div>
           </div>

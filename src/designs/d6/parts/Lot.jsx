@@ -34,7 +34,7 @@ function Ingreso() {
         <Line label="Peso bruto">
           <Num value={gross} /> kg
         </Line>
-        <Line label={`Destare de ${bags} costales`}>− {tare} kg</Line>
+        <Line label={`Destare de ${bags} tulas`}>− {tare} kg</Line>
       </div>
       <div className="mt-auto border-t border-cafe-950/10 pt-5">
         <Big label="Peso neto">
@@ -70,7 +70,7 @@ function Factor() {
         <Line label="Factor base">{base}</Line>
         <p className="mt-2 flex items-center gap-2.5 rounded-[12px] bg-pergamino-200 px-4 py-3 font-semibold">
           <Tick className="bg-cafe-950 text-pergamino-200" />
-          Rinde mejor que la base: bonifica
+          Rinde mejor que la base: sube el precio
         </p>
       </div>
     </>
@@ -84,10 +84,10 @@ function Taza() {
       <Big label="Puntaje">
         <Num value={score} decimals={1} />
       </Big>
-      <ul className="mt-auto space-y-4 pt-8">
+      <ul className="mt-auto grid auto-cols-fr grid-flow-col grid-rows-5 gap-x-5 gap-y-4 pt-8 sm:gap-x-9">
         {notes.map((n) => (
-          <li key={n.label}>
-            <p className="flex justify-between">
+          <li key={n.label} className="min-w-0">
+            <p className="flex justify-between gap-2 text-[0.8125rem] sm:text-[1rem]">
               <span className="text-cafe-700">{n.label}</span>
               <span className="font-semibold tabular-nums">{n.value.toLocaleString('es-CO', { minimumFractionDigits: 2 })}</span>
             </p>
@@ -108,7 +108,7 @@ function Liquidacion() {
       <div>
         <Line label="Peso neto">{net}</Line>
         <Line label="Precio base por kilo">{price}</Line>
-        <Line label="Bonificación por factor">{bonus}</Line>
+        <Line label="Sobreprecio por factor">{bonus}</Line>
         <Line label="Precio final por kilo" strong>
           {final}
         </Line>
@@ -142,6 +142,14 @@ export default function Lot() {
             <ol className="d6-lot-steps mt-10 space-y-14">
               {lot.steps.map((step, i) => {
                 const Body = SCREENS[step.key]
+                // La primera pantalla es el ingreso mismo: no repite la palabra. En el
+                // celular el paso se lee justo encima, así que basta con el número.
+                const title = (
+                  <>
+                    {lot.name}
+                    {i ? <span className="max-sm:hidden">: {step.title}</span> : null}
+                  </>
+                )
                 return (
                   <li key={step.key} data-lot-step data-active={i === 0} className="d6-lot-step">
                     <div className="d6-lot-text">
@@ -151,7 +159,7 @@ export default function Lot() {
                       <h3 className="text-[1.5rem] font-semibold leading-tight tracking-[-0.02em]">{step.title}</h3>
                       <p className="mt-1.5 max-w-[26rem] text-cafe-700">{step.body}</p>
                     </div>
-                    <Screen title={`${lot.name}: ${step.title}`} aria-hidden="true" className="d6-lot-screen flex flex-col">
+                    <Screen title={title} aria-hidden="true" className="d6-lot-screen flex flex-col">
                       <div className="flex min-h-[380px] flex-1 flex-col p-5 sm:p-7">
                         <Body />
                       </div>

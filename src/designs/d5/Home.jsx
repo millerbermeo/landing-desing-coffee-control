@@ -41,7 +41,7 @@ function Hero() {
 function Hundred() {
   return (
     <Container className="flex flex-col justify-center py-24 lg:min-h-[100svh]">
-      <Count to={100} suffix="%" className="-ml-[0.04em] text-[34vw] lg:text-[min(27vw,46svh)]" />
+      <Count stat={hero.stat} className="-ml-[0.04em] text-[34vw] lg:text-[min(27vw,46svh)]" labelClassName="text-[1.5rem] lg:max-w-[7em] lg:text-[clamp(1.5rem,2.3vw,2.5rem)]" />
       <p data-words className="mt-12 text-[1.375rem] font-medium leading-[1.45] tracking-[-0.015em] lg:ml-auto lg:mt-[7svh] lg:w-[62%] lg:text-[clamp(1.375rem,1.95vw,2rem)]">
         {hero.body}
       </p>
@@ -113,7 +113,7 @@ function Future() {
           <h2 data-rise className="d5-type text-[11vw] sm:text-[4rem] lg:text-[min(4vw,4.25rem)]">
             {future.title}
           </h2>
-          <Count to={300} suffix="%" className="mt-8 -ml-[0.04em] text-[30vw] sm:text-[13rem] lg:text-[min(16vw,28svh)]" />
+          <Count stat={future.stat} className="mt-8 -ml-[0.04em] text-[30vw] sm:text-[13rem] lg:text-[min(16vw,28svh)]" labelClassName="max-w-[7em] text-[1.25rem] lg:text-[clamp(1.25rem,1.7vw,1.875rem)]" />
           <p data-fade className="mt-9 max-w-[36rem] text-[1.125rem] text-cafe-700">
             {future.body}
           </p>

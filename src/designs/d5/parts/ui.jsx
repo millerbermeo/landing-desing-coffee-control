@@ -45,13 +45,20 @@ export function Button({ ghost = false, whatsapp = false, page, section, href, c
   )
 }
 
-/** Cifra grande que cuenta al entrar. El texto de al lado ya la dice, por eso se
-    oculta a los lectores de pantalla. */
-export function Count({ to, suffix = '', className = '' }) {
+/** Cifra grande que cuenta al entrar, con su rótulo. El texto de al lado ya la
+    dice, por eso se oculta a los lectores de pantalla. */
+export function Count({ stat, className = '', labelClassName = '' }) {
+  const { prefix, value, suffix, label } = stat
   return (
-    <p aria-hidden="true" className={`d5-num text-cereza-600 ${className}`}>
-      <span data-count={to}>{to}</span>
-      {suffix}
-    </p>
+    <div aria-hidden="true" className="d5-count">
+      <p className={`d5-num text-cereza-600 ${className}`}>
+        {prefix}
+        <span data-count={value}>{value}</span>
+        {suffix}
+      </p>
+      <p data-fade className={`text-balance font-semibold leading-[1.15] tracking-[-0.02em] ${labelClassName}`}>
+        {label}
+      </p>
+    </div>
   )
 }

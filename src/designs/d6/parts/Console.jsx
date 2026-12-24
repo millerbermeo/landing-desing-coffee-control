@@ -11,7 +11,7 @@ const data = vitrina.console
 const VISIBLE = 4
 const BEST = data.week.reduce((best, d, i, week) => (d.kg > week[best].kg ? i : best), 0)
 const stockTotal = data.stock.reduce((sum, s) => sum + s.kg, 0)
-const STOCK_COLORS = ['bg-cereza-600', 'bg-fique-400', 'bg-cafe-500', 'bg-cafe-800']
+const STOCK_COLORS = ['bg-fique-400', 'bg-cafe-500', 'bg-cafe-800', 'bg-cafe-950']
 
 /** Movimientos que van entrando. Se detiene fuera de pantalla o con menos movimiento. */
 function Feed() {
@@ -135,7 +135,7 @@ function Stock() {
       <ul className="mt-4 grid grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-4">
         {data.stock.map((s, i) => (
           <li key={s.label} className="flex items-center gap-2.5 leading-tight">
-            <Grain stage={i} size={34} />
+            <Grain stage={i + 1} size={34} />
             <span>
               <span className="block text-[0.8125rem] text-cafe-600">{s.label}</span>
               <span className="font-semibold tabular-nums">{format(s.kg)}</span>

@@ -48,6 +48,15 @@ html[data-design='5'] {
   white-space: nowrap;
 }
 
+/* El rótulo se apoya en la misma línea que la cifra; si no cabe, baja */
+.d5 .d5-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  align-items: last baseline;
+  gap: 1.5rem max(1.25rem, 3.6vw);
+}
+
 /* ── La ruta: puntos color cereza ────────────────────────────────────────── */
 .d5 .d5-dots-x,
 .d5 .d5-dots-y {
