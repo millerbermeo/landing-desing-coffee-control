@@ -119,7 +119,7 @@ function Stage() {
   useEffect(() => {
     document.body.style.backgroundColor = meta.bg
     document.documentElement.dataset.design = String(meta.id)
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', meta.bg)
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(document.body).backgroundColor)
   }, [meta])
 
   // Título de la pestaña según la vista

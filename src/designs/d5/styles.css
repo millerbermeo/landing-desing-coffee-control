@@ -212,6 +212,7 @@ html[data-design='5'] {
 }
 
 .d5[data-motion='full'] .d5-tour > div {
+  overflow-x: clip;
   position: sticky;
   top: 0;
   height: 100svh;

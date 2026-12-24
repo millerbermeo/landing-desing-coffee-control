@@ -16,7 +16,7 @@ export default function Contact() {
   return (
     <div className="overflow-x-clip pb-28 pt-[132px] lg:pb-52 lg:pt-[20svh]">
       <Container>
-        <h1 className="d2-type cc-line-mask overflow-clip whitespace-nowrap text-[10.6vw] text-cafe-50 lg:text-[11.2vw] min-[1680px]:text-[11.7rem]">
+        <h1 className="d2-type cc-line-mask overflow-clip whitespace-nowrap text-[10.6vw] text-cafe-50 lg:text-[10.8vw] min-[1680px]:text-[11.7rem]">
           <span data-line className="block">
             {contactPage.title}
           </span>

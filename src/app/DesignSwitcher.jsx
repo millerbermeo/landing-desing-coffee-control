@@ -50,7 +50,7 @@ export default function DesignSwitcher() {
           type="button"
           onClick={() => setCollapsed(false)}
           aria-label={`Mostrar el interruptor de diseños. Activo: ${active.id} de ${DESIGNS.length}, ${active.name}`}
-          className="flex h-11 items-center gap-2 rounded-full bg-[#1E1512] pl-3 pr-3.5 text-[13px] font-semibold text-[#FAE999] shadow-[0_10px_30px_-8px_rgba(0,0,0,0.55)] ring-1 ring-white/15 transition hover:bg-[#2B1F1A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAE999]"
+          className="flex h-11 items-center gap-2 rounded-full bg-[rgb(var(--selector))] pl-3 pr-3.5 text-[13px] font-semibold text-pergamino-200 shadow-[0_10px_30px_-8px_rgba(0,0,0,0.55)] ring-1 ring-white/15 transition hover:bg-[rgb(var(--selector-hover))] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pergamino-200"
         >
           <Palette size={16} aria-hidden="true" />
           <span className="tabular-nums">
@@ -66,22 +66,22 @@ export default function DesignSwitcher() {
       {/* Nombre del diseño activo: aparece al cambiar (solo en pantallas pequeñas) */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute bottom-full left-0 mb-2 w-max max-w-[calc(100vw-2rem)] rounded-xl bg-[#1E1512] px-3 py-2 text-[12px] leading-tight text-white/75 shadow-lg ring-1 ring-white/15 transition duration-300 md:hidden ${
+        className={`pointer-events-none absolute bottom-full left-0 mb-2 w-max max-w-[calc(100vw-2rem)] rounded-xl bg-[rgb(var(--selector))] px-3 py-2 text-[12px] leading-tight text-white/75 shadow-lg ring-1 ring-white/15 transition duration-300 md:hidden ${
           toast ? 'translate-y-0 opacity-100' : 'translate-y-1 opacity-0'
         }`}
       >
-        <span className="block text-[13px] font-semibold text-[#FAE999]">
+        <span className="block text-[13px] font-semibold text-pergamino-200">
           {active.id}. {active.name}
         </span>
         {active.tagline}
       </div>
 
-      <div className="flex items-center gap-1 rounded-full bg-[#1E1512] p-1.5 text-white shadow-[0_10px_30px_-8px_rgba(0,0,0,0.55)] ring-1 ring-white/15">
+      <div className="flex items-center gap-1 rounded-full bg-[rgb(var(--selector))] p-1.5 text-white shadow-[0_10px_30px_-8px_rgba(0,0,0,0.55)] ring-1 ring-white/15">
         <div className="hidden min-w-[9.5rem] flex-col justify-center pl-3 pr-2 leading-tight md:flex">
           <span className="text-[10.5px] font-medium text-white/55">
             Diseño {active.id} de {DESIGNS.length}
           </span>
-          <span className="text-[13px] font-semibold text-[#FAE999]">{active.name}</span>
+          <span className="text-[13px] font-semibold text-pergamino-200">{active.name}</span>
         </div>
 
         <div role="radiogroup" aria-label="Elegir diseño" className="flex items-center gap-1">
@@ -96,9 +96,9 @@ export default function DesignSwitcher() {
                 aria-label={`Diseño ${d.id}: ${d.name}. ${d.tagline}`}
                 title={`${d.name} · ${d.tagline}`}
                 onClick={() => setDesign(d.id)}
-                className={`grid h-8 w-8 place-items-center rounded-full text-[13px] font-bold min-[380px]:h-9 min-[380px]:w-9 tabular-nums transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAE999] ${
+                className={`grid h-8 w-8 place-items-center rounded-full text-[13px] font-bold min-[380px]:h-9 min-[380px]:w-9 tabular-nums transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pergamino-200 ${
                   selected
-                    ? 'bg-[#FAE999] text-[#241815] shadow-inner'
+                    ? 'bg-pergamino-200 text-cafe-950 shadow-inner'
                     : 'text-white/70 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -113,7 +113,7 @@ export default function DesignSwitcher() {
           onClick={() => setCollapsed(true)}
           aria-label="Ocultar el interruptor de diseños"
           title="Ocultar"
-          className="grid h-8 w-7 place-items-center rounded-full text-white/45 min-[380px]:h-9 transition hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAE999]"
+          className="grid h-8 w-7 place-items-center rounded-full text-white/45 min-[380px]:h-9 transition hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pergamino-200"
         >
           <ChevronLeft size={16} aria-hidden="true" />
         </button>

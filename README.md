@@ -27,16 +27,18 @@ Abajo a la izquierda hay una píldora con los números **1 – 5**:
 
 | # | Nombre | Idea | Tipografías |
 |---|--------|------|-------------|
-| 1 | **Cosecha** | Editorial, claro y cálido. El más cercano al sitio actual, "crecido". | Fraunces + Nunito |
-| 2 | **Tueste oscuro** | Oscuro y futurista: paneles de cristal y brillo dorado. | Unbounded + Manrope |
-| 3 | **Bento** | Todo el sitio como un mosaico de tarjetas redondeadas. | Gabarito + Figtree |
-| 4 | **Fique** | El lenguaje de los costales: esténcil, bloques y bordes gruesos. | Big Shoulders Stencil + Archivo |
-| 5 | **Ruta** | El recorrido del grano: una línea punteada baja por la página y el grano avanza con el scroll. | Bricolage Grotesque + Instrument Sans |
+| 1 | **Cosecha** | Una historia que avanza con el scroll: rueda de características, planes que se apilan y un grano que madura. | Fraunces + Nunito |
+| 2 | **Tueste oscuro** | Editorial cinético: titulares enormes, menú a pantalla completa, cintas en movimiento y tabla de revista. | Unbounded + Manrope |
+| 3 | **Bento** | Mosaico modular con navegación lateral, piezas que se inclinan en 3D y tablero de planes. | Gabarito + Figtree |
+| 4 | **Fique** | Inmersivo: escenas a pantalla completa con capas que siguen al cursor, recorrido horizontal y telón. | Big Shoulders Stencil + Archivo |
+| 5 | **Ruta** | Minimalista: blanco, una idea por pantalla, cursor de grano y selector de plan. | Bricolage Grotesque + Instrument Sans |
 
 - También funciona con las teclas **1 – 5**.
 - El diseño elegido se recuerda en el navegador.
 - Para abrir directamente un diseño: `http://localhost:5173/?d=3`
 - La flecha de la píldora la minimiza.
+
+Al cambiar de diseño pasa una cortina, se eliminan las animaciones del anterior y la página vuelve arriba.
 
 Cada diseño se carga bajo demanda: su código, sus estilos y sus fuentes solo se descargan al elegirlo.
 
@@ -49,8 +51,11 @@ src/
 │   └── assets.js       ← TODAS las imágenes (rutas, tamaño, texto alternativo)
 ├── app/
 │   ├── AppContext.jsx  ← diseño activo + vista activa (#/ y #/contacto)
+│   ├── Curtain.jsx     ← transición entre diseños y vistas
 │   └── DesignSwitcher.jsx ← el interruptor
-├── shared/             ← piezas comunes (imagen, video, animaciones, íconos)
+├── motion/
+│   └── engine.js       ← GSAP, ScrollTrigger y scroll suave (Lenis)
+├── shared/             ← piezas comunes (imagen, video, cinta, íconos)
 ├── designs/
 │   ├── registry.js     ← lista de los 5 diseños
 │   ├── d1/  Cosecha
@@ -59,10 +64,27 @@ src/
 │   ├── d4/  Fique
 │   └── d5/  Ruta
 ├── App.jsx
+├── colors.css          ← TODOS los colores, en variables CSS
 └── index.css
 ```
 
-Cada carpeta `dN/` es independiente: `index.jsx` (entrada), `Home.jsx` (Inicio), `Contact.jsx` (Contacto), sus piezas y su `styles.css`.
+Cada carpeta `dN/` es independiente: `index.jsx` (entrada), `Home.jsx` (Inicio), `Contact.jsx` (Contacto), `motion.js` (sus animaciones), `styles.css` y sus piezas en `parts/`.
+
+## Colores
+
+La paleta está en **`src/colors.css`**. En CSS se usa `rgb(var(--cafe-700) / 0.4)` y en Tailwind `bg-cafe-700/40`.
+
+## Animaciones
+
+Cada diseño llama a `useDesignMotion(setup)`, que crea sus animaciones al montarlo y las elimina al salir. Hay tres modos, visibles en el atributo `data-motion` del diseño:
+
+| Modo | Cuándo | Qué hace |
+|------|--------|----------|
+| `full` | Pantallas desde 1024 × 640 px | Todo, incluidas las escenas fijas |
+| `lite` | Móvil y tableta | Entradas y revelados sencillos |
+| `off` | La persona pidió menos movimiento en su sistema | Contenido completo, sin animación |
+
+El HTML siempre es la composición final: si una animación no corre, la página se ve completa.
 
 ## Cambiar textos, precios o enlaces
 

@@ -48,6 +48,10 @@
   --fique-500: 184 147 90; /* #B8935A */
   --fique-600: 154 119 69; /* #9A7745 */
 
+  /* Píldora que cambia de diseño */
+  --selector: 30 21 18; /* #1E1512 */
+  --selector-hover: 43 31 26; /* #2B1F1A */
+
   /* Fondo base de cada diseño */
   --fondo-cosecha: 255 253 247; /* #FFFDF7 */
   --fondo-tueste: 21 14 11; /* #150E0B */
