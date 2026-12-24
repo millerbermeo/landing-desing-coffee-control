@@ -5,11 +5,11 @@ import Img from '../../shared/Img.jsx'
 import VideoEmbed from '../../shared/VideoEmbed.jsx'
 import CallMe from './parts/CallMe.jsx'
 import Hero from './parts/Hero.jsx'
-import Inside from './parts/Inside.jsx'
 import Lot from './parts/Lot.jsx'
 import Modules from './parts/Modules.jsx'
 import Panels from './parts/Panels.jsx'
 import Pricing from './parts/Pricing.jsx'
+import Sale from './parts/Sale.jsx'
 import { Button, Container, Num, Tick } from './parts/ui.jsx'
 
 function Features() {
@@ -143,7 +143,7 @@ export default function Home() {
       <Features />
       <Smart />
       <Lot />
-      <Inside />
+      <Sale />
       <Film />
       <Future />
       <Pricing />

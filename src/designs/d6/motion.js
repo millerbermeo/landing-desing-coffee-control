@@ -113,8 +113,13 @@ export default function setup({ $, $$, mode, delay, hover, on }) {
   const film = $('[data-film]')
   if (film) gsap.fromTo(film, { clipPath: 'inset(14% 12% 14% 12% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 24px)', ease: 'none', scrollTrigger: { trigger: film, start: 'top 90%', end: 'top 35%', scrub: 0.4 } })
 
-  const inner = $('[data-inside]')
-  if (inner && full) gsap.fromTo(inner, { scale: 0.88, transformOrigin: '50% 0%' }, { scale: 1, ease: 'none', scrollTrigger: { trigger: inner, start: 'top 95%', end: 'top 35%', scrub: 0.4 } })
+  // El camión llega vacío y frena. Después empieza la carga (useDemo, en Sale.jsx)
+  const truck = $('[data-truck]')
+  if (truck) {
+    const arrive = { duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.d6-load-road', start: 'top 75%', once: true } }
+    gsap.from(truck, { x: -560, ...arrive })
+    gsap.from(inside(truck, '[data-wheel]'), { rotation: -1180, transformOrigin: '50% 50%', ...arrive })
+  }
 
   const drift = $('[data-drift]')
   if (drift) gsap.fromTo(drift, { y: full ? 90 : 24 }, { y: full ? -50 : -12, ease: 'none', scrollTrigger: { trigger: drift.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.5 } })

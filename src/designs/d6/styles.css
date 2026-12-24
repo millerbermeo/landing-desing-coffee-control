@@ -582,103 +582,660 @@ html[data-design='6'] {
   }
 }
 
-/* ── El sistema por dentro ───────────────────────────────────────────────── */
-.d6 .d6-inside-tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 2rem;
+/* ── Del pago al despacho ────────────────────────────────────────────────── */
+.d6 .d6-piece {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: clip;
+  border-radius: 28px;
+  padding: 1.5rem 1.25rem 1.25rem;
 }
 
-.d6 .d6-inside-tab {
-  min-height: 52px;
-  border-radius: 14px;
-  background: rgb(var(--cafe-100));
-  padding: 0.5rem 1rem;
-  font-weight: 600;
-  line-height: 1.2;
+.d6 .d6-piece-body {
   color: rgb(var(--cafe-700));
+  text-wrap: balance;
 }
 
-.d6 .d6-inside-tab:hover {
-  background: rgb(var(--cafe-200));
+.d6 .d6-sack {
+  position: relative;
+  display: block;
+  container-type: inline-size;
 }
 
-.d6 .d6-inside-tab[aria-pressed='true'] {
+.d6 .d6-sack svg {
+  display: block;
+  width: 100%;
+}
+
+.d6 .d6-sack-name {
+  position: absolute;
+  inset: 48% 0 auto;
+  font-size: max(11px, 21cqw);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-align: center;
+  color: rgb(var(--cafe-950));
+}
+
+/* La mezcla: una balanza. El ancho de cada costal va con la raíz de sus kilos,
+   para que el área sea la que pese. */
+.d6 .d6-blend {
   background: rgb(var(--cafe-950));
   color: rgb(var(--texto-claro));
 }
 
-.d6 .d6-inside-frame {
+.d6 .d6-blend .d6-piece-body {
+  color: rgb(var(--texto-claro-2));
+}
+
+.d6 .d6-scale {
   position: relative;
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  border-radius: 20px;
-  background: rgb(var(--cafe-100));
-  box-shadow: 0 0 0 1px rgb(var(--cafe-950) / 0.14), 0 40px 80px -40px rgb(var(--cafe-950) / 0.5);
+  margin-block: auto;
+  padding-top: 1.5rem;
 }
 
-/* En celular se ve un tercio de la captura, a un tamaño que se puede leer */
-.d6 .d6-inside-shot {
+.d6 .d6-scale-arm {
+  position: relative;
+  padding-top: calc(20.5% + 30px);
+}
+
+.d6 .d6-scale-lot {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 300%;
-  max-width: none;
-  height: auto;
-  transform: translate(var(--x), var(--y));
-  visibility: hidden;
+  bottom: 28px;
+  width: calc(17.5% * var(--k));
+  transform: translateX(-50%);
 }
 
-.d6 .d6-inside-shot:is([data-state='now'], [data-state='before']) {
-  visibility: visible;
+.d6 .d6-scale-drop {
+  color: rgb(var(--fique-300));
 }
 
-.d6 .d6-inside-shot[data-state='now'] {
-  z-index: 1;
+.d6 .d6-scale-drop[data-own] {
+  color: rgb(var(--pergamino-400));
 }
 
-.d6 .d6-inside-lens {
+.d6 .d6-scale-drop[data-on='false'] {
+  opacity: 0;
+  transform: translateY(-44px);
+}
+
+.d6 .d6-scale-factor {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  color: rgb(var(--texto-claro));
+}
+
+.d6 .d6-scale-ruler {
+  position: relative;
+  height: 30px;
+  border-radius: 8px;
+  background: rgb(var(--fique-200));
+  color: rgb(var(--cafe-800));
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.d6 .d6-scale-ruler span {
+  position: absolute;
+  top: 11px;
+  transform: translateX(-50%);
+}
+
+.d6 .d6-scale-ruler span::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 3px);
+  left: 50%;
+  width: 2px;
+  height: 8px;
+  background: rgb(var(--cafe-800) / 0.5);
+}
+
+.d6 .d6-scale-pivot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: rgb(var(--pergamino-400));
+}
+
+.d6 .d6-scale-pivot > * {
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.d6 .d6-blend-sums {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  white-space: nowrap;
+}
+
+.d6 .d6-blend-sums dt {
+  color: rgb(var(--texto-claro-2));
+}
+
+.d6 .d6-blend-sums dd {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}
+
+.d6 .d6-blend-sums small {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: rgb(var(--texto-claro-2));
+}
+
+.d6 .d6-lots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 1.25rem;
+}
+
+.d6 .d6-lots li[data-own] {
+  order: -1;
+  grid-column: 1 / -1;
+}
+
+.d6 .d6-lot-chip {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4px 8px;
+  border-radius: 14px;
+  background: rgb(var(--texto-claro) / 0.12);
+  padding: 0.75rem;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.d6 button.d6-lot-chip:hover {
+  background: rgb(var(--texto-claro) / 0.2);
+}
+
+.d6 .d6-lot-chip[data-on='false'] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px rgb(var(--texto-claro) / 0.25);
+}
+
+.d6 .d6-lot-check {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 6px;
+  background: rgb(var(--fique-300));
+  color: rgb(var(--cafe-950));
+}
+
+.d6 .d6-lot-chip[data-on='false'] .d6-lot-check {
+  background: transparent;
+  color: transparent;
+  box-shadow: inset 0 0 0 1.5px rgb(var(--texto-claro) / 0.45);
+}
+
+.d6 .d6-lot-data {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-flow: wrap;
+  column-gap: 1.25rem;
+  font-size: 0.875rem;
+  color: rgb(var(--texto-claro-2));
+}
+
+.d6 li[data-own] .d6-lot-chip {
+  background: rgb(var(--pergamino-400));
+  color: rgb(var(--cafe-950));
+}
+
+.d6 li[data-own] .d6-lot-check {
+  background: rgb(var(--cafe-950));
+  color: rgb(var(--pergamino-200));
+}
+
+.d6 li[data-own] .d6-lot-data {
+  color: inherit;
+}
+
+/* El despacho */
+.d6 .d6-load {
+  background: rgb(var(--pergamino-400));
+}
+
+.d6 .d6-load .d6-piece-body {
+  color: rgb(var(--cafe-900));
+}
+
+.d6 .d6-load-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 10px;
+  background: rgb(var(--cafe-950));
+  padding: 0.25rem 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: rgb(var(--pergamino-200));
+}
+
+.d6 .d6-load-state[data-full='true'] {
+  background: rgb(var(--hoja-800));
+  color: rgb(var(--blanco));
+}
+
+.d6 .d6-load-road {
+  margin: auto 0 0;
+  padding-top: 2.5rem;
+}
+
+.d6 .d6-truck {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.d6 .d6-bag {
+  transform-box: fill-box;
+}
+
+.d6 .d6-bag[data-on='false'] {
+  opacity: 0;
+  transform: translateY(-24px);
+}
+
+.d6 g:has(> .d6-bag[data-on='true']) > .d6-bag-gap {
+  opacity: 0;
+}
+
+.d6 .d6-truck-light {
+  opacity: 0;
+}
+
+.d6 .d6-truck[data-full='true'] .d6-truck-light {
+  opacity: 1;
+}
+
+/* Completo: avanza 14 y las ruedas giran lo que corresponde a ese tramo */
+.d6 .d6-truck[data-full='true'] .d6-truck-body {
+  transform: translateX(14px);
+}
+
+.d6 .d6-wheel {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.d6 .d6-truck[data-full='true'] .d6-wheel {
+  transform: rotate(30deg);
+}
+
+.d6 .d6-load-panel {
+  position: relative;
+  margin: 0 -1.25rem -1.25rem;
+  background: rgb(var(--pergamino-200));
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.d6 .d6-load-kg {
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.d6 .d6-load-kg small {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.d6 .d6-range {
+  --fill: calc(var(--p) * (100% - 36px) + 18px);
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin-block: 0.25rem;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+}
+
+.d6 .d6-range::-webkit-slider-runnable-track {
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(rgb(var(--cafe-950)) 0 0) 0 / var(--fill) no-repeat rgb(var(--cafe-950) / 0.18);
+}
+
+.d6 .d6-range::-moz-range-track {
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(rgb(var(--cafe-950)) 0 0) 0 / var(--fill) no-repeat rgb(var(--cafe-950) / 0.18);
+}
+
+.d6 .d6-range::-webkit-slider-thumb {
+  width: 36px;
+  height: 36px;
+  margin-top: -11px;
+  appearance: none;
+  border: 4px solid rgb(var(--cafe-950));
+  border-radius: 50%;
+  background: rgb(var(--superficie-clara));
+}
+
+.d6 .d6-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  border: 4px solid rgb(var(--cafe-950));
+  border-radius: 50%;
+  background: rgb(var(--superficie-clara));
+}
+
+/* El foco va en la perilla: alrededor de todo el control taparía las cifras */
+.d6 .d6-range:focus-visible {
+  outline: none;
+}
+
+.d6 .d6-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgb(var(--pergamino-200)), 0 0 0 6px rgb(var(--cafe-950));
+}
+
+.d6 .d6-range:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 3px rgb(var(--pergamino-200)), 0 0 0 6px rgb(var(--cafe-950));
+}
+
+/* La historia: el costal avanza sobre los granos y los va coloreando. En celular
+   baja; en escritorio va de izquierda a derecha. --n son los pasos; --i, el actual. */
+.d6 .d6-log {
+  background: rgb(var(--fique-100));
+}
+
+.d6 .d6-log-stock {
+  margin-top: 1.25rem;
+}
+
+.d6 .d6-log-stock > p {
+  margin-bottom: 0.25rem;
+}
+
+.d6 .d6-log-kg {
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+
+.d6 .d6-log-kg > span:first-child {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.d6 .d6-log-kg small {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.d6 .d6-log-sign {
+  margin-bottom: 4px;
+  color: rgb(var(--cafe-600));
+}
+
+.d6 .d6-log-track {
+  --band: 50px;
+  --sack: 60px;
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.d6 .d6-log-stage {
+  position: relative;
+}
+
+.d6 .d6-log-band {
+  position: absolute;
+  inset: calc(50% / var(--n)) calc(50% - var(--band) / 2);
+  background: rgb(var(--cafe-950));
+  clip-path: inset(0 0 calc(100% - 100% * var(--i) / (var(--n) - 1)) round 14px);
+}
+
+.d6 .d6-log-gaps {
   display: none;
 }
 
-@media (min-width: 640px) {
-  .d6 .d6-inside-tabs {
-    grid-template-columns: repeat(4, 1fr);
-  }
+.d6 .d6-log-ghost {
+  background: rgb(var(--cafe-600));
+  opacity: 0.22;
+  clip-path: inset(0 round 14px);
+}
 
-  .d6 .d6-inside-frame {
-    aspect-ratio: 2000 / 1250;
-  }
+.d6 .d6-log-walker {
+  position: absolute;
+  inset: 0;
+  color: rgb(var(--pergamino-400));
+  transform: translateY(calc(100% * var(--i) / var(--n)));
+}
 
-  .d6 .d6-inside-shot {
-    width: 100%;
-    transform: none;
+.d6 .d6-log-walker .d6-sack {
+  position: absolute;
+  top: calc(50% / var(--n) - var(--sack) * 0.58);
+  left: calc(50% - var(--sack) / 2);
+  width: var(--sack);
+}
+
+.d6 .d6-log-steps {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 4px;
+}
+
+.d6 .d6-log-step {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  grid-template-columns: 1fr auto;
+  align-content: center;
+  align-items: baseline;
+  column-gap: 0.5rem;
+  border-radius: 16px;
+  padding: 0.75rem 0.625rem;
+  text-align: left;
+}
+
+.d6 .d6-log-step:hover {
+  background: rgb(var(--cafe-950) / 0.06);
+}
+
+.d6 .d6-log-step[aria-current] {
+  background: rgb(var(--superficie-clara));
+}
+
+.d6 .d6-log-when {
+  font-size: 0.875rem;
+  color: rgb(var(--cafe-700));
+}
+
+.d6 .d6-log-effect {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: rgb(var(--cafe-600));
+}
+
+.d6 .d6-log :is(.d6-log-sign, .d6-log-effect)[data-sign='1'] {
+  color: rgb(var(--hoja-800));
+}
+
+.d6 .d6-log :is(.d6-log-sign, .d6-log-effect)[data-sign='-1'] {
+  color: rgb(var(--cereza-600));
+}
+
+/* Antes de 1024 px cada paso son dos renglones: responsable y efecto a la derecha */
+@media (max-width: 1023px) {
+  .d6 .d6-log-step > :nth-child(even) {
+    text-align: right;
   }
 }
 
-@media (min-width: 1024px) {
-  .d6 .d6-inside-frame {
-    aspect-ratio: 2000 / 1080;
+@media (max-width: 389px) {
+  .d6 .d6-log-track {
+    grid-template-columns: 54px 1fr;
   }
 
-  .d6 .d6-inside-lens {
+  .d6 .d6-log-step {
+    padding-inline: 0.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .d6 :is(.d6-log-when, .d6-log-effect) {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .d6 .d6-piece {
+    padding: 2rem;
+  }
+
+  .d6 .d6-load-panel {
+    margin: 0 -2rem -2rem;
+    padding: 1.25rem 2rem 1.75rem;
+  }
+
+  .d6 .d6-lots {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .d6 .d6-lots li[data-own] {
+    order: 0;
+    grid-column: auto;
+  }
+}
+
+/* Con ancho de sobra, los kilos y el precio van al lado del promedio */
+@media (min-width: 1200px) {
+  .d6 .d6-blend-sums {
     position: absolute;
-    bottom: -56px;
-    left: -16px;
-    z-index: 2;
+    right: 0;
+    bottom: 0;
     display: block;
-    width: 32%;
-    overflow: hidden;
-    border: 5px solid rgb(var(--pergamino-400));
-    border-radius: 20px;
-    background: rgb(var(--superficie-clara));
-    box-shadow: 0 30px 50px -24px rgb(var(--cafe-950) / 0.7);
+    line-height: 1.3;
+    text-align: right;
   }
 
-  .d6 .d6-inside-lens img {
-    max-width: none;
-    height: auto;
+  .d6 .d6-blend-sums div + div {
+    margin-top: 0.625rem;
+  }
+
+  .d6 .d6-scale-pivot {
+    padding-bottom: 1rem;
+  }
+}
+
+/* En escritorio el costal entra y sale por el piso, y en medio va sobre los granos */
+@media (min-width: 1024px) {
+  .d6 .d6-log-stock {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    margin: 0;
+  }
+
+  .d6 .d6-log-track {
+    --band: 72px;
+    --sack: 92px;
+    --side: 54px;
+    display: block;
+    margin-top: 0;
+  }
+
+  .d6 .d6-log-stage {
+    height: 200px;
+  }
+
+  .d6 .d6-log-stage::after {
+    content: '';
+    position: absolute;
+    inset: 100% -2rem auto;
+    height: 3px;
+    background: rgb(var(--cafe-950));
+  }
+
+  .d6 .d6-log-band {
+    inset: auto calc(50% / var(--n)) 0;
+    height: var(--band);
+    clip-path: inset(0 max(var(--side), 100% - 100% * var(--i) / (var(--n) - 1)) 0 var(--side) round 14px 14px 0 0);
+  }
+
+  .d6 .d6-log-ghost {
+    clip-path: inset(0 var(--side) 0 var(--side) round 14px 14px 0 0);
+  }
+
+  .d6 .d6-log-walker {
+    transform: translate(calc(100% * var(--i) / var(--n)), calc(5px - var(--band)));
+  }
+
+  .d6 .d6-log-stage[data-end] .d6-log-walker {
+    transform: translateX(calc(100% * var(--i) / var(--n)));
+  }
+
+  .d6 .d6-log-walker .d6-sack {
+    top: auto;
+    bottom: 0;
+    left: calc(50% / var(--n) - var(--sack) / 2);
+  }
+
+  .d6 .d6-log-gaps {
+    position: absolute;
+    inset: auto calc(50% / var(--n) - var(--sack) / 2) 0;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .d6 .d6-log-gaps .d6-sack {
+    width: var(--sack);
+  }
+
+  .d6 .d6-log-stage[data-end='in'] .d6-log-gaps .d6-sack:first-child,
+  .d6 .d6-log-stage[data-end='out'] .d6-log-gaps .d6-sack:last-child {
+    visibility: hidden;
+  }
+
+  .d6 .d6-log-steps {
+    grid-template-columns: repeat(var(--n), 1fr);
+    margin-top: 1rem;
+  }
+
+  .d6 .d6-log-step {
+    grid-template-columns: 1fr;
+    align-content: start;
+    padding: 0.75rem 0.25rem;
+    text-align: center;
+  }
+
+  .d6 .d6-log-when {
+    font-size: clamp(0.8125rem, 1.15vw, 0.875rem);
+  }
+
+  .d6 .d6-log-effect {
+    order: 1;
   }
 }
 
@@ -921,34 +1478,53 @@ html[data-design='6'] {
     transition: color 0.2s, border-color 0.2s;
   }
 
-  /* La captura nueva se despliega sobre la anterior y la lupa salta */
-  @keyframes d6-unroll {
-    from {
-      clip-path: inset(0 0 100% 0);
+  /* Del pago al despacho: lo que entra cae con peso; lo que sale, sube */
+  .d6 .d6-scale-drop {
+    transition: opacity 0.25s, transform 0.5s var(--out);
+  }
+
+  .d6 .d6-scale-drop[data-on='true'] {
+    transition: opacity 0.12s, transform 0.34s cubic-bezier(0.55, 0, 0.9, 0.6);
+  }
+
+  .d6 .d6-scale-pivot {
+    transition: transform 1s var(--out) 0.2s;
+  }
+
+  .d6 :is(.d6-lot-chip, .d6-lot-check, .d6-log-step, .d6-load-state) {
+    transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+  }
+
+  .d6 .d6-bag {
+    transition: opacity 0.12s, transform 0.3s cubic-bezier(0.55, 0, 0.9, 0.6);
+  }
+
+  .d6 :is(.d6-truck-body, .d6-wheel) {
+    transition: transform 1.1s var(--out);
+  }
+
+  .d6 .d6-truck-light {
+    transition: opacity 0.3s 0.25s;
+  }
+
+  .d6 .d6-log-band {
+    transition: clip-path 0.6s var(--out);
+  }
+
+  .d6 .d6-log-walker {
+    transition: transform 0.6s var(--out);
+  }
+
+  /* El costal da un saltito en cada paso */
+  @keyframes d6-hop {
+    40% {
+      transform: translateY(-14px) rotate(5deg);
     }
-    to {
-      clip-path: inset(0);
-    }
   }
 
-  @keyframes d6-lens {
-    from {
-      opacity: 0;
-      transform: translateY(40px) scale(0.86);
-    }
-  }
-
-  .d6 .d6-inside-shot[data-state='now'][data-moved='true'] {
-    animation: d6-unroll 0.8s var(--out);
-  }
-
-  .d6 .d6-inside-lens {
-    transform-origin: 0 100%;
-    animation: d6-lens 0.6s var(--out) 0.25s backwards;
-  }
-
-  .d6 .d6-inside-tab {
-    transition: background-color 0.2s, color 0.2s;
+  .d6 .d6-log-walker .d6-sack {
+    transform-origin: 50% 100%;
+    animation: d6-hop 0.42s ease-in-out;
   }
 
   /* Un movimiento nuevo empuja a los demás hacia abajo */

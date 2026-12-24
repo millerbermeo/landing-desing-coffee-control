@@ -100,7 +100,7 @@ Todo está en **`src/data/content.js`**. Al cambiar algo ahí, cambia en los 6 d
 - Textos de cada sección
 - Planes: la tabla `MATRIX` tiene una fila por característica y una columna por plan (`true` incluido, `false` no incluido, o un valor como `'3'`)
 - **Precios de referencia:** en el sitio actual la cinta aparece sin valores. Agrega elementos en `referencePrices.items` (`{ label, value }`) y la cinta aparece sola en todos los diseños.
-- **Rótulos y datos de ejemplo del diseño 6:** están en el bloque `vitrina`, al final del archivo. Las cifras de sus pantallas son inventadas y en la página dicen «Datos de ejemplo». Las de «Así se ve por dentro» son capturas reales de la cuenta demo, en `src/designs/d6/capturas/`, con nombres, documentos y teléfonos ocultos: al renovarlas, ocúltalos también. Resumen los textos generales; si cambias uno de esos, revisa también este bloque.
+- **Rótulos y datos de ejemplo del diseño 6:** están en el bloque `vitrina`, al final del archivo. Las cifras de sus pantallas son inventadas y en la página dicen «Datos de ejemplo». Resumen los textos generales; si cambias uno de esos, revisa también este bloque. En «Del pago al despacho» (`vitrina.sale`) los promedios y los totales se calculan solos a partir de los lotes.
 - **Horario:** además de `contact.hours` (el texto) está `officeHours` (los números), que el diseño 6 usa para saber si hay alguien atendiendo. Cámbialos juntos.
 - **«¿Te llamamos?»** (diseño 6): no hay servidor, así que abre WhatsApp con la solicitud ya escrita.
 

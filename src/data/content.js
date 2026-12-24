@@ -340,39 +340,6 @@ export const vitrina = {
     ],
   },
 
-  // Capturas reales de la cuenta demo (src/designs/d6/capturas).
-  inside: {
-    title: 'Así se ve por dentro',
-    intro: 'Pantallas reales de Coffee Control. Elige una y mira cómo queda registrado tu café.',
-    note: 'Capturas de la cuenta demo, con los datos personales ocultos',
-    screens: [
-      {
-        key: 'inicio',
-        name: 'Tablero del día',
-        body: 'Ingresos, peso y total liquidado, por fecha y por bodega.',
-        alt: 'Tablero de inicio de Coffee Control con los ingresos, el peso y el total liquidado del día, y una gráfica de ingresos por línea.',
-      },
-      {
-        key: 'historial',
-        name: 'Historial de ingresos',
-        body: 'Cada ingreso con su análisis, su laboratorio y su liquidación en la misma fila.',
-        alt: 'Tabla de registros de ingresos con código, tulas, peso neto, peso bruto, factor, laboratorio y liquidación.',
-      },
-      {
-        key: 'taza',
-        name: 'Laboratorio y catación',
-        body: 'Los atributos de la taza, el puntaje del lote y su gráfica sensorial.',
-        alt: 'Resultado de laboratorio con un puntaje de catación de 82,5, diez atributos y una gráfica de radar.',
-      },
-      {
-        key: 'liquidacion',
-        name: 'Liquidación de compra',
-        body: 'Destares, factor, precio por kilo y descuentos, hasta el total pagado al caficultor.',
-        alt: 'Liquidación de compra con destares, precio base, factor, precio por kilogramo, descuentos y total liquidado.',
-      },
-    ],
-  },
-
   // Ficha que acompaña a cada módulo. `bar` (de 0 a 1) dibuja una barra.
   modules: {
     ask: 'Consultar este módulo',
@@ -459,6 +426,62 @@ export const vitrina = {
       ],
     },
     liquidacion: { net: '1.250 kg', price: '$ 16.000', bonus: '+ $ 400', final: '$ 16.400', total: 20500000 },
+  },
+
+  // El mismo lote después del pago: se mezcla con otros en una venta, sale en
+  // camión y queda en el historial. Son dibujos, no pantallas del sistema.
+  // Con los lotes marcados `on`, las cuentas dan lo mismo que la ficha de Ventas:
+  //   5.000 kg · factor 92,4 · $ 16.120 por kilo
+  sale: {
+    title: 'Del pago al despacho',
+    intro: 'El lote 0248 ya está pagado. Ahora entra a una venta, sale en camión y deja su historia completa.',
+    blend: {
+      title: 'La mezcla',
+      body: 'Agrega o quita lotes. El factor y el precio de compra se ponderan por kilos.',
+      factor: 'Factor promedio',
+      price: 'Compra ponderada',
+      perKg: 'por kilo',
+      total: 'En la venta',
+      // Extremos de la regla. Los kilos deben ser múltiplos de `load.bagKg`.
+      from: 90,
+      to: 97,
+      lots: [
+        { id: '0251', kg: 1500, factor: 90.6, price: 16700, on: true },
+        { id: '0248', kg: 1250, factor: 92, price: 16400, on: true, own: true }, // el del recorrido: siempre va
+        { id: '0239', kg: 1250, factor: 93.2, price: 15800, on: true },
+        { id: '0244', kg: 1000, factor: 94.6, price: 15300, on: true },
+        { id: '0255', kg: 750, factor: 96.2, price: 14900, on: false },
+      ],
+    },
+    load: {
+      title: 'El despacho',
+      body: 'Sale completo o por partes, y siempre ves cuánto falta.',
+      bagKg: 250,
+      bagNote: 'Cada costal son 250 kg',
+      start: 3750, // kilos ya cargados al abrir
+      slider: 'Kilos despachados',
+      done: 'Despachado',
+      left: 'Falta',
+      order: 'Pedido',
+      pending: 'Pendiente',
+      complete: 'Completo',
+    },
+    log: {
+      title: 'La historia del lote',
+      body: 'Cada movimiento guarda la hora, el responsable y el inventario antes y después.',
+      stock: 'Café seco en bodega',
+      before: 'Antes',
+      after: 'Después',
+      same: 'Igual',
+      records: [
+        { name: 'Ingreso', when: 'Lunes, 8:05 a. m.', by: 'Bodega', before: 23450, after: 24700 },
+        { name: 'Análisis de factor', when: 'Lunes, 8:40 a. m.', by: 'Calidad', before: 24700, after: 24700 },
+        { name: 'Laboratorio y taza', when: 'Lunes, 10:15 a. m.', by: 'Catación', before: 24700, after: 24700 },
+        { name: 'Liquidación', when: 'Lunes, 11:00 a. m.', by: 'Caja', before: 24700, after: 24700 },
+        { name: 'Venta', when: 'Miércoles, 3:30 p. m.', by: 'Ventas', before: 24700, after: 24700 },
+        { name: 'Despacho', when: 'Jueves, 7:15 a. m.', by: 'Despachos', before: 24700, after: 23450 },
+      ],
+    },
   },
 
   future: { value: 300, suffix: '%', label: 'más productividad' },

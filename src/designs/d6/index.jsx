@@ -2,7 +2,7 @@
 // DISEÑO 6 · VITRINA — el producto en vivo
 // Parte de las ideas de mascontrol.com.co, la marca hermana (mascota, módulos,
 // "¿Te llamamos?"), con un lenguaje propio: en vez de describir el sistema, lo
-// enseña funcionando. Un lote de ejemplo recorre la página de la báscula al pago.
+// enseña funcionando. Un lote de ejemplo recorre la página, de la báscula al despacho.
 //
 //   motion.js           todas las animaciones
 //   Home.jsx            vista Inicio
@@ -12,6 +12,8 @@
 //   parts/Modules.jsx   los seis módulos: recorrido automático o carrusel
 //   parts/Panels.jsx    fotos que se abren
 //   parts/Lot.jsx       el recorrido del lote, fijo mientras se baja
+//   parts/Sale.jsx      del pago al despacho: la mezcla, el camión y la historia
+//   parts/drawings.jsx  los dibujos de Sale.jsx: costal, granos y camión
 //   parts/Pricing.jsx   buscador de plan, tarjetas y tabla comparativa
 //   parts/CallMe.jsx    formulario "¿Te llamamos?" (sale por WhatsApp)
 //   parts/Footer.jsx    pie
