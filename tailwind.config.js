@@ -13,6 +13,20 @@ export default {
         hoja: shades('hoja', [100, 200, 300, 400, 500, 600, 700, 800, 900]),
         cereza: shades('cereza', [300, 400, 500, 600, 700, 800]),
         fique: shades('fique', [100, 200, 300, 400, 500, 600]),
+        superficie: {
+          clara: 'rgb(var(--superficie-clara) / <alpha-value>)',
+          oscura: 'rgb(var(--superficie-oscura) / <alpha-value>)',
+        },
+        claro: {
+          DEFAULT: 'rgb(var(--texto-claro) / <alpha-value>)',
+          2: 'rgb(var(--texto-claro-2) / <alpha-value>)',
+        },
+        // Botón de contacto: cambia solo dentro de .cc-oscuro
+        wa: {
+          DEFAULT: 'rgb(var(--wa-fondo) / <alpha-value>)',
+          texto: 'rgb(var(--wa-texto) / <alpha-value>)',
+          hover: 'rgb(var(--wa-hover) / <alpha-value>)',
+        },
         fondo: Object.fromEntries(
           ['cosecha', 'tueste', 'bento', 'fique', 'ruta'].map((n) => [n, `rgb(var(--fondo-${n}) / <alpha-value>)`]),
         ),

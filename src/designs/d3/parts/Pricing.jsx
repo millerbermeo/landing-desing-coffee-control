@@ -6,7 +6,7 @@ import { Tile, WhatsAppLink } from './ui.jsx'
 
 const { plans } = pricing
 const LAST = plans.length - 1
-const TONE = ['white', 'sand', 'sun']
+const TONE = ['white', 'white', 'sun']
 
 /**
  * Los planes se comparan dentro del mosaico: al elegir uno, el tablero enciende
@@ -24,33 +24,33 @@ export default function Pricing() {
 
   return (
     <section id="precios" aria-labelledby="d3-precios" className="d3-grid">
-      <Tile span="col-span-2 md:col-span-12 xl:col-span-5" tone="cherry" className="flex flex-col justify-end p-7 xl:min-h-[260px] xl:p-10">
-        <h2 id="d3-precios" className="d3-type d3-pop-sm pt-16 text-[clamp(2.5rem,4.4vw,4.25rem)]">
+      <Tile span="col-span-2 md:col-span-12 xl:-order-2" tone="espresso" className="flex flex-col justify-end p-7 xl:p-10">
+        <h2 id="d3-precios" className="d3-type d3-pop-sm pt-10 text-[clamp(2.5rem,4.4vw,4.25rem)]">
           <span className="block">{pricing.titleTop}</span>
           <span className="block text-pergamino-200">{pricing.titleBottom}</span>
         </h2>
       </Tile>
 
       <Tile
-        span="order-last col-span-2 md:col-span-12 xl:order-none xl:col-span-7 xl:row-span-2"
-        tone="espresso"
+        span="order-last col-span-2 md:col-span-12 xl:order-none xl:col-span-7"
+        tone="white"
         flat
         id="d3-tablero"
         className="flex flex-col p-6 sm:p-8 xl:p-10"
         aria-live="polite"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-          <h3 className="d3-type text-[2.5rem] text-pergamino-200">{plan.name}</h3>
+          <h3 className="d3-type text-[2.5rem]">{plan.name}</h3>
           <p className="d3-type text-[2.5rem] tabular-nums" aria-hidden="true">
             {plan.includedCount}
-            <span className="text-cafe-300"> / {pricing.totalFeatures}</span>
+            <span className="text-cafe-600"> / {pricing.totalFeatures}</span>
           </p>
         </div>
         <ul className="mt-7 flex flex-1 flex-wrap content-start gap-2">
           {plan.features.map((f, i) => (
             // La clave es la posición: así la misma ficha cambia de estado en vez de recrearse
             <li key={i} data-in={f.included} className="d3-pill" style={{ '--n': i }}>
-              {f.included ? <Check aria-hidden="true" size={16} strokeWidth={3} /> : <Minus aria-hidden="true" size={16} />}
+              {f.included ? <Check aria-hidden="true" size={16} strokeWidth={3} className="text-hoja-700" /> : <Minus aria-hidden="true" size={16} />}
               <span className="sr-only">{f.included ? 'Incluido: ' : 'No incluido: '}</span>
               {f.label}
             </li>
@@ -58,7 +58,7 @@ export default function Pricing() {
         </ul>
       </Tile>
 
-      <div className="col-span-2 grid gap-3 md:col-span-12 md:grid-cols-3 xl:col-span-5 xl:grid-cols-1">
+      <div className="col-span-2 grid gap-3 md:col-span-12 md:grid-cols-3 xl:-order-1 xl:col-span-5 xl:grid-cols-1">
         {plans.map((p, i) => (
           <Tile key={p.key} tone={TONE[i]} className="p-5 sm:p-6">
             <span aria-hidden="true" className="d3-plan-ring" />

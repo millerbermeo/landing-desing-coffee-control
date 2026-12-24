@@ -48,7 +48,7 @@ export default function Design({ page }) {
         href={whatsappFab.href}
         {...external}
         aria-label={whatsappFab.label}
-        className="fixed bottom-5 right-4 z-40 grid h-14 w-14 place-items-center rounded-full bg-hoja-500 text-cafe-950 transition-transform duration-300 ease-out hover:scale-110 active:scale-90 motion-reduce:transition-none"
+        className="cc-fab fixed bottom-3 right-3 z-40 grid h-12 w-12 lg:bottom-5 lg:right-4 lg:h-14 lg:w-14 place-items-center rounded-full bg-wa text-wa-texto transition-transform duration-300 ease-out hover:scale-110 active:scale-90 motion-reduce:transition-none"
       >
         <WhatsAppIcon aria-hidden="true" className="h-7 w-7" />
       </a>

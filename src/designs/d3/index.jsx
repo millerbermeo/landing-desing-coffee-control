@@ -32,7 +32,7 @@ const MAIN_ID = 'd3-contenido'
 export default function Design({ page }) {
   const root = useDesignMotion(setup)
   return (
-    <div ref={root} className="d3 relative min-h-screen font-figtree xl:flex" style={{ '--burlap': bg(img.burlap) }}>
+    <div ref={root} className="d3 relative mx-auto min-h-screen max-w-[1920px] font-figtree xl:flex" style={{ '--burlap': bg(img.burlap) }}>
       <button
         type="button"
         onClick={() => document.getElementById(MAIN_ID)?.focus()}
@@ -53,7 +53,7 @@ export default function Design({ page }) {
         href={whatsappFab.href}
         {...external}
         aria-label={whatsappFab.label}
-        className="d3-btn !fixed bottom-4 right-4 z-40 h-14 w-14 !rounded-[20px] bg-hoja-500 !p-0 text-cafe-950 shadow-[0_12px_26px_-10px_rgb(var(--hoja-900)/0.8)]"
+        className="cc-fab d3-btn !fixed bottom-3 right-3 z-40 !min-h-[48px] w-12 lg:bottom-4 lg:right-4 lg:h-14 lg:w-14 !rounded-[20px] d3-btn-wa !p-0 shadow-[0_12px_26px_-10px_rgb(var(--cafe-950)/0.8)]"
       >
         <WhatsAppIcon aria-hidden="true" className="h-7 w-7" />
       </a>

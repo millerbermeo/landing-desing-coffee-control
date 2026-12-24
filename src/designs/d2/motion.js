@@ -90,20 +90,6 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
     })
   }
 
-  // ── El titular que cruza ───────────────────────────────────────────────────
-  const cross = $('[data-cross]')
-  if (cross && full) {
-    gsap.fromTo(
-      cross,
-      { x: () => window.innerWidth * 0.3 },
-      {
-        x: () => window.innerWidth - cross.offsetWidth - 56,
-        ease: 'none',
-        scrollTrigger: { trigger: cross, start: 'top bottom', end: 'bottom top', scrub: 0.4, invalidateOnRefresh: true },
-      },
-    )
-  } else if (cross) riseLines(cross)
-
   // ── Precios ────────────────────────────────────────────────────────────────
   const rows = $$('[data-row]')
   if (rows[0]?.offsetParent) {
@@ -151,11 +137,15 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
     end: 'max',
     onUpdate: (self) => {
       head.dataset.away = String(self.direction === 1 && self.scroll() > 160)
+      head.dataset.solid = String(self.scroll() > 160)
     },
   })
 
   if (hover && full) peek()
-  return () => delete head.dataset.away
+  return () => {
+    delete head.dataset.away
+    delete head.dataset.solid
+  }
 
   // Foto del índice: sigue al cursor, se descubre con máscara y se inclina con
   // la velocidad del movimiento.

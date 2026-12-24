@@ -53,19 +53,13 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
       type: 'words',
       autoSplit: true,
       onSplit: (self) =>
-        gsap.from(self.words, {
-          opacity: 0.16,
-          stagger: 0.1,
-          duration: 0.4,
-          ease: 'none',
-          scrollTrigger: { trigger: words, start: 'top 82%', end: full ? 'bottom 62%' : 'bottom 75%', scrub: 0.3 },
-        }),
+        gsap.from(self.words, { opacity: 0, duration: 0.3, ease: 'none', stagger: { amount: 0.5 }, scrollTrigger: { trigger: words, start: 'top 92%', once: true } }),
     })
   }
 
   const film = $('[data-film]')
   if (film) {
-    gsap.from(film, { scale: full ? 0.62 : 0.88, transformOrigin: '50% 0%', ease: 'none', scrollTrigger: { trigger: film, start: 'top 95%', end: 'top 18%', scrub: 0.4 } })
+    gsap.from(film, { scale: full ? 0.82 : 0.92, transformOrigin: '50% 0%', ease: 'none', scrollTrigger: { trigger: film, start: 'top 95%', end: 'top 18%', scrub: 0.4 } })
   }
   const soft = $('[data-soft]')
   if (soft) gsap.from(soft, { x: full ? -110 : 0, y: full ? 0 : 50, opacity: 0, duration: 0.8, scrollTrigger: { trigger: soft, start: 'top 75%', once: true } })
@@ -157,8 +151,8 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
     $$('[data-drift]').forEach((el, i) =>
       gsap.fromTo(
         el,
-        { y: () => window.innerHeight * (0.12 + (i % 2) * 0.12) },
-        { y: () => window.innerHeight * -(0.12 + (i % 2) * 0.12), ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 0.4, invalidateOnRefresh: true } },
+        { y: () => window.innerHeight * (0.05 + (i % 2) * 0.05) },
+        { y: () => window.innerHeight * -(0.05 + (i % 2) * 0.05), ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 0.4, invalidateOnRefresh: true } },
       ),
     )
   }

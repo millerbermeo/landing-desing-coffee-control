@@ -12,7 +12,7 @@ function Mark({ value }) {
       {value ? (
         <Check aria-hidden="true" size={20} strokeWidth={2.75} />
       ) : (
-        <Minus aria-hidden="true" size={18} className="text-cafe-400" />
+        <Minus aria-hidden="true" size={18} className="text-cafe-600" />
       )}
       <span className="sr-only">{value ? 'Incluido' : 'No incluido'}</span>
     </>
@@ -34,34 +34,40 @@ function Cta({ plan, className = '' }) {
 /* ── Escritorio: la tabla comparativa como página de revista ─────────────── */
 function Table() {
   return (
-    <table className="d2-table mt-28 hidden w-full table-fixed text-left lg:table">
+    <table className="d2-table mt-16 hidden w-full table-fixed text-left lg:table">
       <colgroup>
         <col className="w-[31%]" />
         <col span={3} className="w-[23%]" />
       </colgroup>
       <thead>
-        <tr>
-          <th scope="col" className="align-bottom font-normal">
-            <span className="block pb-8 text-[1.125rem] text-cafe-700">{pricing.license}</span>
-          </th>
+        {/* Plan y precio quedan a la vista mientras se recorre la tabla */}
+        <tr className="d2-table-head">
+          <td />
           {plans.map((plan, i) => (
-            <th key={plan.key} scope="col" className="pb-8 pr-6 align-bottom font-normal">
+            <th key={plan.key} scope="col" className="px-5 pb-4 pt-5 align-bottom font-normal">
+              <span className={`d2-type block text-[clamp(1.375rem,2vw,2.125rem)] ${i === LAST ? '' : 'd2-thin'}`}>{plan.name}</span>
+              <span className="mt-1.5 block whitespace-nowrap">
+                <span className="cc-line-mask inline-block overflow-clip align-bottom">
+                  <span data-price className="d2-type block text-[clamp(1.125rem,1.6vw,1.75rem)] tabular-nums">
+                    {pricing.currency} {plan.price}
+                  </span>
+                </span>
+                <span className="ml-2 text-[0.875rem] font-semibold">{pricing.period}</span>
+              </span>
+            </th>
+          ))}
+        </tr>
+        <tr>
+          <td className="pb-7 align-bottom text-[1.125rem] text-cafe-700">{pricing.license}</td>
+          {plans.map((plan, i) => (
+            <td key={plan.key} className="px-5 pb-7 pt-2 align-bottom">
               {i === LAST ? (
                 <span className="mb-3 inline-block rounded-[4px] bg-cafe-950 px-2.5 py-1 text-[0.8125rem] font-bold text-pergamino-200">
                   El más completo
                 </span>
               ) : null}
-              <span className={`d2-type block text-[clamp(1.75rem,2.7vw,2.75rem)] ${i === LAST ? '' : 'd2-thin'}`}>{plan.name}</span>
-              <span className="mt-3 block whitespace-nowrap">
-                <span className="cc-line-mask inline-block overflow-clip align-bottom">
-                  <span data-price className="d2-type block text-[clamp(1.375rem,2.05vw,2.125rem)] tabular-nums">
-                    {pricing.currency} {plan.price}
-                  </span>
-                </span>
-                <span className="ml-2 text-[0.9375rem] font-semibold">{pricing.period}</span>
-              </span>
-              <Cta plan={plan} className="mt-6 w-full max-w-[240px] !px-4" />
-            </th>
+              <Cta plan={plan} className="w-full max-w-[240px] !px-4" />
+            </td>
           ))}
         </tr>
       </thead>
@@ -72,7 +78,7 @@ function Table() {
               <span>{row.label}</span>
             </th>
             {row.values.map((value, i) => (
-              <td key={plans[i].key} className="border-t border-cafe-300 align-middle">
+              <td key={plans[i].key} className="border-t border-cafe-300 px-5 align-middle">
                 <Mark value={value} />
               </td>
             ))}
@@ -133,7 +139,7 @@ function PlanList() {
 
 export default function Pricing() {
   return (
-    <section id="precios" className="relative overflow-x-clip bg-cafe-50 py-24 text-cafe-950 lg:py-48">
+    <section id="precios" className="cc-claro relative overflow-x-clip bg-cafe-50 py-20 text-cafe-950 lg:py-32">
       <Container>
         <h2 className="d2-type text-[7.6vw] lg:text-[min(7.2vw,8rem)]">
           <span data-slide="-1" className="block">

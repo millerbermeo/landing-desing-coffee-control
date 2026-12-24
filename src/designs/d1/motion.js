@@ -1,4 +1,4 @@
-import { SplitText, gsap, revealBatch, riseLines } from '../../motion/engine.js'
+import { ScrollTrigger, SplitText, gsap, revealBatch, riseLines } from '../../motion/engine.js'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Movimiento de "Cosecha": todo está atado al scroll. Las escenas fijas solo
@@ -24,10 +24,10 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
 
   // ── Parallax ───────────────────────────────────────────────────────────────
   $$('[data-float]').forEach((el) =>
-    gsap.fromTo(el, { y: full ? 90 : 28 }, { y: full ? -90 : -28, ease: 'none', scrollTrigger: { trigger: el.parentElement, scrub: true } }),
+    gsap.fromTo(el, { y: full ? 36 : 16 }, { y: full ? -36 : -16, ease: 'none', scrollTrigger: { trigger: el.parentElement, scrub: true } }),
   )
   $$('[data-inner]').forEach((el) =>
-    gsap.fromTo(el, { yPercent: -7 }, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: el.parentElement, scrub: true } }),
+    gsap.fromTo(el, { yPercent: -3 }, { yPercent: 3, ease: 'none', scrollTrigger: { trigger: el.parentElement, scrub: true } }),
   )
   if (full) {
     $$('[data-drift]').forEach((el) => {
@@ -74,11 +74,8 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
       aria: 'none',
       autoSplit: true,
       onSplit: (self) =>
-        gsap.fromTo(
-          self.words,
-          { opacity: 0.18 },
-          { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: el, start: 'top 78%', end: 'bottom 52%', scrub: true } },
-        ),
+        // Palabra por palabra, pero de una vez: listo en 0.8 s
+        gsap.from(self.words, { opacity: 0, duration: 0.3, ease: 'none', stagger: { amount: 0.5 }, scrollTrigger: { trigger: el, start: 'top 90%', once: true } }),
     }),
   )
 
@@ -86,8 +83,8 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
   const zoom = $('[data-zoom]')
   if (zoom) {
     gsap.from(zoom, {
-      scale: full ? 0.62 : 0.88,
-      y: full ? 120 : 40,
+      scale: full ? 0.82 : 0.92,
+      y: full ? 48 : 24,
       ease: 'none',
       scrollTrigger: { trigger: zoom, start: 'top bottom', end: 'top 22%', scrub: true },
     })
@@ -223,28 +220,39 @@ function wheelScene({ $, $$ }) {
   }))
   const step = 360 / steps.length
 
-  gsap.set(photos.slice(1), { scale: 0.62, opacity: 0.45 })
+  const rest = { scale: 0.62, opacity: 0.45 }
+
+  gsap.set(photos.slice(1), rest)
   gsap.set(steps.slice(1).map((s) => s.title), { yPercent: 125 })
-  gsap.set(steps.slice(1).map((s) => s.body), { opacity: 0, y: 40 })
+  gsap.set(steps.slice(1).map((s) => s.body), { opacity: 0, y: 24 })
 
   const scene = wheel.closest('.d1-wheel-scene')
   gsap.from($('[data-wheel-disc]'), { scale: 0, duration: 0.8, scrollTrigger: { trigger: scene, start: 'top 55%', once: true } })
 
-  const tl = gsap.timeline({
-    defaults: { ease: 'power2.inOut', duration: 0.6 },
-    scrollTrigger: { trigger: scene, start: 'top top', end: 'bottom bottom', scrub: 0.6 },
+  // El scroll elige la parada y el cambio corre completo: el texto nunca se
+  // queda a medio camino.
+  let current = 0
+  const show = (i) => {
+    if (i === current) return
+    const up = i > current ? 1 : -1
+    current = i
+    const turn = { duration: 0.8, ease: 'power3.out', overwrite: true }
+    gsap.to(wheel, { rotation: step * i, ...turn })
+    photos.forEach((photo, k) => gsap.to(photo, { rotation: -step * i, ...(k === i ? { scale: 1, opacity: 1 } : rest), ...turn }))
+    steps.forEach((s, k) => {
+      if (k === i) {
+        gsap.fromTo(s.title, { yPercent: 125 * up }, { yPercent: 0, duration: 0.5, ease: 'power3.out', delay: 0.12, overwrite: true })
+        gsap.fromTo(s.body, { opacity: 0, y: 24 * up }, { opacity: 1, y: 0, duration: 0.4, delay: 0.18, overwrite: true })
+      } else {
+        gsap.to(s.title, { yPercent: -125 * up, duration: 0.25, ease: 'power2.in', overwrite: true })
+        gsap.to(s.body, { opacity: 0, duration: 0.2, overwrite: true })
+      }
+    })
+  }
+  ScrollTrigger.create({
+    trigger: scene,
+    start: 'top top',
+    end: 'bottom bottom',
+    onUpdate: (self) => show(Math.min(steps.length - 1, Math.floor(self.progress * steps.length))),
   })
-  steps.slice(1).forEach((next, i) => {
-    const at = i + 0.35
-    const prev = steps[i]
-    tl.to(wheel, { rotation: step * (i + 1) }, at)
-    tl.to(photos, { rotation: -step * (i + 1) }, at)
-    tl.to(photos[i], { scale: 0.62, opacity: 0.45 }, at)
-    tl.to(photos[i + 1], { scale: 1, opacity: 1 }, at)
-    tl.to(prev.title, { yPercent: -125, duration: 0.3, ease: 'power2.in' }, at)
-    tl.to(prev.body, { opacity: 0, y: -40, duration: 0.25, ease: 'power2.in' }, at)
-    tl.to(next.title, { yPercent: 0, duration: 0.35, ease: 'power2.out' }, at + 0.28)
-    tl.to(next.body, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, at + 0.34)
-  })
-  tl.to({}, { duration: 0.4 })
 }

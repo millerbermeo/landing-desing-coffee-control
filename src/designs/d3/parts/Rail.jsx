@@ -58,12 +58,12 @@ function Service({ onNavigate }) {
   return (
     <ul className="text-[0.875rem] font-semibold text-cafe-800">
       <li className={row}>
-        <Clock aria-hidden="true" size={16} className="shrink-0 text-cafe-500" />
+        <Clock aria-hidden="true" size={16} className="shrink-0 text-cafe-600" />
         <span className="leading-tight">{topbar.hours}</span>
       </li>
       <li>
         <a href={contact.emailHref} onClick={onNavigate} className={`${row} hover:underline`}>
-          <Mail aria-hidden="true" size={16} className="shrink-0 text-cafe-500" />
+          <Mail aria-hidden="true" size={16} className="shrink-0 text-cafe-600" />
           <span className="min-w-0 leading-tight">
             {topbar.email.split('@')[0]}@<wbr />
             {topbar.email.split('@')[1]}
@@ -83,22 +83,25 @@ function Service({ onNavigate }) {
 /** Escritorio: riel fijo a la izquierda. */
 export function Rail() {
   return (
-    <header className="sticky top-0 hidden h-[100svh] w-[248px] shrink-0 flex-col gap-3 p-3 pb-[88px] pr-0 xl:flex">
-      <PageLink
-        data-rail
-        page="inicio"
-        aria-label="Coffee Control, ir al inicio"
-        className="grid place-items-center rounded-[26px] bg-white px-6 py-5 transition-transform duration-300 active:scale-95"
-      >
-        <Img asset={img.logo} eager className="h-auto w-full max-w-[168px]" />
-      </PageLink>
-      <nav data-rail aria-label="Principal" className="rounded-[26px] bg-white p-2.5">
+    <header className="sticky top-0 hidden h-[100svh] w-[248px] shrink-0 flex-col gap-3 p-3 pb-[68px] pr-0 xl:flex">
+      {/* La entrada mueve la caja y el enlace hace su propia transición: juntas en
+          el mismo elemento se pisaban y la tarjeta quedaba corrida a la izquierda */}
+      <div data-rail>
+        <PageLink
+          page="inicio"
+          aria-label="Coffee Control, ir al inicio"
+          className="grid place-items-center rounded-[26px] bg-superficie-clara px-5 py-5 transition-transform duration-300 hover:scale-[1.02] active:scale-95"
+        >
+          <Img asset={img.logo} eager className="h-auto w-full max-w-[168px]" />
+        </PageLink>
+      </div>
+      <nav data-rail aria-label="Principal" className="rounded-[26px] bg-superficie-clara p-2.5">
         <NavList />
       </nav>
       <div data-rail>
         <Login className="w-full" />
       </div>
-      <div data-rail className="rounded-[26px] bg-white px-4 py-3 [@media(max-height:680px)]:hidden">
+      <div data-rail className="rounded-[26px] bg-superficie-clara px-4 py-3 [@media(max-height:680px)]:hidden">
         <Service />
       </div>
     </header>
@@ -139,7 +142,7 @@ export function TopBar() {
         onClick={close}
         className={`fixed inset-0 bg-fondo-bento transition-opacity duration-300 ${open ? 'opacity-95' : 'pointer-events-none opacity-0'}`}
       />
-      <div className="relative flex h-[64px] items-center justify-between rounded-[24px] bg-white pl-4 pr-2 shadow-[0_10px_24px_-18px_rgb(var(--cafe-950)/0.8)]">
+      <div className="relative flex h-[64px] items-center justify-between rounded-[24px] bg-superficie-clara pl-4 pr-2 shadow-[0_10px_24px_-18px_rgb(var(--cafe-950)/0.8)]">
         <PageLink page="inicio" aria-label="Coffee Control, ir al inicio" onClick={() => setOpen(false)}>
           <Img asset={img.logo} eager className="h-11 w-auto" />
         </PageLink>
@@ -163,13 +166,13 @@ export function TopBar() {
         className={`d3-sheet absolute inset-x-0 top-full max-h-[calc(100svh-76px)] overflow-y-auto p-3 ${open ? '' : 'pointer-events-none'}`}
       >
         <div className="grid grid-cols-2 gap-3 pb-20">
-          <nav aria-label="Menú principal" className="col-span-2 rounded-[26px] bg-white p-2.5" style={{ '--i': 0 }}>
+          <nav aria-label="Menú principal" className="col-span-2 rounded-[26px] bg-superficie-clara p-2.5" style={{ '--i': 0 }}>
             <NavList onNavigate={close} />
           </nav>
           <div className="col-span-2" style={{ '--i': 1 }}>
             <Login onNavigate={close} className="w-full" />
           </div>
-          <div className="col-span-2 rounded-[26px] bg-white px-5 py-3 sm:col-span-1" style={{ '--i': 2 }}>
+          <div className="col-span-2 rounded-[26px] bg-superficie-clara px-5 py-3 sm:col-span-1" style={{ '--i': 2 }}>
             <Service onNavigate={close} />
           </div>
           <ul className="col-span-2 grid grid-cols-3 gap-3 sm:col-span-1" style={{ '--i': 3 }}>

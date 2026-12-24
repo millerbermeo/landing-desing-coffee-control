@@ -23,7 +23,7 @@ pnpm preview    # sirve dist/ en local para revisarla
 
 ## El interruptor de diseños
 
-Abajo a la izquierda hay una píldora con los números **1 – 5**:
+Abajo a la izquierda hay una píldora compacta con el diseño activo (por ejemplo **2/5**). Al pulsarla se abre y muestra los números **1 – 5**:
 
 | # | Nombre | Idea | Tipografías |
 |---|--------|------|-------------|
@@ -36,7 +36,8 @@ Abajo a la izquierda hay una píldora con los números **1 – 5**:
 - También funciona con las teclas **1 – 5**.
 - El diseño elegido se recuerda en el navegador.
 - Para abrir directamente un diseño: `http://localhost:5173/?d=3`
-- La flecha de la píldora la minimiza.
+- En móvil y tableta, cerrada, es una pestaña fina pegada al borde izquierdo.
+- Se cierra con la flecha, con Escape o pulsando fuera.
 
 Al cambiar de diseño pasa una cortina, se eliminan las animaciones del anterior y la página vuelve arriba.
 
@@ -74,6 +75,9 @@ Cada carpeta `dN/` es independiente: `index.jsx` (entrada), `Home.jsx` (Inicio),
 
 La paleta está en **`src/colors.css`**. En CSS se usa `rgb(var(--cafe-700) / 0.4)` y en Tailwind `bg-cafe-700/40`.
 
+- Verde solo para WhatsApp, contacto y estados positivos. Los botones usan `--wa-fondo`, `--wa-texto` y `--wa-hover`, que cambian solos dentro de `.cc-oscuro` y `.cc-claro`.
+- Al añadir o renombrar un color en `tailwind.config.js` hay que reiniciar `pnpm dev`.
+
 ## Animaciones
 
 Cada diseño llama a `useDesignMotion(setup)`, que crea sus animaciones al montarlo y las elimina al salir. Hay tres modos, visibles en el atributo `data-motion` del diseño:
@@ -108,6 +112,8 @@ pnpm assets:download
 Ese comando descarga las 30 imágenes a `public/` y crea `.env.local` con `VITE_ASSET_BASE=.` para que se usen las copias locales. Después reinicia `pnpm dev` o vuelve a ejecutar `pnpm build`.
 
 Para reemplazar una imagen, cambia su ruta en `src/data/assets.js`.
+
+Las texturas sin unión del diseño 4 (`fique.jpg` y `follaje.jpg`) están en `src/designs/d4/` y no dependen de esa ruta.
 
 ## Navegación
 

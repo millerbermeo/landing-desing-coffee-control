@@ -23,7 +23,7 @@ export function Bean({ size = 22, className = '', ...rest }) {
 
 /** Botón magnético: motion.js mueve el contenedor y, un poco más, el texto. */
 export function Button({ ghost = false, whatsapp = false, page, section, href, className = '', wrapClassName = '', children, ...rest }) {
-  const cls = `d5-btn w-full ${ghost ? 'd5-btn-ghost' : ''} ${className}`
+  const cls = `d5-btn w-full ${whatsapp ? 'd5-btn-wa' : ghost ? 'd5-btn-ghost' : ''} ${className}`
   const inner = (
     <>
       {whatsapp ? <WhatsAppIcon aria-hidden="true" className="h-5 w-5 shrink-0" /> : null}

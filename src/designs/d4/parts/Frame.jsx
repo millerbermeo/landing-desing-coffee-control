@@ -38,7 +38,7 @@ export function Socials({ className = '' }) {
             href={href}
             {...external}
             aria-label={label}
-            className="grid h-11 w-11 place-items-center transition-transform duration-300 hover:-translate-y-1 hover:text-pergamino-300 active:scale-90"
+            className="grid h-11 w-11 place-items-center transition-transform duration-300 hover:-translate-y-1 hover:text-pergamino-200 active:scale-90"
           >
             <Icon aria-hidden="true" className="h-[18px] w-[18px]" />
           </a>
@@ -75,7 +75,7 @@ function MobileMenu({ open, onClose }) {
               className={`transition duration-500 [transition-timing-function:var(--out)] ${open ? 'translate-x-0 opacity-100' : '-translate-x-16 opacity-0'}`}
               style={{ transitionDelay: open ? `${100 + i * 60}ms` : '0ms' }}
             >
-              <NavItem item={item} onNavigate={onClose} className="d4-type flex min-h-[72px] items-center text-[3.75rem] aria-[current=page]:text-pergamino-300" />
+              <NavItem item={item} onNavigate={onClose} className="d4-type flex min-h-[72px] items-center text-[3.75rem] aria-[current=page]:text-pergamino-200" />
             </li>
           ))}
         </ul>
@@ -83,7 +83,7 @@ function MobileMenu({ open, onClose }) {
           href={links.login}
           {...external}
           onClick={onClose}
-          className="d4-type mt-5 flex min-h-[60px] items-center justify-center gap-3 bg-pergamino-300 text-[1.625rem] text-cafe-950"
+          className="d4-cap mt-5 flex min-h-[60px] items-center justify-center gap-3 bg-pergamino-200 text-[1.125rem] text-cafe-950"
         >
           <Img asset={img.mascotFace} alt="" className="h-9 w-auto" />
           {loginLabel}
@@ -98,12 +98,12 @@ function MobileMenu({ open, onClose }) {
         </li>
         <li>
           <a href={contact.emailHref} className="flex min-h-[44px] items-center gap-3">
-            <Mail aria-hidden="true" size={18} className="text-pergamino-300" />
+            <Mail aria-hidden="true" size={18} className="text-pergamino-200" />
             {topbar.email}
           </a>
         </li>
         <li className="flex min-h-[44px] items-center gap-3">
-          <Clock aria-hidden="true" size={18} className="text-pergamino-300" />
+          <Clock aria-hidden="true" size={18} className="text-pergamino-200" />
           {topbar.hours}
         </li>
         <li className="-ml-3 mt-2">
@@ -139,7 +139,7 @@ export function TopBar() {
             <ul className="flex h-full">
               {nav.map((item) => (
                 <li key={item.label} className="h-full">
-                  <NavItem item={item} className="d4-nav d4-type" />
+                  <NavItem item={item} className="d4-nav d4-cap" />
                 </li>
               ))}
             </ul>
@@ -153,7 +153,7 @@ export function TopBar() {
           </PageLink>
           <div className="hidden h-full items-center justify-end lg:flex">
             <Socials className="mr-2 !hidden xl:!flex" />
-            <a href={links.login} {...external} className="d4-nav d4-type gap-3 bg-cafe-800">
+            <a href={links.login} {...external} className="d4-nav d4-cap gap-3 bg-cafe-800">
               <Img asset={img.mascotFace} alt="" eager className="h-8 w-auto" />
               {loginLabel}
             </a>
@@ -164,7 +164,7 @@ export function TopBar() {
             aria-expanded={open}
             aria-controls={MENU_ID}
             onClick={() => (open ? close() : setOpen(true))}
-            className="d4-type flex h-11 items-center gap-2.5 bg-pergamino-300 px-4 text-[1.375rem] text-cafe-950 active:scale-95 lg:hidden"
+            className="d4-cap flex h-11 items-center gap-2.5 bg-pergamino-200 px-4 text-[1rem] text-cafe-950 active:scale-95 lg:hidden"
           >
             {open ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
             {open ? 'Cerrar' : 'Menú'}
@@ -182,12 +182,12 @@ export function BottomBar() {
     <div data-bar="bottom" className="pointer-events-none fixed inset-x-0 bottom-0 z-40 hidden h-[80px] bg-cafe-950 text-cafe-100 lg:block">
       <ul className="pointer-events-auto absolute inset-y-0 right-[104px] flex items-center gap-8 text-[0.9375rem] font-medium">
         <li className="hidden items-center gap-2.5 xl:flex">
-          <Clock aria-hidden="true" size={16} className="text-pergamino-300" />
+          <Clock aria-hidden="true" size={16} className="text-pergamino-200" />
           {topbar.hours}
         </li>
         <li>
           <a href={contact.emailHref} className="flex h-11 items-center gap-2.5">
-            <Mail aria-hidden="true" size={16} className="text-pergamino-300" />
+            <Mail aria-hidden="true" size={16} className="text-pergamino-200" />
             <span className="d4-ul">{topbar.email}</span>
           </a>
         </li>
@@ -198,7 +198,7 @@ export function BottomBar() {
           </a>
         </li>
       </ul>
-      <span aria-hidden="true" data-reel className="absolute inset-x-0 top-0 block h-[4px] origin-left bg-pergamino-300" style={{ transform: 'scaleX(0)' }} />
+      <span aria-hidden="true" data-reel className="absolute inset-x-0 top-0 block h-[4px] origin-left bg-pergamino-200" style={{ transform: 'scaleX(0)' }} />
     </div>
   )
 }
@@ -207,9 +207,9 @@ export function BottomBar() {
 export function PriceTape({ data = referencePrices }) {
   if (!data?.items?.length) return null
   return (
-    <aside aria-label={data.label} className="relative z-10 bg-pergamino-300 py-2.5 text-cafe-950">
+    <aside aria-label={data.label} className="relative z-10 bg-pergamino-200 py-2.5 text-cafe-950">
       <Marquee duration={36}>
-        <span className="d4-type mx-7 text-[1.25rem]">{data.label}</span>
+        <span className="d4-cap mx-7 text-[1rem]">{data.label}</span>
         {data.items.map((item) => (
           <span key={item.label} className="mx-7 whitespace-nowrap font-semibold">
             {item.label} <strong className="ml-1.5 tabular-nums">{item.value}</strong>

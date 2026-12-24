@@ -30,7 +30,7 @@ const MAIN_ID = 'd2-contenido'
 export default function Design({ page }) {
   const root = useDesignMotion(setup)
   return (
-    <div ref={root} className="d2 relative min-h-screen font-manrope">
+    <div ref={root} className="d2 cc-oscuro relative min-h-screen font-manrope">
       <button
         type="button"
         onClick={() => document.getElementById(MAIN_ID)?.focus()}
@@ -48,7 +48,7 @@ export default function Design({ page }) {
         href={whatsappFab.href}
         {...external}
         aria-label={whatsappFab.label}
-        className="d2-btn d2-btn-wa !fixed bottom-4 right-4 z-40 !min-h-[56px] w-14 !p-0"
+        className="cc-fab d2-btn d2-btn-wa !fixed bottom-3 right-3 z-40 !min-h-[48px] w-12 !p-0 lg:bottom-4 lg:right-4 lg:!min-h-[56px] lg:w-14"
       >
         <WhatsAppIcon aria-hidden="true" className="h-7 w-7" />
       </a>

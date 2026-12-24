@@ -8,17 +8,17 @@ import { Container, Roll, external } from './ui.jsx'
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-x-clip">
+    <footer className="relative overflow-x-clip bg-superficie-oscura">
       {/* El recorrido del café, en marcha continua */}
       <Marquee duration={46} repeat={2} className="bg-pergamino-200 py-7 lg:py-10">
         <Img asset={img.mascotTimeline} className="mr-16 h-[84px] w-auto max-w-none lg:h-[128px]" />
       </Marquee>
 
-      <Container className="grid gap-x-10 gap-y-12 pt-20 lg:grid-cols-12 lg:pt-32">
+      <Container className="grid gap-x-10 gap-y-12 pt-16 lg:grid-cols-12 lg:pt-24">
         <p data-lines className="text-[1.375rem] font-medium leading-snug text-cafe-50 lg:col-span-5 lg:text-[1.75rem]">
           {brand.description}
         </p>
-        <nav aria-label="Pie de página" className="lg:col-span-3 lg:col-start-7">
+        <nav aria-label="Pie de página" className="lg:col-span-3 lg:col-start-6 xl:col-start-7">
           <ul className="text-[1.0625rem] font-bold">
             {nav.map((item) => (
               <li key={item.label}>
@@ -40,7 +40,7 @@ export default function Footer() {
             </li>
           </ul>
         </nav>
-        <ul className="text-[1.0625rem] lg:col-span-3">
+        <ul className="text-[1.0625rem] lg:col-span-4 xl:col-span-3">
           <li>
             <a href={contact.phoneHref} className="flex min-h-[42px] items-center">
               <span className="d2-ul">{contact.phoneDisplay}</span>
@@ -60,13 +60,13 @@ export default function Footer() {
         </ul>
       </Container>
 
-      <Container className="pt-16 lg:pt-28">
+      <Container className="pt-14 lg:pt-20">
         <p aria-hidden="true" className="d2-type cc-line-mask overflow-clip whitespace-nowrap text-[8.9vw] text-pergamino-200 lg:text-[9.9vw] min-[1680px]:text-[10.4rem]">
           <span data-foot-name className="block">
             {brand.name}
           </span>
         </p>
-        <div className="mt-6 flex flex-col gap-3 border-t border-cafe-800 pb-28 pt-5 text-[0.9375rem] text-cafe-300 md:flex-row md:items-center md:justify-between lg:pb-24">
+        <div className="mt-6 flex flex-col gap-3 border-t border-cafe-700 pb-24 pt-5 text-[0.9375rem] text-cafe-300 md:flex-row md:items-center md:justify-between lg:pb-24">
           <p className="md:order-2">{brand.copyright}</p>
           <SocialLinks className="text-cafe-50" />
         </div>

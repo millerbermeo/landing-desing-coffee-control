@@ -24,7 +24,7 @@ export function CoffeeBeanIcon({ size = 24, className, ...rest }) {
         <ellipse cx="12" cy="12" rx="6.6" ry="9.4" fill="currentColor" />
         <path
           d="M12 2.8c-3 3.4 3 5.8 0 9.2s3 5.8 0 9.2"
-          stroke="var(--bean-crease, rgba(255,255,255,0.85))"
+          stroke="var(--bean-crease, rgb(var(--superficie-clara) / 0.85))"
           strokeWidth="1.5"
           strokeLinecap="round"
         />

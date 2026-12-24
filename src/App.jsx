@@ -145,7 +145,24 @@ function Stage() {
   )
 }
 
+// Marca <html data-arriba> mientras se ve la primera pantalla. Ahí ya hay botones
+// de contacto, así que el flotante de WhatsApp espera (ver .cc-fab en index.css).
+function useAtTop() {
+  useEffect(() => {
+    const root = document.documentElement
+    const update = () => root.toggleAttribute('data-arriba', window.scrollY < window.innerHeight * 0.35)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+}
+
 export default function App() {
+  useAtTop()
   return (
     <AppProvider>
       <Stage />

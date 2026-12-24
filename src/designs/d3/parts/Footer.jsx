@@ -7,7 +7,7 @@ import { Tile, external } from './ui.jsx'
 export default function Footer() {
   return (
     <footer className="d3-grid pt-3">
-      <Tile span="col-span-2 md:col-span-12" tone="sun" flat className="overflow-hidden px-5 pb-6 pt-8 xl:px-10">
+      <Tile span="col-span-2 md:col-span-12" tone="sand" flat className="overflow-hidden px-5 pb-6 pt-8 xl:px-10">
         <Img data-march asset={img.mascotTimeline} className="h-auto w-[720px] max-w-none sm:w-full sm:max-w-full" />
       </Tile>
 
@@ -30,12 +30,12 @@ export default function Footer() {
             href={href}
             {...external}
             aria-label={label}
-            className="d3-btn min-h-[92px] !rounded-[26px] bg-white !px-0"
+            className="d3-btn min-h-[92px] !rounded-[26px] bg-superficie-clara !px-0"
           >
             <Icon aria-hidden="true" className="h-6 w-6" />
           </a>
         ))}
-        <ul data-cell className="col-span-3 rounded-[30px] bg-white px-6 py-4 text-[0.9375rem] font-semibold">
+        <ul data-cell className="col-span-3 rounded-[30px] bg-superficie-clara px-6 py-4 text-[0.9375rem] font-semibold">
           {[
             { text: contact.phoneDisplay, href: contact.phoneHref },
             { text: topbar.email, href: contact.emailHref },

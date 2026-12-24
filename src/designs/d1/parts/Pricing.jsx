@@ -9,7 +9,7 @@ const LAST = plans.length - 1
 const TONES = [
   { sheet: 'bg-cafe-100 text-cafe-950', soft: 'text-cafe-700', off: 'text-cafe-600', on: 'bg-cafe-800', none: 'bg-cafe-300' },
   { sheet: 'bg-pergamino-200 text-cafe-950', soft: 'text-cafe-800', off: 'text-cafe-700', on: 'bg-cafe-900', none: 'bg-pergamino-400' },
-  { sheet: 'bg-cafe-900 text-pergamino-100', soft: 'text-cafe-200', off: 'text-cafe-300', on: 'bg-pergamino-200', none: 'bg-cafe-700' },
+  { sheet: 'cc-oscuro bg-cafe-900 text-pergamino-100', soft: 'text-cafe-200', off: 'text-cafe-300', on: 'bg-pergamino-200', none: 'bg-cafe-700' },
 ]
 
 function Price({ plan, className = '' }) {
@@ -105,7 +105,7 @@ function PlanTabs() {
   }
 
   return (
-    <div className="mt-10 lg:hidden">
+    <div className="mt-8 lg:hidden">
       <div className="sticky top-[68px] z-20 -mx-6 bg-fondo-cosecha px-6 py-3 sm:-mx-8 sm:px-8">
         <div
           role="tablist"
@@ -182,10 +182,10 @@ function PlanTabs() {
 
 export default function Pricing() {
   return (
-    <section id="precios" className="pt-24 lg:pt-36">
+    <section id="precios" className="pt-16 lg:pt-20">
       <Container>
         <SectionTitle top={pricing.titleTop} bottom={pricing.titleBottom} />
-        <ol className="mt-16 hidden space-y-8 pb-6 lg:block">
+        <ol className="mt-10 hidden space-y-6 lg:block">
           {plans.map((plan, i) => (
             <Sheet key={plan.key} plan={plan} index={i} />
           ))}

@@ -27,7 +27,7 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
     .filter((el) => !inHero(el) && el.offsetParent)
     .forEach((el, i) =>
       gsap.from(el, {
-        scale: 1.5,
+        scale: 1.25,
         opacity: 0,
         transformOrigin: '30% 50%',
         duration: 0.45,
@@ -143,9 +143,9 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
       },
 
       future(tl) {
-        tl.from($('[data-future-title]'), { scale: 0.72, opacity: 0.35, duration: 0.6, ease: 'power1.out' }, 0)
-        tl.from($('[data-future-art]'), { yPercent: 85, scale: 1.35, duration: 0.65, ease: 'power2.out' }, 0.05)
-        tl.from($('[data-future-copy]'), { y: 260, opacity: 0, duration: 0.35, ease: 'power2.out' }, 0.5)
+        tl.from($('[data-future-title]'), { scale: 0.86, transformOrigin: '20% 50%', duration: 0.5, ease: 'power1.out' }, 0)
+        tl.from($('[data-future-art]'), { yPercent: 40, scale: 1.15, duration: 0.5, ease: 'power2.out' }, 0)
+        tl.from($('[data-future-copy]'), { y: 90, opacity: 0, duration: 0.2, ease: 'power2.out' }, 0.05)
         tl.to({}, { duration: 0.15 })
       },
 
@@ -154,7 +154,7 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
         tl.to($('[data-curtain="left"]'), { xPercent: -130, skewX: 5, ...open }, 0.04)
         tl.to($('[data-curtain="right"]'), { xPercent: 130, skewX: -5, ...open }, 0.04)
         tl.from($('[data-screen]'), { scale: 0.55, z: -300, rotationX: 24, duration: 0.7, ease: 'power2.out' }, 0.08)
-        tl.from($('[data-cinema-copy]'), { x: -120, opacity: 0, duration: 0.35, ease: 'power2.out' }, 0.5)
+        tl.from($('[data-cinema-copy]'), { x: -80, opacity: 0, duration: 0.2, ease: 'power2.out' }, 0.3)
         tl.to({}, { duration: 0.15 })
       },
 

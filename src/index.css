@@ -30,6 +30,11 @@
     display: block;
   }
 
+  /* Respuesta mínima al pulsar; cada diseño añade la suya. */
+  :where(a, button, summary):active {
+    opacity: 0.85;
+  }
+
   :focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 3px;
@@ -51,6 +56,38 @@ html.lenis body {
 .cc-line-mask {
   padding-block: 0.14em 0.24em;
   margin-block: -0.14em -0.24em;
+}
+
+/* Botón flotante de WhatsApp: no tapa la primera pantalla, entra al bajar.
+   Con .cc-fab-fijo se queda siempre en escritorio (Fique le reserva un hueco). */
+:root:root .cc-fab {
+  transition: opacity 0.25s ease-out, visibility 0.25s, transform 0.3s ease-out, background-color 0.25s;
+}
+
+:root[data-arriba] .cc-fab {
+  visibility: hidden;
+  opacity: 0;
+}
+
+@media (min-width: 1024px) {
+  :root[data-arriba] .cc-fab-fijo {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+/* Interruptor de diseños al abrirse */
+@keyframes cc-switcher-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cc-switcher-in {
+    animation: cc-switcher-in 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
 /* Cinta en movimiento: ver src/shared/Marquee.jsx */
@@ -78,6 +115,10 @@ html.lenis body {
 @media (prefers-reduced-motion: reduce) {
   .cc-marquee-track {
     animation: none;
+  }
+
+  :root:root .cc-fab {
+    transition: none;
   }
 
   *,

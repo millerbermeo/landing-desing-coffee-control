@@ -137,9 +137,9 @@
 }
 
 .d1 .d1-btn-wa {
-  --fill: rgb(var(--hoja-300));
-  background: rgb(var(--hoja-500));
-  color: rgb(var(--cafe-950));
+  --fill: rgb(var(--wa-hover));
+  background: rgb(var(--wa-fondo));
+  color: rgb(var(--wa-texto));
 }
 
 .d1 .d1-btn-line {
@@ -219,7 +219,7 @@
 
 /* ── Hero ────────────────────────────────────────────────────────────────── */
 .d1[data-motion='full'] .d1-hero {
-  height: 230svh;
+  height: 160svh;
 }
 
 .d1[data-motion='full'] .d1-hero-stage {
@@ -235,7 +235,7 @@
 
 .d1[data-motion='full'] .d1-wheel-scene {
   display: block;
-  height: 560svh;
+  height: 380svh;
 }
 
 .d1[data-motion='full'] .d1-feature-list {
@@ -262,9 +262,9 @@
   position: absolute;
   left: calc(var(--r) * var(--cos));
   top: calc(var(--r) * var(--sin));
-  width: min(25vw, 44svh, 380px);
+  width: min(25vw, 44svh, 340px);
   aspect-ratio: 314 / 290;
-  margin: calc(min(25vw, 44svh, 380px) * -0.4618) 0 0 calc(min(25vw, 44svh, 380px) * -0.5);
+  margin: calc(min(25vw, 44svh, 340px) * -0.4618) 0 0 calc(min(25vw, 44svh, 340px) * -0.5);
 }
 
 /* ── Planes: hojas que se apilan ─────────────────────────────────────────── */
@@ -278,12 +278,7 @@
 /* ── Comercializadora inteligente: el titular se queda, las fotos pasan ──── */
 .d1[data-motion='full'] .d1-smart-title {
   position: sticky;
-  top: var(--head-h);
-  height: var(--stage-h);
-}
-
-.d1[data-motion='full'] .d1-smart-photos {
-  margin-top: -30svh;
+  top: calc(var(--head-h) + 12svh);
 }
 
 /* ── Fique ───────────────────────────────────────────────────────────────── */

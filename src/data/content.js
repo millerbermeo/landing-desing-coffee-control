@@ -14,7 +14,7 @@ export const brand = {
   name: 'Coffee Control',
   description:
     'Software de gestión administrativa diseñado a la medida para comercializadoras, trilladoras y cooperativas de café.',
-  copyright: '© Copyright 2020 - Coffee Control todos los derechos reservados',
+  copyright: `© Copyright ${new Date().getFullYear()} - Coffee Control todos los derechos reservados`,
 }
 
 export const contact = {

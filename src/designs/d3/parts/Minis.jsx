@@ -75,8 +75,8 @@ export function Gauge() {
 export function Seals() {
   return (
     <div data-mini="seals" className="flex gap-2.5">
-      {['bg-hoja-500', 'bg-pergamino-300', 'bg-cereza-400'].map((c) => (
-        <span key={c} data-part className={`grid h-14 w-14 place-items-center rounded-full ${c} text-cafe-950`}>
+      {['bg-hoja-700 text-superficie-clara', 'bg-pergamino-300 text-cafe-950', 'bg-cereza-600 text-superficie-clara'].map((c) => (
+        <span key={c} data-part className={`grid h-14 w-14 place-items-center rounded-full ${c}`}>
           <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
             <path d="M5 12.6l4.6 4.4L19 7.4" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>

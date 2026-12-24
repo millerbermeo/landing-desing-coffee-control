@@ -79,7 +79,7 @@
   height: 420px;
   margin: -210px 0 0 -210px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(255 255 255 / 0.28), transparent);
+  background: radial-gradient(closest-side, rgb(var(--superficie-clara) / 0.28), transparent);
   opacity: 0;
 }
 
@@ -112,6 +112,11 @@
   transition: transform 0.45s var(--spring);
 }
 
+.d3 .d3-btn-wa {
+  background: rgb(var(--wa-fondo));
+  color: rgb(var(--wa-texto));
+}
+
 .d3 .d3-btn svg {
   flex-shrink: 0;
   transition: transform 0.45s var(--spring);
@@ -125,6 +130,10 @@
 @media (hover: hover) {
   .d3 .d3-btn:hover {
     transform: translateY(-3px) scale(1.03);
+  }
+
+  .d3 .d3-btn-wa:hover {
+    background: rgb(var(--wa-hover));
   }
 
   .d3 .d3-btn:hover svg {
@@ -232,13 +241,20 @@
   transition-delay: calc(var(--n) * 9ms);
 }
 
+@media (min-width: 1536px) {
+  .d3 .d3-pill {
+    min-height: 44px;
+    font-size: 1.0625rem;
+  }
+}
+
 .d3 .d3-pill::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: rgb(var(--pergamino-200));
+  background: rgb(var(--cafe-100));
   transform: scale(0.7);
   opacity: 0;
   transition: transform 0.45s var(--spring), opacity 0.25s ease;
@@ -255,8 +271,8 @@
 }
 
 .d3 .d3-pill[data-in='false'] {
-  opacity: 0.62;
-  transform: scale(0.94);
+  color: rgb(var(--cafe-600));
+  transform: scale(0.96);
 }
 
 .d3 .d3-plan-ring {

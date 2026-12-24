@@ -18,7 +18,7 @@ export default function Footer({ band = true }) {
     <footer className="relative">
       {band ? <div aria-hidden="true" className="d1-burlap h-24 lg:h-32" /> : null}
 
-      <Container className={`relative pb-28 lg:pb-14 ${band ? '' : 'pt-14 lg:pt-20'}`}>
+      <Container className={`relative pb-24 ${band ? '' : 'pt-14 lg:pt-20'}`}>
         <PageLink
           page="inicio"
           aria-label="Coffee Control, ir al inicio"
@@ -36,13 +36,13 @@ export default function Footer({ band = true }) {
           <ul className="text-[1.0625rem] font-semibold text-cafe-800 lg:col-span-4 lg:col-start-8">
             <li>
               <a href={contact.phoneHref} className={rowLink}>
-                <Phone aria-hidden="true" size={18} className="shrink-0 text-cafe-500" />
+                <Phone aria-hidden="true" size={18} className="shrink-0 text-cafe-600" />
                 <span className="d1-ul lining-nums">{contact.phoneDisplay}</span>
               </a>
             </li>
             <li>
               <a href={contact.emailHref} className={rowLink}>
-                <Mail aria-hidden="true" size={18} className="shrink-0 text-cafe-500" />
+                <Mail aria-hidden="true" size={18} className="shrink-0 text-cafe-600" />
                 <span className="d1-ul">{topbar.email}</span>
               </a>
             </li>
@@ -53,7 +53,7 @@ export default function Footer({ band = true }) {
               </a>
             </li>
             <li className="flex min-h-[44px] items-center gap-3">
-              <Clock aria-hidden="true" size={18} className="shrink-0 text-cafe-500" />
+              <Clock aria-hidden="true" size={18} className="shrink-0 text-cafe-600" />
               {topbar.hours}
             </li>
           </ul>

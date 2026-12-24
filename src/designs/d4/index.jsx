@@ -17,7 +17,6 @@ import '@fontsource-variable/archivo/standard.css'
 import './styles.css'
 
 import { whatsappFab } from '../../data/content.js'
-import { bg, img } from '../../data/assets.js'
 import { useDesignMotion } from '../../motion/engine.js'
 import { WhatsAppIcon } from '../../shared/icons.jsx'
 import Contact from './Contact.jsx'
@@ -32,11 +31,11 @@ const MAIN_ID = 'd4-contenido'
 export default function Design({ page }) {
   const root = useDesignMotion(setup)
   return (
-    <div ref={root} className="d4 relative min-h-screen font-archivo" style={{ '--burlap': bg(img.burlap) }}>
+    <div ref={root} className="d4 relative min-h-screen font-archivo" >
       <button
         type="button"
         onClick={() => document.getElementById(MAIN_ID)?.focus()}
-        className="fixed left-4 top-3 z-[90] -translate-y-[300%] bg-pergamino-300 px-5 py-2.5 font-bold text-cafe-950 focus:translate-y-0"
+        className="fixed left-4 top-3 z-[90] -translate-y-[300%] bg-pergamino-200 px-5 py-2.5 font-bold text-cafe-950 focus:translate-y-0"
       >
         Saltar al contenido
       </button>
@@ -51,7 +50,7 @@ export default function Design({ page }) {
         href={whatsappFab.href}
         {...external}
         aria-label={whatsappFab.label}
-        className="fixed bottom-3 right-4 z-40 grid h-14 w-14 place-items-center bg-hoja-500 text-cafe-950 transition-transform duration-300 ease-out hover:-translate-y-1 active:scale-90 motion-reduce:transition-none lg:right-6"
+        className="cc-fab cc-fab-fijo fixed bottom-3 right-3 z-40 grid h-12 w-12 lg:h-14 lg:w-14 place-items-center bg-wa text-wa-texto lg:bg-hoja-500 lg:text-cafe-950 transition-transform duration-300 ease-out hover:-translate-y-1 active:scale-90 motion-reduce:transition-none lg:right-6"
       >
         <WhatsAppIcon aria-hidden="true" className="h-7 w-7" />
       </a>

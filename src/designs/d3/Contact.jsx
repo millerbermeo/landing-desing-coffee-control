@@ -9,7 +9,7 @@ function LinkTile({ href, icon: Icon, children, span, tone = 'white', out = fals
     <Tile as="a" href={href} {...(out ? external : {})} span={span} tone={tone} className="flex min-h-[150px] flex-col justify-between p-5">
       <span className="flex items-start justify-between">
         <Icon aria-hidden="true" size={26} strokeWidth={2.1} className="d3-pop" />
-        <Arrow className="!h-10 !w-10 bg-black/[0.07]" />
+        <Arrow className="!h-10 !w-10 bg-cafe-950/[0.07]" />
       </span>
       <span className="text-[1.0625rem] font-bold leading-tight xl:text-[1.125rem]">{children}</span>
     </Tile>
@@ -26,7 +26,7 @@ export default function Contact() {
             <span data-title>{contactPage.title}</span>
           </h1>
         </Tile>
-        <Tile span="col-span-2 md:col-span-4" tone="sun" className="grid min-h-[240px] place-items-end justify-center px-6 pt-8">
+        <Tile span="col-span-2 md:col-span-4" tone="sand" className="grid min-h-[240px] place-items-end justify-center px-6 pt-8">
           <div data-ring className="d3-pop origin-bottom">
             <Img asset={img.mascotPhone} eager className="h-auto w-[200px] xl:w-[234px]" />
           </div>
@@ -36,13 +36,13 @@ export default function Contact() {
       <div className="grid gap-3 xl:grid-cols-2">
         {contactPage.cards.map((card, i) => (
           <section key={card.key} aria-label={card.title} className="grid grid-cols-2 content-start gap-3">
-            <Tile span="col-span-2" tone={i ? 'leaf' : 'cherry'} className="flex min-h-[210px] flex-col justify-between gap-8 p-7 xl:p-9">
+            <Tile span="col-span-2" tone={i ? 'espresso' : 'cherry'} className="flex min-h-[210px] flex-col justify-between gap-8 p-7 xl:p-9">
               <h2 className="d3-type d3-pop text-[clamp(2.5rem,4.2vw,4rem)]">{card.title}</h2>
               <WhatsAppLink href={card.cta.href} className="sm:self-start">
                 {card.cta.label}
               </WhatsAppLink>
             </Tile>
-            <LinkTile href={card.phoneHref} icon={Phone} span="col-span-2 sm:col-span-1" tone="sun">
+            <LinkTile href={card.phoneHref} icon={Phone} span="col-span-2 sm:col-span-1">
               <span className="whitespace-nowrap tabular-nums">{card.phoneDisplay}</span>
             </LinkTile>
             <LinkTile href={card.download.href} icon={FileDown} span="col-span-2 sm:col-span-1" tone="sand" out>
@@ -53,10 +53,10 @@ export default function Contact() {
               {card.email.split('@')[1]}
             </LinkTile>
             <Tile span="col-span-2 sm:col-span-1" className="min-h-[150px]">
-              <div className="d3-clip">
+              <div className="d3-clip bg-superficie-clara">
                 <div
                   aria-hidden="true"
-                  className="absolute -right-10 top-1/2 h-[380px] w-[290px] -translate-y-1/2 scale-[0.42] bg-no-repeat"
+                  className="absolute -right-10 top-1/2 h-[380px] w-[290px] -translate-y-1/2 scale-[0.42] bg-no-repeat mix-blend-multiply"
                   style={{ backgroundImage: bg(img.colombiaMap), backgroundSize: '1920px auto', backgroundPosition: '-1592px -36px' }}
                 />
               </div>

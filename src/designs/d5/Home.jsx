@@ -6,10 +6,10 @@ import VideoEmbed from '../../shared/VideoEmbed.jsx'
 import Pricing from './parts/Pricing.jsx'
 import { Bean, Button, Container, Count } from './parts/ui.jsx'
 
-/* Una línea, una imagen, dos botones. Un grano rueda por debajo del titular. */
+/* Una línea, dos botones juntos, una imagen. Un grano rueda por debajo del titular. */
 function Hero() {
   return (
-    <div className="flex min-h-[100svh] flex-col items-center px-6 pb-24 pt-[112px] text-center sm:px-10 lg:pb-6 lg:pt-[104px]">
+    <div className="flex min-h-[100svh] flex-col items-center px-6 pb-16 pt-[104px] text-center sm:px-10 lg:pb-6 lg:pt-[96px]">
       <p data-hero-fade className="text-[1.125rem] font-semibold text-cereza-600">
         {hero.eyebrow}
       </p>
@@ -22,26 +22,22 @@ function Hero() {
           <Bean size={20} />
         </span>
       </div>
-      <div className="mt-6 grid w-full max-w-[1200px] xl:max-w-[min(1200px,calc(100%-88px))] flex-1 items-center gap-8 lg:mt-2 lg:grid-cols-[1fr_auto_1fr]">
-        <div data-hero-art className="lg:order-2">
-          <Img asset={img.heroDevices} eager className="mx-auto h-auto w-full max-w-[620px] lg:h-[min(calc(100svh-330px),38vw)] lg:w-auto lg:max-w-none" />
-        </div>
-        <div data-hero-fade className="lg:order-1 lg:text-left">
-          <Button page="inicio" section={hero.ctaPrimary.section} wrapClassName="w-full sm:w-auto">
-            {hero.ctaPrimary.label}
-          </Button>
-        </div>
-        <div data-hero-fade className="-mt-4 lg:order-3 lg:mt-0 lg:text-right">
-          <Button ghost whatsapp href={hero.ctaSecondary.href} wrapClassName="w-full sm:w-auto">
-            {hero.ctaSecondary.label}
-          </Button>
-        </div>
+      <div data-hero-fade className="mt-5 flex w-full flex-wrap justify-center gap-3 lg:mt-3">
+        <Button page="inicio" section={hero.ctaPrimary.section} wrapClassName="flex-1 sm:flex-none">
+          {hero.ctaPrimary.label}
+        </Button>
+        <Button whatsapp href={hero.ctaSecondary.href} wrapClassName="flex-1 sm:flex-none">
+          {hero.ctaSecondary.label}
+        </Button>
+      </div>
+      <div data-hero-art className="mt-8 flex w-full flex-1 items-center lg:mt-4">
+        <Img asset={img.heroDevices} eager className="mx-auto h-auto w-full max-w-[620px] lg:h-[min(calc(100svh-400px),40vw,730px)] lg:w-auto lg:max-w-none" />
       </div>
     </div>
   )
 }
 
-/* El párrafo se enciende palabra por palabra mientras la cifra llega a 100 */
+/* El párrafo se enciende de una vez, palabra por palabra, y la cifra llega a 100 */
 function Hundred() {
   return (
     <Container className="flex flex-col justify-center py-24 lg:min-h-[100svh]">
@@ -56,7 +52,7 @@ function Hundred() {
 function Tour() {
   return (
     <section id="caracteristicas" className="d5-tour">
-      <div className="flex flex-col py-24 lg:py-0 lg:pt-[7svh]">
+      <div className="flex flex-col py-24 lg:py-0 lg:pt-[5svh]">
         <Container>
           <h2 data-rise className="d5-type text-[10.5vw] sm:text-[4rem] lg:text-[min(3vw,3rem)]">
             {features.titleTop} <span className="text-cereza-600">{features.titleBottom}</span>
@@ -67,7 +63,7 @@ function Tour() {
             {features.items.map((item) => (
               <li key={item.key} data-panel className="d5-panel">
                 <div data-panel-img>
-                  <Img asset={img.features[item.key]} className="h-auto w-[230px] lg:w-[min(314px,40svh)]" />
+                  <Img asset={img.features[item.key]} className="h-auto w-full max-w-[460px] lg:max-w-[628px]" />
                 </div>
                 <div>
                   <h3 data-panel-title className="d5-type mt-6 text-[2.75rem]">
@@ -81,7 +77,7 @@ function Tour() {
             ))}
           </ul>
         </Container>
-        <Container className="d5-stops pb-[112px]">
+        <Container className="d5-stops pb-[64px]">
           <div className="relative">
             <span aria-hidden="true" className="d5-dots-x absolute left-0 top-[20px] w-[calc(100%*5/6)]" />
             <ol className="relative grid grid-cols-6">
@@ -144,7 +140,7 @@ function Film() {
         </p>
       </Container>
       <Container className="mt-14 lg:mt-20">
-        <figure data-film>
+        <figure data-film className="mx-auto max-w-[1280px]">
           <VideoEmbed
             id={automate.youtubeId}
             title={automate.videoTitle}
@@ -164,13 +160,14 @@ function Film() {
 }
 
 const DRIFT = [
-  { '--y': '16%', '--l': '3.5vw' },
-  { '--y': '31%', '--r': '6vw' },
-  { '--y': '48%', '--l': '6vw' },
-  { '--y': '63%', '--r': '4.5vw' },
+  { '--y': '12%', '--l': 'max(3.5vw, 50vw - 900px)' },
+  { '--y': '32%', '--r': 'max(6vw, 50vw - 860px)' },
+  { '--y': '53%', '--l': 'max(6vw, 50vw - 860px)' },
+  { '--y': '74%', '--r': 'max(4.5vw, 50vw - 900px)' },
 ]
 
-/* El titular se queda quieto en el centro y las fotos pasan a los lados */
+/* El titular se queda quieto en el centro y las fotos pasan a los lados. La
+   última sigue a la vista cuando termina la sección */
 function Smart() {
   return (
     <section id="inteligente" className="d5-drift relative py-24 lg:py-0">
@@ -200,7 +197,7 @@ function Smart() {
 
 function CallUs() {
   return (
-    <section id="llamanos" className="flex items-center py-24 lg:min-h-[100svh]">
+    <section id="llamanos" className="flex items-center py-24 lg:py-20">
       <Container className="lg:text-center">
         <h2 data-rise className="d5-type mx-auto max-w-[24em] text-[8.4vw] !leading-[1.1] !tracking-[-0.035em] sm:text-[2.75rem] lg:text-[min(3.1vw,3.25rem)]">
           {callUs.parts.map((part, i) =>

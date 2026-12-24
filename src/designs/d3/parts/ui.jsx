@@ -4,13 +4,13 @@ import { WhatsAppIcon } from '../../../shared/icons.jsx'
 export const external = { target: '_blank', rel: 'noopener noreferrer' }
 
 const TONES = {
-  white: 'bg-white text-cafe-950',
-  espresso: 'bg-cafe-900 text-cafe-50',
-  cafe: 'bg-cafe-700 text-cafe-50',
+  white: 'bg-superficie-clara text-cafe-950',
+  espresso: 'cc-oscuro bg-cafe-900 text-cafe-50',
+  cafe: 'cc-oscuro bg-cafe-700 text-cafe-50',
   sun: 'bg-pergamino-200 text-cafe-950',
   sand: 'bg-cafe-200 text-cafe-950',
-  leaf: 'bg-hoja-800 text-white',
-  cherry: 'bg-cereza-700 text-white',
+  leaf: 'cc-oscuro bg-hoja-900 text-claro',
+  cherry: 'cc-oscuro bg-cereza-700 text-claro',
   burlap: 'bg-fique-400 bg-cover bg-center text-cafe-950',
 }
 
@@ -37,7 +37,7 @@ export function Tile({ as: Tag = 'div', span = '', tone = 'white', className = '
   )
 }
 
-export function Arrow({ className = 'bg-black/10' }) {
+export function Arrow({ className = 'bg-cafe-950/10' }) {
   return (
     <span aria-hidden="true" className={`d3-arrow ${className}`}>
       <ArrowUpRight size={21} strokeWidth={2.4} />
@@ -47,7 +47,7 @@ export function Arrow({ className = 'bg-black/10' }) {
 
 export function WhatsAppLink({ href, children, className = '', ...rest }) {
   return (
-    <a href={href} {...external} className={`d3-btn bg-hoja-500 text-cafe-950 ${className}`} {...rest}>
+    <a href={href} {...external} className={`d3-btn d3-btn-wa ${className}`} {...rest}>
       <WhatsAppIcon aria-hidden="true" className="h-5 w-5" />
       {children}
     </a>

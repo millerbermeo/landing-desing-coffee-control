@@ -3,7 +3,7 @@ import { contactPage } from '../../data/content.js'
 import { HangingLeaves } from './Home.jsx'
 import { Container, Layer, Stamp, WhatsAppButton, external } from './parts/ui.jsx'
 
-const HEAD = ['bg-cereza-700 text-pergamino-100', 'bg-cafe-950 text-pergamino-300']
+const HEAD = ['bg-cereza-700 text-pergamino-100', 'bg-cafe-950 text-pergamino-200']
 
 function Row({ icon: Icon, href, out = false, children }) {
   const Tag = href ? 'a' : 'div'
@@ -28,9 +28,9 @@ export default function Contact() {
       <HangingLeaves />
       <Container className="relative pb-24 pt-[150px] lg:pb-36 lg:pt-[min(12.5vw,18svh)]">
         <Layer depth={0.25}>
-          <Stamp as="h1" lines={[contactPage.title]} className="text-[17.6vw] text-cafe-950 lg:text-[min(18.4vw,19.5rem)]" />
+          <Stamp as="h1" lines={[contactPage.title]} className="text-[17.6vw] text-cafe-950 lg:text-[min(16vw,17rem)]" />
         </Layer>
-        <p data-hero-in className="d4-type mt-4 w-fit bg-cereza-700 px-4 py-3 text-[1.75rem] !leading-none text-pergamino-100 lg:text-[min(3.2vw,3.25rem)]">
+        <p data-hero-in className="d4-cap mt-4 w-fit bg-cereza-700 px-4 py-2.5 text-[1.0625rem] !leading-snug text-pergamino-100 lg:text-[clamp(1.25rem,1.9vw,2rem)]">
           {contactPage.subtitle}
         </p>
         <ul className="d4-3d mt-14 grid gap-8 lg:mt-20 lg:grid-cols-2 lg:gap-14">

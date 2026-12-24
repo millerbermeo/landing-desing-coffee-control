@@ -118,7 +118,7 @@ export default function Pricing() {
                   className={`absolute text-cereza-600 transition duration-500 [transition-timing-function:var(--out)] ${f.included ? 'scale-100 opacity-100' : '-rotate-45 scale-0 opacity-0'}`}
                   style={{ transitionDelay: 'inherit' }}
                 />
-                <X size={15} className={`absolute text-cafe-400 transition duration-300 ${f.included ? 'scale-0 opacity-0' : 'scale-100 opacity-100'}`} />
+                <X size={15} className={`absolute text-cafe-600 transition duration-300 ${f.included ? 'scale-0 opacity-0' : 'scale-100 opacity-100'}`} />
               </span>
               <span className="sr-only">{f.included ? 'Incluido: ' : 'No incluido: '}</span>
               {f.label}

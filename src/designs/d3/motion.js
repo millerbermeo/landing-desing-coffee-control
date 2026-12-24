@@ -15,7 +15,7 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
   gsap.set(cells, { opacity: 0, y: full ? 90 : 44, scale: 0.9, rotationX: full ? -14 : 0, transformOrigin: '50% 100%' })
   let first = true
   ScrollTrigger.batch(cells, {
-    start: 'top 94%',
+    start: 'top bottom',
     once: true,
     onEnter: (batch) => {
       gsap.to(batch, {

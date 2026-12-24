@@ -97,8 +97,8 @@
 }
 
 .d2 .d2-btn-wa {
-  background: rgb(var(--hoja-500));
-  color: rgb(var(--cafe-950));
+  background: rgb(var(--wa-fondo));
+  color: rgb(var(--wa-texto));
 }
 
 .d2 .d2-btn-ink {
@@ -111,6 +111,10 @@
     transform: translateY(4px);
   }
 
+  .d2 .d2-btn-wa:hover {
+    background: rgb(var(--wa-hover));
+  }
+
   .d2 .d2-btn-wa:hover svg {
     transform: rotate(360deg);
   }
@@ -119,6 +123,12 @@
 /* ── Cabecera: se retira al bajar y vuelve al subir ──────────────────────── */
 .d2 .d2-head {
   transition: transform 0.5s var(--out);
+}
+
+/* Fuera de la portada lleva fondo: el contenido no se cruza con el menú */
+.d2 .d2-head[data-solid='true'],
+.d2[data-motion='off'] .d2-head {
+  background: rgb(var(--fondo-tueste));
 }
 
 .d2 .d2-head[data-away='true'] {
@@ -175,20 +185,13 @@
   visibility: hidden; /* la muestra motion.js cuando el cursor entra al índice */
 }
 
-.d2[data-motion='full'] .d2-cross {
-  width: max-content;
-  white-space: nowrap;
-  padding-left: 3.5rem;
-  font-size: 13vw;
-}
-
 @media (hover: hover) and (min-width: 1024px) {
   .d2 .d2-peek {
     display: block;
   }
 
   .d2 .d2-index:hover .d2-row {
-    opacity: 0.32;
+    opacity: 0.6;
   }
 
   .d2 .d2-index .d2-row:hover {
@@ -214,6 +217,32 @@
 
 .d2 .d2-table tbody tr {
   position: relative;
+}
+
+/* El encabezado se queda arriba; baja lo justo cuando vuelve la cabecera */
+.d2 .d2-table-head > * {
+  position: sticky;
+  top: 84px;
+  z-index: 2;
+  background: rgb(var(--cafe-50));
+  box-shadow: inset 0 -1px rgb(var(--cafe-950));
+}
+
+.d2:has(.d2-head[data-away='true']) .d2-table-head > * {
+  top: 0;
+}
+
+/* Premium, resaltado con un fondo de miel muy suave */
+.d2 .d2-table tr > :last-child {
+  background: color-mix(in srgb, rgb(var(--pergamino-200)) 34%, rgb(var(--cafe-50)));
+}
+
+.d2 .d2-table-head > :last-child {
+  border-radius: 8px 8px 0 0;
+}
+
+.d2 .d2-table tbody tr:last-child > :last-child {
+  border-radius: 0 0 8px 8px;
 }
 
 .d2 .d2-table tbody th > span {

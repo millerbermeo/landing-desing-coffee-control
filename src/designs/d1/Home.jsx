@@ -99,7 +99,7 @@ function Features() {
           <div aria-hidden="true" className="absolute left-[66vw] top-1/2">
             <span
               data-wheel-disc
-              className="block h-[min(31vw,54svh)] w-[min(31vw,54svh)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-pergamino-200"
+              className="block h-[min(31vw,54svh,540px)] w-[min(31vw,54svh,540px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-pergamino-200"
             />
           </div>
           <div data-wheel className="d1-wheel" aria-hidden="true">
@@ -139,9 +139,9 @@ function Features() {
         </div>
       </div>
 
-      <Container className="d1-feature-list pt-24">
+      <Container className="d1-feature-list pt-16">
         <SectionTitle top={features.titleTop} bottom={features.titleBottom} />
-        <ul className="mt-12 grid gap-x-12 gap-y-16 sm:grid-cols-2">
+        <ul className="mt-10 grid gap-x-12 gap-y-12 sm:grid-cols-2">
           {features.items.map((item, i) => (
             <li key={item.key} className={i % 2 ? 'sm:mt-20' : ''}>
               <div className="relative grid max-w-[420px] place-items-center py-4">
@@ -169,24 +169,24 @@ function Features() {
 /* ── Escena 4 · Futuro: el texto se enciende palabra por palabra ─────────── */
 function Future() {
   return (
-    <section id="futuro" className="relative mt-24 lg:mt-40">
+    <section id="futuro" className="relative mt-16 lg:mt-20">
       <div data-band aria-hidden="true" className="absolute inset-0 origin-bottom bg-pergamino-200" />
-      <Container className="relative py-20 lg:pb-28 lg:pt-36">
+      <Container className="relative py-16 lg:py-20">
         <h2
           data-rise
-          className="d1-display-xl text-balance text-[12.4vw] text-cafe-950 sm:text-[9vw] lg:text-[min(8vw,8.25rem)]"
+          className="d1-display-xl text-balance text-[12.4vw] text-cafe-950 sm:text-[9vw] lg:text-[min(6.4vw,7rem)]"
         >
           {future.title}
         </h2>
-        <div className="mt-10 grid items-center gap-x-12 gap-y-12 lg:mt-20 lg:grid-cols-12">
+        <div className="mt-8 grid items-center gap-x-12 gap-y-10 lg:mt-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <Img data-float asset={img.mascotDashboard} className="mx-auto h-auto w-full max-w-[720px]" />
+            <Img data-float asset={img.mascotDashboard} className="mx-auto h-auto w-full max-w-[600px]" />
           </div>
           <div className="lg:col-span-6">
-            <p data-words className="d1-lead text-[1.375rem] text-cafe-950 lg:text-[clamp(1.5rem,2.15vw,2.125rem)]">
+            <p data-words className="d1-lead text-[1.375rem] text-cafe-950 lg:text-[clamp(1.375rem,1.8vw,1.875rem)]">
               {future.body}
             </p>
-            <WhatsAppLink data-fade href={future.cta.href} className="mt-10 w-full sm:w-auto">
+            <WhatsAppLink data-fade href={future.cta.href} className="mt-8 w-full sm:w-auto">
               {future.cta.label}
             </WhatsAppLink>
           </div>
@@ -199,7 +199,7 @@ function Future() {
 /* ── Escena 5 · Video ────────────────────────────────────────────────────── */
 function Video() {
   return (
-    <section id="video" className="overflow-x-clip py-24 lg:py-44">
+    <section id="video" className="overflow-x-clip py-16 lg:py-24">
       <Container>
         <div className="grid gap-x-12 gap-y-6 lg:grid-cols-12 lg:items-end">
           <h2 data-rise className="d1-display text-balance text-[clamp(2.5rem,5vw,4.75rem)] text-cafe-950 lg:col-span-6">
@@ -209,7 +209,7 @@ function Video() {
             {automate.body}
           </p>
         </div>
-        <figure data-zoom className="mx-auto mt-12 max-w-[980px] lg:mt-20">
+        <figure data-zoom className="mx-auto mt-10 max-w-[980px] lg:mt-12">
           <VideoEmbed
             id={automate.youtubeId}
             title={automate.videoTitle}
@@ -230,39 +230,32 @@ function Video() {
   )
 }
 
-/* ── Escena 6 · Las fotos pasan por delante del titular ──────────────────── */
-const PLACES = [
-  'lg:ml-[2%]',
-  'lg:ml-auto lg:mr-[4%] lg:mt-[-6svh]',
-  'lg:ml-[14%] lg:mt-[16svh]',
-  'lg:ml-auto lg:mr-[10%] lg:mt-[-2svh]',
-]
-
+/* ── Escena 6 · El titular acompaña a la izquierda mientras pasan las fotos ─ */
 function Smart() {
   return (
-    <section id="inteligente" className="relative overflow-x-clip pb-24 lg:pb-[24svh]">
-      <div className="d1-smart-title grid place-items-center px-6 pb-12 sm:px-8 lg:px-12 lg:pb-0">
-        <h2
-          data-rise
-          className="d1-display-xl w-full max-w-[1300px] text-balance text-[12.4vw] text-cafe-950 sm:text-[9vw] lg:text-center lg:text-[min(9.4vw,9.75rem)]"
-        >
-          {smart.title}
-        </h2>
-      </div>
-      <Container className="d1-smart-photos relative">
-        <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:block">
+    <section id="inteligente" className="relative overflow-x-clip pb-20 lg:pb-28">
+      <Container className="grid gap-x-12 gap-y-10 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <h2
+            data-rise
+            className="d1-smart-title d1-display-xl text-balance text-[12.4vw] text-cafe-950 sm:text-[9vw] lg:text-[min(4.8vw,4.75rem)]"
+          >
+            {smart.title}
+          </h2>
+        </div>
+        <ul className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:col-span-7">
           {smart.items.map((item, i) => (
-            <li key={item.key} data-drift={i % 2 ? 1.5 : 0.7} className={`lg:w-[min(36vw,500px)] ${PLACES[i]}`}>
+            <li key={item.key} data-drift={i % 2 ? 0.5 : 0.2} className={`w-full max-w-[474px] ${i % 2 ? 'sm:translate-y-12' : ''}`}>
               <figure className="group overflow-hidden rounded-[22px] bg-cafe-900 text-pergamino-100">
                 <div className="aspect-[474/290] overflow-hidden">
-                  <div data-inner className="h-full w-full scale-[1.16]">
+                  <div data-inner className="h-full w-full scale-[1.08]">
                     <Img
                       asset={img.smart[item.key]}
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transform-none"
                     />
                   </div>
                 </div>
-                <figcaption className="d1-display px-6 py-5 text-[1.625rem] lg:text-[1.875rem]">{item.title}</figcaption>
+                <figcaption className="d1-display px-5 py-4 text-[1.5rem] xl:text-[1.75rem]">{item.title}</figcaption>
               </figure>
             </li>
           ))}
@@ -275,15 +268,15 @@ function Smart() {
 /* ── Escena final · Llámenos ─────────────────────────────────────────────── */
 function CallUs() {
   return (
-    <section id="llamanos" className="relative overflow-clip pb-24 lg:pb-32">
+    <section id="llamanos" className="relative overflow-clip pb-20 lg:pb-20">
       {/* Mapa de Colombia del sitio original, arriba a la derecha */}
       <div
         aria-hidden="true"
         data-map
-        className="absolute inset-0 hidden bg-cover bg-no-repeat mix-blend-multiply lg:block"
+        className="absolute inset-0 hidden bg-cover bg-no-repeat mix-blend-multiply [mask-image:linear-gradient(to_left,black_36%,transparent_44%)] lg:block"
         style={{ backgroundImage: bg(img.colombiaMap), backgroundPosition: 'right top' }}
       />
-      <Container className="relative lg:pt-24">
+      <Container className="relative lg:pt-10">
         <h2 className="d1-display max-w-[54rem] text-[clamp(1.875rem,3.6vw,3.375rem)] !leading-[1.14] text-cafe-950" data-fade>
           {callUs.parts.map((part, i) =>
             part.highlight ? (
@@ -299,7 +292,7 @@ function CallUs() {
           {callUs.note}
         </p>
 
-        <div className="mt-14 grid items-end gap-x-12 gap-y-6 lg:mt-24 lg:grid-cols-[auto_1fr]">
+        <div className="mt-10 grid items-end gap-x-12 gap-y-6 lg:mt-12 lg:grid-cols-[auto_1fr]">
           <div data-ring className="w-[150px] origin-bottom lg:w-[234px]">
             <Img asset={img.mascotPhone} className="h-auto w-full" />
           </div>
@@ -320,7 +313,7 @@ function CallUs() {
             </a>
           </div>
         </div>
-        <div className="mt-12 flex flex-col gap-10 lg:mt-16 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-10 flex flex-col gap-10 lg:mt-10 lg:flex-row lg:items-center lg:justify-between">
           <WhatsAppLink data-fade href={callUs.cta.href} className="w-full sm:w-auto sm:self-start lg:self-auto">
             {callUs.cta.label}
           </WhatsAppLink>

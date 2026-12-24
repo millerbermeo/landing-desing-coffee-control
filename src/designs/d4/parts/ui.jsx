@@ -1,4 +1,3 @@
-import { bg, img } from '../../../data/assets.js'
 import { PageLink } from '../../../app/AppContext.jsx'
 import { WhatsAppIcon } from '../../../shared/icons.jsx'
 
@@ -25,12 +24,12 @@ export function Layer({ depth = 0.2, className = '', children, ...rest }) {
 }
 
 const FACE = {
-  sun: { '--face': 'rgb(var(--pergamino-300))' },
-  wa: { '--face': 'rgb(var(--hoja-500))' },
+  sun: { '--face': 'rgb(var(--pergamino-200))', color: 'rgb(var(--cafe-950))' },
+  wa: { '--face': 'rgb(var(--wa-fondo))', '--face-hover': 'rgb(var(--wa-hover))', color: 'rgb(var(--wa-texto))' },
 }
 
 export function Button({ tone = 'sun', page, section, href, wrapClassName = '', className = '', children, ...rest }) {
-  const cls = `d4-btn w-full text-cafe-950 ${className}`
+  const cls = `d4-btn w-full ${className}`
   return (
     <span className={`d4-btn-wrap ${wrapClassName}`}>
       {page ? (
@@ -55,13 +54,13 @@ export function WhatsAppButton({ children, ...rest }) {
   )
 }
 
-/** Franja densa de follaje: funciona sobre fondos oscuros porque no tiene blanco. */
+/** Franja densa de follaje: funciona sobre fondos oscuros. La imagen (follaje.jpg)
+    se repite sin que se note la unión. */
 export function Foliage({ className = '', ...rest }) {
   return (
     <div
       aria-hidden="true"
-      className={`bg-repeat-x ${className}`}
-      style={{ backgroundImage: bg(img.foliage), backgroundSize: 'auto 880%', backgroundPosition: 'left top' }}
+      className={`d4-foliage ${className}`}
       {...rest}
     />
   )

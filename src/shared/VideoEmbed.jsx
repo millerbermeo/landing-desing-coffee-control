@@ -20,9 +20,10 @@ export default function VideoEmbed({
   className = 'aspect-video w-full overflow-hidden',
   playButton,
   posterClassName = '',
-  overlayClassName = 'bg-black/20',
+  overlayClassName = 'bg-cafe-950/20',
 }) {
   const [playing, setPlaying] = useState(false)
+  const [thumb, setThumb] = useState('maxresdefault')
 
   if (playing) {
     return (
@@ -46,7 +47,10 @@ export default function VideoEmbed({
       className={`group relative block cursor-pointer text-left ${className}`}
     >
       <img
-        src={youtubeThumb(id)}
+        src={youtubeThumb(id, thumb)}
+        // Si no hay miniatura grande, YouTube responde con un gris de 120 px
+        onLoad={(e) => e.currentTarget.naturalWidth <= 120 && setThumb('hqdefault')}
+        onError={() => setThumb('hqdefault')}
         alt=""
         loading="lazy"
         decoding="async"
@@ -55,7 +59,7 @@ export default function VideoEmbed({
       <span aria-hidden="true" className={`absolute inset-0 ${overlayClassName}`} />
       <span aria-hidden="true" className="absolute inset-0 grid place-items-center">
         {playButton ?? (
-          <span className="grid h-16 w-16 place-items-center rounded-full bg-white/95 text-cafe-900 shadow-xl transition group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+          <span className="grid h-16 w-16 place-items-center rounded-full bg-superficie-clara/95 text-cafe-900 shadow-xl transition group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
             <Play size={26} className="translate-x-0.5 fill-current" />
           </span>
         )}

@@ -1,9 +1,10 @@
 /* Paleta de Coffee Control: única fuente de los colores del sitio.
-   Los valores son los mismos de siempre, escritos como canales RGB para poder
-   usarlos con transparencia:
+   Los valores van como canales RGB para poder usarlos con transparencia:
      CSS       rgb(var(--cafe-700))   rgb(var(--cafe-700) / 0.4)
      Tailwind  bg-cafe-700            bg-cafe-700/40
-   "marca" señala los colores exactos del sitio original. */
+   Reparto: 60 % fondo neutro, 30 % cafés, 10 % acento (uno por sección).
+   El verde es solo para WhatsApp/contacto y estados positivos.
+   cafe-500 y fique-500 no se usan para texto pequeño sobre fondo claro. */
 :root {
   --cafe-50: 251 246 240; /* #FBF6F0 */
   --cafe-100: 243 232 219; /* #F3E8DB */
@@ -11,15 +12,15 @@
   --cafe-300: 210 176 138; /* #D2B08A */
   --cafe-400: 185 141 99; /* #B98D63 */
   --cafe-500: 154 111 72; /* #9A6F48 */
-  --cafe-600: 121 88 58; /* #79583A marca */
-  --cafe-700: 103 72 52; /* #674834 marca */
+  --cafe-600: 107 74 51; /* #6B4A33 · texto secundario sobre fondos claros */
+  --cafe-700: 92 61 42; /* #5C3D2A */
   --cafe-800: 78 54 40; /* #4E3628 */
-  --cafe-900: 65 51 50; /* #413332 marca */
+  --cafe-900: 58 40 32; /* #3A2820 */
   --cafe-950: 36 24 21; /* #241815 */
 
   --pergamino-50: 255 252 235; /* #FFFCEB */
   --pergamino-100: 254 247 204; /* #FEF7CC */
-  --pergamino-200: 250 233 153; /* #FAE999 marca */
+  --pergamino-200: 242 217 141; /* #F2D98D · miel */
   --pergamino-300: 245 215 102; /* #F5D766 */
   --pergamino-400: 238 194 58; /* #EEC23A */
   --pergamino-500: 217 165 30; /* #D9A51E */
@@ -28,17 +29,17 @@
   --hoja-200: 171 235 198; /* #ABEBC6 */
   --hoja-300: 126 226 168; /* #7EE2A8 */
   --hoja-400: 79 217 140; /* #4FD98C */
-  --hoja-500: 46 204 113; /* #2ECC71 marca */
+  --hoja-500: 61 187 116; /* #3DBB74 · solo sobre fondos oscuros */
   --hoja-600: 37 168 92; /* #25A85C */
-  --hoja-700: 30 132 73; /* #1E8449 */
-  --hoja-800: 24 106 59; /* #186A3B */
-  --hoja-900: 15 68 38; /* #0F4426 */
+  --hoja-700: 30 122 70; /* #1E7A46 · botón de contacto */
+  --hoja-800: 23 97 58; /* #17613A · hover del botón de contacto */
+  --hoja-900: 31 61 43; /* #1F3D2B · fondos verdes */
 
   --cereza-300: 238 138 126; /* #EE8A7E */
   --cereza-400: 217 72 59; /* #D9483B */
   --cereza-500: 192 57 43; /* #C0392B */
-  --cereza-600: 163 22 26; /* #A3161A */
-  --cereza-700: 127 20 22; /* #7F1416 */
+  --cereza-600: 158 27 30; /* #9E1B1E */
+  --cereza-700: 110 26 26; /* #6E1A1A */
   --cereza-800: 94 15 18; /* #5E0F12 */
 
   --fique-100: 244 233 210; /* #F4E9D2 */
@@ -48,14 +49,36 @@
   --fique-500: 184 147 90; /* #B8935A */
   --fique-600: 154 119 69; /* #9A7745 */
 
+  /* Superficies y textos sobre fondo oscuro */
+  --superficie-clara: 255 251 243; /* #FFFBF3 tarjetas, en vez de blanco puro */
+  --superficie-oscura: 42 28 20; /* #2A1C14 tarjetas sobre fondo oscuro */
+  --texto-claro: 247 239 227; /* #F7EFE3 */
+  --texto-claro-2: 217 195 165; /* #D9C3A5 */
+  --blanco: 255 255 255; /* solo el rótulo de los botones verdes */
+
   /* Píldora que cambia de diseño */
   --selector: 30 21 18; /* #1E1512 */
   --selector-hover: 43 31 26; /* #2B1F1A */
 
   /* Fondo base de cada diseño */
   --fondo-cosecha: 255 253 247; /* #FFFDF7 */
-  --fondo-tueste: 21 14 11; /* #150E0B */
+  --fondo-tueste: 26 17 12; /* #1A110C */
   --fondo-bento: 245 239 226; /* #F5EFE2 */
   --fondo-fique: 242 230 204; /* #F2E6CC */
-  --fondo-ruta: 255 255 255; /* #FFFFFF */
+  --fondo-ruta: 253 251 247; /* #FDFBF7 */
+}
+
+/* Botón de contacto. Sobre fondo claro: verde profundo y texto blanco. Dentro
+   de una sección oscura (.cc-oscuro): verde vivo y texto café. */
+:root,
+.cc-claro {
+  --wa-fondo: var(--hoja-700);
+  --wa-texto: var(--blanco);
+  --wa-hover: var(--hoja-800);
+}
+
+.cc-oscuro {
+  --wa-fondo: var(--hoja-500);
+  --wa-texto: var(--cafe-950);
+  --wa-hover: var(--hoja-400);
 }

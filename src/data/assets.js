@@ -128,9 +128,12 @@ export const img = {
   },
 }
 
-// Miniatura del video de YouTube (se carga desde YouTube).
-export const youtubeThumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
+// Miniatura del video de YouTube (se carga desde YouTube). La grande mide
+// 1280×720 y no trae franjas negras; no todos los videos la tienen.
+export const youtubeThumb = (id, size = 'maxresdefault') => `https://i.ytimg.com/vi/${id}/${size}.jpg`
 
 // Para usar una imagen como fondo en línea:
 //   <div style={{ backgroundImage: bg(img.burlap) }} />
-export const bg = (asset) => `url("${asset.src}")`
+// La ruta va absoluta: guardada en una variable CSS, una relativa se resolvería
+// contra la hoja de estilos (dist/assets/) y no contra la página.
+export const bg = (asset) => `url("${new URL(asset.src, document.baseURI).href}")`
