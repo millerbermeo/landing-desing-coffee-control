@@ -45,7 +45,7 @@ export const DESIGNS = [
   {
     id: 5,
     name: 'Ruta',
-    tagline: 'Recorrido del grano, a pantalla completa',
+    tagline: 'Minimalismo: una idea por pantalla',
     bg: '#FFFFFF',
     curtain: 'rgb(var(--cereza-600))',
     load: () => import('./d5/index.jsx'),

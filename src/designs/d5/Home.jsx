@@ -1,210 +1,236 @@
-import { MapPin, Play } from 'lucide-react'
-import { PageLink } from '../../app/AppContext.jsx'
-import { automate, callUs, contact, future, hero, smart } from '../../data/content.js'
-import { bg, img } from '../../data/assets.js'
+import { Play } from 'lucide-react'
+import { automate, callUs, contact, features, future, hero, smart } from '../../data/content.js'
+import { img } from '../../data/assets.js'
 import Img from '../../shared/Img.jsx'
 import VideoEmbed from '../../shared/VideoEmbed.jsx'
-import Features from './parts/Features.jsx'
 import Pricing from './parts/Pricing.jsx'
-import { ColombiaMap, MobileStop, Pin, WhatsAppButton, Wrap, btn } from './parts/ui.jsx'
+import { Bean, Button, Container, Count } from './parts/ui.jsx'
 
-// Vista Inicio. Cada <section> es una parada de la ruta (data-route-section);
-// los ids son los que usan los enlaces y el riel de la derecha.
-
+/* Una línea, una imagen, dos botones. Un grano rueda por debajo del titular. */
 function Hero() {
   return (
-    <section id="inicio" data-route-section className="relative overflow-hidden">
-      <div aria-hidden="true" className="d5-garland" style={{ backgroundImage: bg(img.foliage) }} />
-      <Wrap className="pb-6 pt-6 lg:pb-28 lg:pt-3">
-        {/* Aquí nace la ruta: justo bajo la guirnalda */}
-        <span aria-hidden="true" data-route-start className="d5-anchor -top-7" />
-        <div className="grid items-center gap-y-10 lg:grid-cols-12 lg:gap-x-6">
-          <div className="lg:col-span-6">
-            <p className="d5-display text-[1.375rem] !font-semibold text-cereza-600 lg:text-[1.625rem]">{hero.eyebrow}</p>
-            <h1 className="d5-display relative mt-3 text-[clamp(3.25rem,15.5vw,5rem)] lg:mt-4 lg:text-[clamp(4.25rem,7.3vw,6.6rem)] min-[1700px]:text-[7.5rem]">
-              <Pin cap />
-              {hero.title}
-            </h1>
-            <p className="mt-6 max-w-[35rem] text-[1.0625rem] leading-[1.6] text-cafe-800 lg:mt-7 lg:text-lg lg:leading-[1.65]">
-              {hero.body}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <PageLink page="inicio" section={hero.ctaPrimary.section} className={btn('primary', 'px-8')}>
-                {hero.ctaPrimary.label}
-              </PageLink>
-              <WhatsAppButton href={hero.ctaSecondary.href}>{hero.ctaSecondary.label}</WhatsAppButton>
-            </div>
-          </div>
-          <div className="lg:col-span-6">
-            <Img
-              asset={img.heroDevices}
-              eager
-              className="mx-auto h-auto w-[112%] max-w-none -translate-x-[5%] sm:w-full sm:translate-x-0 lg:w-[126%] lg:translate-x-0"
-            />
-          </div>
+    <div className="flex min-h-[100svh] flex-col items-center px-6 pb-24 pt-[112px] text-center sm:px-10 lg:pb-6 lg:pt-[104px]">
+      <p data-hero-fade className="text-[1.125rem] font-semibold text-cereza-600">
+        {hero.eyebrow}
+      </p>
+      <h1 data-hero-title className="d5-type mt-4 text-[14.5vw] sm:text-[11vw] lg:whitespace-nowrap lg:text-[min(5.9vw,7.5rem)]">
+        {hero.title}
+      </h1>
+      <div aria-hidden="true" data-hero-route className="relative mt-7 w-full max-w-[1200px] xl:max-w-[min(1200px,calc(100%-88px))] overflow-hidden py-3 lg:mt-5">
+        <div data-hero-dots className="d5-dots-x w-full" />
+        <span data-hero-bean className="absolute right-0 top-1/2 -mt-[14px]">
+          <Bean size={20} />
+        </span>
+      </div>
+      <div className="mt-6 grid w-full max-w-[1200px] xl:max-w-[min(1200px,calc(100%-88px))] flex-1 items-center gap-8 lg:mt-2 lg:grid-cols-[1fr_auto_1fr]">
+        <div data-hero-art className="lg:order-2">
+          <Img asset={img.heroDevices} eager className="mx-auto h-auto w-full max-w-[620px] lg:h-[min(calc(100svh-330px),38vw)] lg:w-auto lg:max-w-none" />
         </div>
-      </Wrap>
+        <div data-hero-fade className="lg:order-1 lg:text-left">
+          <Button page="inicio" section={hero.ctaPrimary.section} wrapClassName="w-full sm:w-auto">
+            {hero.ctaPrimary.label}
+          </Button>
+        </div>
+        <div data-hero-fade className="-mt-4 lg:order-3 lg:mt-0 lg:text-right">
+          <Button ghost whatsapp href={hero.ctaSecondary.href} wrapClassName="w-full sm:w-auto">
+            {hero.ctaSecondary.label}
+          </Button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* El párrafo se enciende palabra por palabra mientras la cifra llega a 100 */
+function Hundred() {
+  return (
+    <Container className="flex flex-col justify-center py-24 lg:min-h-[100svh]">
+      <Count to={100} suffix="%" className="-ml-[0.04em] text-[34vw] lg:text-[min(27vw,46svh)]" />
+      <p data-words className="mt-12 text-[1.375rem] font-medium leading-[1.45] tracking-[-0.015em] lg:ml-auto lg:mt-[7svh] lg:w-[62%] lg:text-[clamp(1.375rem,1.95vw,2rem)]">
+        {hero.body}
+      </p>
+    </Container>
+  )
+}
+
+function Tour() {
+  return (
+    <section id="caracteristicas" className="d5-tour">
+      <div className="flex flex-col py-24 lg:py-0 lg:pt-[7svh]">
+        <Container>
+          <h2 data-rise className="d5-type text-[10.5vw] sm:text-[4rem] lg:text-[min(3vw,3rem)]">
+            {features.titleTop} <span className="text-cereza-600">{features.titleBottom}</span>
+          </h2>
+        </Container>
+        <Container className="mt-14 lg:mt-0 lg:flex lg:flex-1 lg:items-center">
+          <ul className="d5-panels w-full gap-x-16 gap-y-16 sm:grid sm:grid-cols-2 [&>li+li]:mt-16 sm:[&>li+li]:mt-0">
+            {features.items.map((item) => (
+              <li key={item.key} data-panel className="d5-panel">
+                <div data-panel-img>
+                  <Img asset={img.features[item.key]} className="h-auto w-[230px] lg:w-[min(314px,40svh)]" />
+                </div>
+                <div>
+                  <h3 data-panel-title className="d5-type mt-6 text-[2.75rem]">
+                    {item.title}
+                  </h3>
+                  <p data-panel-body className="mt-4 max-w-[30rem] text-[1.125rem] text-cafe-700">
+                    {item.body}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Container>
+        <Container className="d5-stops pb-[112px]">
+          <div className="relative">
+            <span aria-hidden="true" className="d5-dots-x absolute left-0 top-[20px] w-[calc(100%*5/6)]" />
+            <ol className="relative grid grid-cols-6">
+              {features.items.map((item) => (
+                <li key={item.key}>
+                  <button type="button" data-stop className="d5-stop block w-full text-left">
+                    <span className="block py-[17px]">
+                      <span className="block h-[10px] w-[10px] rounded-full bg-cereza-600 ring-[6px] ring-fondo-ruta" />
+                    </span>
+                    <span className="d5-stop-label block text-[1.0625rem] font-semibold">{item.title}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <span aria-hidden="true" data-tour-bean className="pointer-events-none absolute -left-[8px] top-[4px]">
+              <Bean size={26} />
+            </span>
+          </div>
+        </Container>
+      </div>
     </section>
   )
 }
 
 function Future() {
   return (
-    <section id="futuro" data-route-section className="relative overflow-hidden py-20 lg:py-28">
-      <Wrap>
-        <Pin className="top-3" />
-        <div className="grid items-center gap-x-10 gap-y-12 lg:grid-cols-12">
-          <div className="lg:order-2 lg:col-span-5">
-            <MobileStop />
-            <h2 className="d5-display text-[clamp(2.5rem,11vw,3.75rem)] lg:text-[clamp(3.25rem,5.2vw,5rem)]">
-              {future.title}
-            </h2>
-            <p className="mt-6 text-[1.0625rem] leading-[1.6] text-cafe-800 lg:text-lg lg:leading-[1.65]">
-              {future.body}
-            </p>
-            <WhatsAppButton href={future.cta.href} className="mt-8">
+    <section id="futuro" className="flex items-center py-24 lg:min-h-[100svh] lg:py-20">
+      <Container className="grid items-center gap-x-16 gap-y-12 lg:grid-cols-2">
+        <div className="order-2 lg:order-1" data-soft>
+          <Img asset={img.mascotDashboard} className="h-auto w-full" />
+        </div>
+        <div className="order-1 lg:order-2">
+          <h2 data-rise className="d5-type text-[11vw] sm:text-[4rem] lg:text-[min(4vw,4.25rem)]">
+            {future.title}
+          </h2>
+          <Count to={300} suffix="%" className="mt-8 -ml-[0.04em] text-[30vw] sm:text-[13rem] lg:text-[min(16vw,28svh)]" />
+          <p data-fade className="mt-9 max-w-[36rem] text-[1.125rem] text-cafe-700">
+            {future.body}
+          </p>
+          <div data-fade className="mt-8">
+            <Button whatsapp href={future.cta.href} wrapClassName="w-full sm:w-auto">
               {future.cta.label}
-            </WhatsAppButton>
-          </div>
-          <div className="relative lg:order-1 lg:col-span-7">
-            <div
-              aria-hidden="true"
-              className="absolute left-1/2 top-1/2 aspect-square w-[84%] -translate-x-1/2 -translate-y-[46%] rounded-full bg-pergamino-200"
-            />
-            <Img asset={img.mascotDashboard} className="relative mx-auto h-auto w-full max-w-[720px]" />
+            </Button>
           </div>
         </div>
-      </Wrap>
+      </Container>
     </section>
   )
 }
 
-function Video() {
+function Film() {
   return (
-    <section
-      id="video"
-      data-route-section
-      data-route-tone="dark"
-      className="d5-dark relative bg-cafe-950 py-20 text-white lg:py-28"
-    >
-      <Wrap>
-        <div className="grid items-center gap-x-12 gap-y-10 lg:grid-cols-12">
-          <div className="lg:col-span-5 xl:col-span-4">
-            <MobileStop />
-            <h2 className="d5-display relative text-[clamp(2.5rem,11vw,3.75rem)] lg:text-[clamp(3rem,4.6vw,4.5rem)]">
-              <Pin cap />
-              {automate.title}
-            </h2>
-            <p className="mt-6 text-[1.0625rem] leading-[1.6] text-cafe-100 lg:text-lg lg:leading-[1.65]">
-              {automate.body}
-            </p>
-          </div>
-          <div className="lg:col-span-7 xl:col-span-8">
-            <VideoEmbed
-              id={automate.youtubeId}
-              title={automate.videoTitle}
-              className="aspect-video w-full overflow-hidden rounded-[24px] bg-black ring-1 ring-white/20 lg:rounded-[32px]"
-              overlayClassName="bg-cafe-950/25"
-              playButton={
-                <span className="grid h-20 w-20 place-items-center rounded-full bg-cereza-600 text-white shadow-[0_0_0_10px_rgba(255,255,255,0.22)] transition-transform duration-200 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100 lg:h-24 lg:w-24">
-                  <Play size={34} className="translate-x-0.5 fill-current" />
-                </span>
-              }
-            />
-          </div>
-        </div>
-      </Wrap>
+    <section id="video" className="py-24 lg:py-32">
+      <Container className="grid gap-x-16 gap-y-8 lg:grid-cols-12">
+        <h2 data-rise className="d5-type text-[11vw] sm:text-[4rem] lg:col-span-7 lg:text-[min(5vw,5.25rem)]">
+          {automate.title}
+        </h2>
+        <p data-fade className="text-[1.125rem] text-cafe-700 lg:col-span-5 lg:pt-2">
+          {automate.body}
+        </p>
+      </Container>
+      <Container className="mt-14 lg:mt-20">
+        <figure data-film>
+          <VideoEmbed
+            id={automate.youtubeId}
+            title={automate.videoTitle}
+            className="aspect-video w-full overflow-hidden rounded-[20px] bg-cafe-950 lg:rounded-[32px]"
+            overlayClassName="bg-cafe-950/10"
+            playButton={
+              <span className="grid h-20 w-20 place-items-center rounded-full bg-cereza-600 text-fondo-ruta transition-transform duration-500 [transition-timing-function:var(--out)] group-hover:scale-125 group-active:scale-90 motion-reduce:transition-none lg:h-28 lg:w-28">
+                <Play aria-hidden="true" className="h-8 w-8 translate-x-[2px] fill-current lg:h-11 lg:w-11" />
+              </span>
+            }
+          />
+          <figcaption className="mt-5 text-cafe-700">{automate.videoTitle}</figcaption>
+        </figure>
+      </Container>
     </section>
   )
 }
 
-const SMART_SPAN = ['lg:col-span-7', 'lg:col-span-5', 'lg:col-span-5', 'lg:col-span-7']
+const DRIFT = [
+  { '--y': '16%', '--l': '3.5vw' },
+  { '--y': '31%', '--r': '6vw' },
+  { '--y': '48%', '--l': '6vw' },
+  { '--y': '63%', '--r': '4.5vw' },
+]
 
+/* El titular se queda quieto en el centro y las fotos pasan a los lados */
 function Smart() {
   return (
-    <section id="inteligente" data-route-section className="relative py-20 lg:py-28">
-      <Wrap>
-        <MobileStop />
-        <h2 className="d5-display relative text-[clamp(2.5rem,11vw,3.75rem)] lg:text-[clamp(3.25rem,5.2vw,5rem)]">
-          <Pin cap />
+    <section id="inteligente" className="d5-drift relative py-24 lg:py-0">
+      <div className="d5-drift-title flex items-center px-6 sm:px-10 lg:justify-center lg:py-24">
+        <h2 data-rise className="d5-type text-[11vw] sm:text-[4rem] lg:max-w-[34vw] lg:text-center lg:text-[min(3.9vw,5rem)]">
           {smart.title}
         </h2>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-12 lg:gap-6">
-          {smart.items.map((item, i) => (
-            <li key={item.key} className={SMART_SPAN[i % SMART_SPAN.length]}>
-              <figure className="relative overflow-hidden rounded-[24px] bg-cafe-100 lg:rounded-[32px]">
+      </div>
+      <ul className="mt-12 grid gap-x-8 gap-y-12 px-6 sm:grid-cols-2 sm:px-10 lg:mx-auto lg:mt-0 lg:max-w-[1160px]">
+        {smart.items.map((item, i) => (
+          <li key={item.key} data-drift={i} style={DRIFT[i]} className={`group ${i % 2 ? 'ml-10 sm:ml-0 sm:mt-16' : 'mr-10 sm:mr-0'}`}>
+            <figure>
+              <div className="overflow-hidden rounded-[16px]">
                 <Img
                   asset={img.smart[item.key]}
-                  className="aspect-[474/273] h-auto w-full object-cover lg:aspect-auto lg:h-[clamp(300px,28vw,400px)]"
+                  className="aspect-[474/300] h-auto w-full object-cover transition-transform duration-700 [transition-timing-function:var(--out)] group-hover:scale-[1.06]"
                 />
-                <figcaption className="d5-display absolute bottom-4 left-4 rounded-full bg-white px-5 py-2.5 text-[1.375rem] !leading-none text-cafe-950 lg:bottom-5 lg:left-5 lg:text-[1.625rem]">
-                  {item.title}
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
-      </Wrap>
+              </div>
+              <figcaption className="d5-type mt-4 text-[1.75rem]">{item.title}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
 
 function CallUs() {
   return (
-    <section
-      id="llamanos"
-      data-route-section
-      data-route-tone="dark"
-      className="d5-dark d5-dark--cereza relative overflow-hidden bg-cereza-700 py-20 text-white lg:py-28"
-    >
-      <Wrap>
-        <div className="grid items-center gap-x-10 gap-y-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <MobileStop />
-            <h2 className="d5-display relative text-[clamp(2rem,8.4vw,2.75rem)] !leading-[1.04] lg:text-[clamp(2.5rem,3.7vw,3.5rem)]">
-              <Pin cap />
-              {callUs.parts.map((part, i) =>
-                part.highlight ? (
-                  <span key={i} className="text-pergamino-200">
-                    {part.text}
-                  </span>
-                ) : (
-                  part.text
-                ),
-              )}
-            </h2>
-            <p className="mt-6 text-[1.125rem] font-medium text-white lg:text-xl">{callUs.note}</p>
-          </div>
-
-          {/* Postal: las imágenes de fondo blanco van juntas en un panel blanco */}
-          <div className="lg:col-span-5">
-            <div className="relative mx-auto aspect-[10/11] w-full max-w-[430px] overflow-hidden rounded-[28px] bg-white text-cafe-950 shadow-[0_40px_70px_-40px_rgba(0,0,0,0.75)] lg:ml-auto lg:mr-0 lg:rotate-2">
-              <ColombiaMap className="absolute right-[4%] top-[3%] w-[50%]" />
-              <Img asset={img.mascotPhone} className="absolute bottom-[21%] left-[5%] h-auto w-[52%]" />
-              <p className="d5-label absolute bottom-[23%] right-[6%] max-w-[36%] text-right text-[0.9375rem] leading-tight">
-                <MapPin size={20} aria-hidden="true" className="mb-1.5 ml-auto text-cereza-600" />
-                {contact.location}
-              </p>
-              <Img asset={img.coffeeStages} className="absolute inset-x-[5%] bottom-[3%] h-auto w-[90%]" />
-            </div>
-          </div>
+    <section id="llamanos" className="flex items-center py-24 lg:min-h-[100svh]">
+      <Container className="lg:text-center">
+        <h2 data-rise className="d5-type mx-auto max-w-[24em] text-[8.4vw] !leading-[1.1] !tracking-[-0.035em] sm:text-[2.75rem] lg:text-[min(3.1vw,3.25rem)]">
+          {callUs.parts.map((part, i) =>
+            part.highlight ? (
+              <span key={i} className="text-cereza-600">
+                {part.text}
+              </span>
+            ) : (
+              part.text
+            ),
+          )}
+        </h2>
+        <div data-fade className="mt-14 lg:mt-[8svh]">
+          <Img asset={img.mascotPhone} className="h-auto w-[130px] lg:mx-auto lg:w-[150px]" />
+          <p className="mt-6 text-[1.125rem] font-semibold">{callUs.phoneLabel}</p>
         </div>
-
-        <div className="mt-12 lg:mt-16">
-          <p className="d5-display text-[1.375rem] !font-semibold text-pergamino-200 lg:text-[1.75rem]">{callUs.phoneLabel}</p>
-          <a
-            href={contact.phoneHref}
-            className="d5-num mt-2 inline-block whitespace-nowrap rounded-xl text-[clamp(2.75rem,15.2vw,5.75rem)] text-white hover:text-pergamino-200 lg:text-[clamp(6rem,14.4vw,13.25rem)]"
-          >
-            {contact.phoneDisplay}
-          </a>
-          <div className="mt-8 lg:mt-10">
-            <WhatsAppButton href={callUs.cta.href} className="min-h-[60px] px-8 text-[1.125rem]">
-              {callUs.cta.label}
-            </WhatsAppButton>
-          </div>
+        <a data-phone href={contact.phoneHref} aria-label={contact.phoneDisplay} className="d5-num mt-5 block w-max !tracking-[-0.045em] text-[10.8vw] transition-colors duration-300 hover:text-cereza-600 lg:mx-auto lg:text-[min(10.8vw,11rem)]">
+          {[...contact.phoneDisplay].map((c, i) => (
+            <span key={i} aria-hidden="true" data-digit className="inline-block whitespace-pre">
+              {c}
+            </span>
+          ))}
+        </a>
+        <div data-fade className="mt-12 flex flex-col gap-6 sm:flex-row sm:items-center lg:mt-[8svh] lg:justify-center lg:gap-10">
+          <Button whatsapp href={callUs.cta.href} wrapClassName="w-full sm:w-auto">
+            {callUs.cta.label}
+          </Button>
+          <p className="font-medium text-cafe-700">{callUs.note}</p>
         </div>
-      </Wrap>
+      </Container>
     </section>
   )
 }
@@ -212,13 +238,19 @@ function CallUs() {
 export default function Home() {
   return (
     <>
-      <Hero />
-      <Features />
+      <section id="inicio">
+        <Hero />
+        <Hundred />
+      </section>
+      <Tour />
       <Pricing />
       <Future />
-      <Video />
+      <Film />
       <Smart />
       <CallUs />
+      <Container className="overflow-hidden">
+        <Img data-fade asset={img.coffeeStages} className="mx-auto h-auto w-full max-w-[620px]" />
+      </Container>
     </>
   )
 }

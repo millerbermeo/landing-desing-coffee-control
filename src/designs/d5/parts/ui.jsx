@@ -1,96 +1,57 @@
+import { PageLink } from '../../../app/AppContext.jsx'
 import { WhatsAppIcon } from '../../../shared/icons.jsx'
-import { bg, img } from '../../../data/assets.js'
 
-// Piezas pequeñas que comparten las dos vistas del diseño "Ruta".
+export const external = { target: '_blank', rel: 'noopener noreferrer' }
 
-export const EXT = { target: '_blank', rel: 'noopener noreferrer' }
-
-/** Caja de contenido centrada. Su interior es el origen de los marcadores de la ruta. */
-export function Wrap({ className = '', children, ...rest }) {
+export function Container({ as: Tag = 'div', className = '', children, ...rest }) {
   return (
-    <div className={`d5-wrap ${className}`} {...rest}>
-      <div className="d5-in">{children}</div>
-    </div>
-  )
-}
-
-/**
- * Marcador de parada sobre la línea de la ruta (solo escritorio).
- * `cap` lo centra con la primera línea del titular que lo contiene.
- */
-export function Pin({ cap = false, className = '' }) {
-  return <span aria-hidden="true" data-route-pin className={`d5-pin ${cap ? 'd5-pin--cap' : ''} ${className}`} />
-}
-
-/** Tramo corto de la línea sobre un título (solo móvil y tableta). */
-export function MobileStop() {
-  return <span aria-hidden="true" className="d5-mstop" />
-}
-
-const BTN_BASE =
-  'd5-btn inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full px-6 text-[1.0625rem] font-semibold leading-none'
-
-const BTN_KIND = {
-  primary: 'bg-cereza-600 text-white hover:bg-cereza-700',
-  whatsapp: 'bg-hoja-500 text-cafe-950 hover:bg-hoja-400',
-  dark: 'bg-cafe-950 text-white hover:bg-cafe-800',
-  line: 'bg-white text-cafe-950 ring-1 ring-inset ring-cafe-950/25 hover:bg-cafe-50',
-}
-
-export const btn = (kind = 'primary', extra = '') => `${BTN_BASE} ${BTN_KIND[kind]} ${extra}`
-
-/** Botón de WhatsApp: siempre verde y con el ícono, abre en otra pestaña. */
-export function WhatsAppButton({ href, children, className = '', ...rest }) {
-  return (
-    <a href={href} {...EXT} className={btn('whatsapp', className)} {...rest}>
-      <WhatsAppIcon aria-hidden="true" className="shrink-0 text-[1.35em]" />
-      <span>{children}</span>
-    </a>
-  )
-}
-
-/** Correo que, si no cabe en una línea, se parte después de la arroba. */
-export function EmailText({ value }) {
-  const at = value.indexOf('@')
-  if (at === -1) return value
-  return (
-    <span className="[overflow-wrap:anywhere]">
-      {value.slice(0, at + 1)}
-      <wbr />
-      {value.slice(at + 1)}
-    </span>
-  )
-}
-
-/** Título de dos líneas: la primera liviana y ancha, la segunda pesada y angosta. */
-export function Title({ top, bottom, as: Tag = 'h2', className = '', children }) {
-  return (
-    <Tag
-      className={`d5-display relative text-[clamp(2.5rem,11vw,3.75rem)] lg:text-[clamp(3.25rem,5.2vw,5rem)] ${className}`}
-    >
+    <Tag className={`mx-auto w-full max-w-[1480px] px-6 sm:px-10 lg:px-20 ${className}`} {...rest}>
       {children}
-      {top && <span className="d5-thin block">{top} </span>}
-      <span className="block">{bottom}</span>
     </Tag>
   )
 }
 
-/**
- * El mapa de Colombia hecho con café. Es un recorte de `img.colombiaMap`
- * (fondo blanco): úsalo solo sobre blanco.
- */
-export function ColombiaMap({ className = '' }) {
+/** El grano: la única figura del diseño. Marca posición, cursor y ruta. */
+export function Bean({ size = 22, className = '', ...rest }) {
   return (
-    <div
-      role="img"
-      aria-label="Mapa de Colombia formado con cerezas y granos de café"
-      className={`aspect-[8/11] ${className}`}
-      style={{
-        backgroundImage: bg(img.colombiaMap),
-        backgroundRepeat: 'no-repeat',
-        backgroundSize: '666.7% auto',
-        backgroundPosition: '97.65% 3.57%',
-      }}
-    />
+    <svg aria-hidden="true" viewBox="0 0 22 30" width={size} height={(size * 30) / 22} className={className} {...rest}>
+      <ellipse cx="11" cy="15" rx="10" ry="14" fill="rgb(var(--cereza-600))" />
+      <path d="M12.5 1.6c-5 5 3.6 8.2-1.2 13.4s2.6 8.4-1.6 13.4" fill="none" stroke="rgb(var(--fondo-ruta))" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+/** Botón magnético: motion.js mueve el contenedor y, un poco más, el texto. */
+export function Button({ ghost = false, whatsapp = false, page, section, href, className = '', wrapClassName = '', children, ...rest }) {
+  const cls = `d5-btn w-full ${ghost ? 'd5-btn-ghost' : ''} ${className}`
+  const inner = (
+    <>
+      {whatsapp ? <WhatsAppIcon aria-hidden="true" className="h-5 w-5 shrink-0" /> : null}
+      <span>{children}</span>
+    </>
+  )
+  return (
+    <span data-magnet className={`inline-flex ${wrapClassName}`}>
+      {page ? (
+        <PageLink page={page} section={section} className={cls} {...rest}>
+          {inner}
+        </PageLink>
+      ) : (
+        <a href={href} {...external} className={cls} {...rest}>
+          {inner}
+        </a>
+      )}
+    </span>
+  )
+}
+
+/** Cifra grande que cuenta al entrar. El texto de al lado ya la dice, por eso se
+    oculta a los lectores de pantalla. */
+export function Count({ to, suffix = '', className = '' }) {
+  return (
+    <p aria-hidden="true" className={`d5-num text-cereza-600 ${className}`}>
+      <span data-count={to}>{to}</span>
+      {suffix}
+    </p>
   )
 }

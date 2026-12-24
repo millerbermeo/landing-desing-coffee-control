@@ -1,61 +1,60 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// DISEÑO 5 · RUTA — minimalista premium
+// Blanco, una idea por pantalla. Un grano color cereza es el hilo de todo:
+// rueda bajo el titular, marca la sección, recorre las características y es el
+// cursor.
+//
+//   motion.js          todas las animaciones
+//   Home.jsx           vista Inicio (una función por pantalla)
+//   Contact.jsx        vista Contacto
+//   parts/Chrome.jsx   cabecera, menú móvil, ruta lateral, cinta de precios, pie
+//   parts/Pricing.jsx  selector de plan
+//   parts/ui.jsx       grano, botones magnéticos, cifras
+// ─────────────────────────────────────────────────────────────────────────────
 import '@fontsource-variable/bricolage-grotesque/standard.css'
 import '@fontsource-variable/instrument-sans/standard.css'
 import './styles.css'
 
-import { useRef } from 'react'
-import Home from './Home.jsx'
+import { whatsappFab } from '../../data/content.js'
+import { useDesignMotion } from '../../motion/engine.js'
+import { WhatsAppIcon } from '../../shared/icons.jsx'
 import Contact from './Contact.jsx'
-import { Footer, Header, ReferenceStrip, UtilityBar, WhatsAppFab } from './parts/Chrome.jsx'
-import { MobileProgress, RouteRail, RouteSpine } from './parts/Route.jsx'
+import Home from './Home.jsx'
+import { Footer, Header, PriceTape, Route } from './parts/Chrome.jsx'
+import { Bean, external } from './parts/ui.jsx'
+import setup from './motion.js'
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Diseño 5 · Ruta
-// La página es el recorrido del grano: una línea de puntos color cereza baja
-// por el margen, cada sección es una parada y un grano la recorre con el scroll.
-// Blanco + rojo cereza; Bricolage Grotesque (titulares) + Instrument Sans (texto).
-// ─────────────────────────────────────────────────────────────────────────────
-
-// Paradas del riel de la derecha: { id de la sección, rótulo }
-const STOPS = [
-  { id: 'inicio', label: 'Inicio' },
-  { id: 'caracteristicas', label: 'Características' },
-  { id: 'precios', label: 'Precios' },
-  { id: 'futuro', label: 'Futuro' },
-  { id: 'video', label: 'Video' },
-  { id: 'inteligente', label: 'Inteligente' },
-  { id: 'llamanos', label: 'Contacto' },
-]
+const MAIN_ID = 'd5-contenido'
 
 export default function Design({ page }) {
-  const scope = useRef(null)
-  const isContact = page === 'contacto'
-
+  const root = useDesignMotion(setup)
   return (
-    <div className="d5 min-h-screen bg-white font-instrument text-cafe-950">
+    <div ref={root} className="d5 relative min-h-screen font-instrument">
       <button
         type="button"
-        onClick={() => document.getElementById('d5-main')?.focus()}
-        className="fixed left-4 top-4 z-[90] -translate-y-[300%] rounded-full bg-cafe-950 px-5 py-3 font-semibold text-white focus-visible:translate-y-0"
+        onClick={() => document.getElementById(MAIN_ID)?.focus()}
+        className="fixed left-4 top-4 z-[90] -translate-y-[300%] rounded-full bg-cereza-600 px-5 py-2.5 font-semibold text-fondo-ruta focus:translate-y-0"
       >
         Saltar al contenido
       </button>
-
-      <MobileProgress />
-      <UtilityBar />
-      <ReferenceStrip />
       <Header />
-
-      {/* Todo lo que recorre la ruta: de la guirnalda al pie */}
-      <div ref={scope} className="relative isolate -mt-[76px]">
-        <RouteSpine key={page} scopeRef={scope} />
-        <main id="d5-main" tabIndex={-1} className="outline-none">
-          {isContact ? <Contact /> : <Home />}
-        </main>
-        <Footer />
-      </div>
-
-      {!isContact && <RouteRail stops={STOPS} />}
-      <WhatsAppFab />
+      <PriceTape />
+      <main id={MAIN_ID} tabIndex={-1} className="outline-none">
+        {page === 'contacto' ? <Contact /> : <Home />}
+      </main>
+      <Footer />
+      {page === 'contacto' ? null : <Route />}
+      <a
+        href={whatsappFab.href}
+        {...external}
+        aria-label={whatsappFab.label}
+        className="fixed bottom-5 right-4 z-40 grid h-14 w-14 place-items-center rounded-full bg-hoja-500 text-cafe-950 transition-transform duration-300 ease-out hover:scale-110 active:scale-90 motion-reduce:transition-none"
+      >
+        <WhatsAppIcon aria-hidden="true" className="h-7 w-7" />
+      </a>
+      <span aria-hidden="true" data-cursor-bean className="d5-cursor">
+        <Bean size={22} />
+      </span>
     </div>
   )
 }

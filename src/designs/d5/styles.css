@@ -1,346 +1,302 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   Diseño 5 · Ruta
-   La página es el recorrido del grano: una línea de puntos color cereza baja por
-   el margen izquierdo, pasa por cada sección ("parada") y un grano la recorre
-   con el scroll. Todo lo propio del diseño vive bajo .d5.
+   Diseño 5 · Ruta — minimalista premium.
+   Blanco, una idea por pantalla y un solo acento: el cereza. La ruta es una
+   línea de puntos que un grano recorre. Todo lo propio vive bajo .d5.
    ───────────────────────────────────────────────────────────────────────────── */
 
+html[data-design='5'] {
+  --cc-scroll-offset: 0px;
+}
+
 .d5 {
-  --d5-pad: 1.25rem; /* margen lateral del contenido */
-  --d5-max: 1320px; /* ancho máximo de la caja de contenido */
-  --d5-lane: 36px; /* distancia entre el contenido y la línea de la ruta */
-  /* Borde izquierdo del contenido, para piezas a sangre (se resuelve donde se usa) */
-  --d5-edge: max(var(--d5-pad), calc((100% - var(--d5-max)) / 2 + var(--d5-pad)));
-  --d5-route: #a3161a; /* cereza-600: la ruta */
-  --d5-pin-ink: #a3161a;
-  --d5-pin-bg: #ffffff;
-  --d5-focus: #a3161a;
-  overflow-x: clip;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ink: rgb(var(--cafe-950));
+  --soft: rgb(var(--cafe-700));
+  --line: rgb(var(--cafe-200));
+  --accent: rgb(var(--cereza-600));
+  background-color: rgb(var(--fondo-ruta));
+  color: var(--ink);
+  line-height: 1.6;
 }
 
-@media (min-width: 640px) {
-  .d5 {
-    --d5-pad: 2rem;
-  }
+.d5 ::selection {
+  background: var(--accent);
+  color: rgb(var(--fondo-ruta));
 }
 
-@media (min-width: 1024px) {
-  .d5 {
-    --d5-pad: 4rem;
-  }
+.d5 :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+  border-radius: 6px;
 }
 
-@media (min-width: 1700px) {
-  .d5 {
-    --d5-max: 1480px;
-  }
-}
-
-/* Caja de contenido. Queda por encima de la línea de la ruta (z-index 1). */
-.d5 .d5-wrap {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: var(--d5-max);
-  margin-inline: auto;
-  padding-inline: var(--d5-pad);
-}
-
-.d5 .d5-in {
-  position: relative;
-}
-
-/* ── Tipografía ───────────────────────────────────────────────────────────── */
-/* Bricolage Grotesque: se usa angosta (eje wdth) y pesada para los titulares,
-   y ancha y liviana para la primera línea de los títulos dobles. El eje opsz se
-   ajusta solo con el tamaño (font-optical-sizing). */
-.d5 .d5-display {
+.d5 .d5-type {
   font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
-  font-optical-sizing: auto;
-  font-stretch: 82%;
-  font-weight: 740;
-  letter-spacing: -0.012em;
-  line-height: 0.96;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
   text-wrap: balance;
-}
-
-.d5 .d5-thin {
-  font-stretch: 100%;
-  font-weight: 300;
-  letter-spacing: -0.04em;
 }
 
 .d5 .d5-num {
   font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
-  font-optical-sizing: auto;
-  font-stretch: 75%;
-  font-weight: 800;
-  font-variant-numeric: lining-nums;
-  letter-spacing: -0.012em;
-  line-height: 0.9;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.065em;
+  line-height: 0.8;
+  white-space: nowrap;
 }
 
-.d5 .d5-label {
-  font-stretch: 92%;
-  font-weight: 600;
-  letter-spacing: 0.005em;
+/* ── La ruta: puntos color cereza ────────────────────────────────────────── */
+.d5 .d5-dots-x,
+.d5 .d5-dots-y {
+  background-image: radial-gradient(circle, rgb(var(--cereza-600) / 0.55) 1.5px, transparent 1.7px);
 }
 
-/* ── Foco ─────────────────────────────────────────────────────────────────── */
-.d5 :focus-visible {
-  outline: 3px solid var(--d5-focus);
-  outline-offset: 3px;
-}
-
-.d5 .d5-dark {
-  --d5-focus: #fae999;
-  --d5-route: #fae999;
-  --d5-pin-ink: #fae999;
-  --d5-pin-bg: #241815;
-}
-
-.d5 .d5-dark--cereza {
-  --d5-pin-bg: #7f1416;
-}
-
-/* ── Botones ──────────────────────────────────────────────────────────────── */
-.d5 .d5-btn {
-  transition: transform 0.18s ease;
-}
-
-.d5 .d5-btn:hover {
-  transform: translateY(-2px);
-}
-
-.d5 .d5-btn:active {
-  transform: translateY(0) scale(0.98);
-}
-
-/* ── Guirnalda de cafeto (imagen de marca) ────────────────────────────────── */
-.d5 .d5-garland {
-  aspect-ratio: 1920 / 210;
-  min-height: 92px;
-  background-repeat: no-repeat;
-  background-position: top center;
-  background-size: max(100%, 880px) auto;
-}
-
-/* ── La ruta ──────────────────────────────────────────────────────────────── */
-/* Líneas de puntos hechas con CSS (ramales y versión móvil). */
 .d5 .d5-dots-x {
-  height: 6px;
-  background-image: radial-gradient(circle at center, var(--d5-route) 2.3px, transparent 2.9px);
-  background-size: 14px 6px;
+  height: 4px;
+  background-size: 12px 4px;
   background-repeat: repeat-x;
-  background-position: left center;
 }
 
 .d5 .d5-dots-y {
-  width: 6px;
-  background-image: radial-gradient(circle at center, var(--d5-route) 2.3px, transparent 2.9px);
-  background-size: 6px 14px;
+  width: 4px;
+  background-size: 4px 12px;
   background-repeat: repeat-y;
-  background-position: center top;
 }
 
-/* Marcador de parada sobre la línea (solo escritorio). */
-.d5 .d5-pin {
-  position: absolute;
-  left: calc(var(--d5-lane) * -1);
-  display: none;
-  width: 20px;
-  height: 20px;
-  margin-left: -10px;
-  border: 3px solid var(--d5-pin-ink);
-  border-radius: 9999px;
-  background: var(--d5-pin-bg);
-}
-
-.d5 .d5-pin::after {
-  content: '';
-  position: absolute;
-  inset: 3px;
-  border-radius: inherit;
-  background: var(--d5-pin-ink);
-  transform: scale(0);
-  transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
-}
-
-.d5 .d5-pin[data-passed='true']::after {
-  transform: scale(1);
-}
-
-/* Dentro de un titular: centrado con la primera línea */
-.d5 .d5-pin--cap {
-  top: calc(0.46em - 10px);
-}
-
-/* Punto donde nace o termina la ruta (no se ve: solo marca la posición) */
-.d5 .d5-anchor {
-  position: absolute;
-  left: calc(var(--d5-lane) * -1);
-  width: 0;
-  height: 0;
-}
-
-@media (min-width: 1024px) {
-  .d5 .d5-pin {
-    display: block;
-  }
-}
-
-/* Marcador de parada en móvil: un tramo corto de la línea sobre el título. */
-.d5 .d5-mstop {
+/* ── Botones ─────────────────────────────────────────────────────────────── */
+.d5 .d5-btn {
   position: relative;
-  display: block;
-  width: 6px;
-  height: 72px;
-  margin: -28px 0 22px 6px;
-  background-image: radial-gradient(circle at center, var(--d5-route) 2.3px, transparent 2.9px);
-  background-size: 6px 14px;
-  background-repeat: repeat-y;
+  isolation: isolate;
+  display: inline-flex;
+  min-height: 60px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  overflow: hidden;
+  border-radius: 999px;
+  padding: 0 2rem;
+  background: var(--accent);
+  color: rgb(var(--fondo-ruta));
+  font-size: 1.0625rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-.d5 .d5-mstop::after {
+.d5 .d5-btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+/* Relleno: un círculo que sube desde abajo */
+.d5 .d5-btn::before {
   content: '';
   position: absolute;
-  bottom: -10px;
-  left: -6px;
-  width: 18px;
-  height: 18px;
-  border: 3px solid var(--d5-pin-ink);
-  border-radius: 9999px;
-  background: var(--d5-pin-bg);
+  inset: auto -10%;
+  top: 0;
+  z-index: -1;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translateY(62px) scale(0.6);
+  transition: transform 0.6s var(--out);
 }
 
-@media (min-width: 1024px) {
-  .d5 .d5-mstop {
-    display: none;
+.d5 .d5-btn > * {
+  transition: transform 0.25s var(--out);
+}
+
+.d5 .d5-btn-ghost {
+  transition: color 0.3s;
+}
+
+@media (hover: hover) {
+  .d5 .d5-btn:hover::before {
+    transform: translateY(-30%) scale(1.15);
+  }
+
+  .d5 .d5-btn-ghost:hover {
+    color: rgb(var(--fondo-ruta));
   }
 }
 
-/* El grano que recorre la ruta */
-.d5 .d5-bean {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border: 2px solid #a3161a;
-  border-radius: 9999px;
-  background: #fff;
-  color: #4e3628;
-  box-shadow: 0 8px 22px -8px rgba(36, 24, 21, 0.55);
+.d5 .d5-btn:active > * {
+  transform: scale(0.92);
 }
 
-/* ── Pista horizontal de características ─────────────────────────────────── */
-.d5 .d5-track {
-  margin-left: var(--d5-edge);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
+/* ── Enlaces ─────────────────────────────────────────────────────────────── */
+.d5 .d5-link {
+  position: relative;
+  display: inline-block;
 }
 
-.d5 .d5-track::-webkit-scrollbar {
+.d5 .d5-link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -3px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--out);
+}
+
+.d5 a:hover .d5-link::after,
+.d5 a[aria-current='page'] .d5-link::after {
+  transform: none;
+  transform-origin: left;
+}
+
+.d5 a:active .d5-link {
+  opacity: 0.6;
+}
+
+/* Fila grande de contacto: el texto avanza y aparece el grano */
+.d5 .d5-row-bean {
+  opacity: 0;
+  transform: translateX(-28px) rotate(-120deg);
+  transition:
+    transform 0.5s var(--out),
+    opacity 0.3s;
+}
+
+.d5 .d5-row-text {
+  transition: transform 0.5s var(--out);
+}
+
+.d5 a.d5-row:hover .d5-row-bean,
+.d5 a.d5-row:focus-visible .d5-row-bean {
+  opacity: 1;
+  transform: none;
+}
+
+.d5 a.d5-row:hover .d5-row-text,
+.d5 a.d5-row:focus-visible .d5-row-text {
+  transform: translateX(34px);
+}
+
+/* ── Características: paradas de la ruta ─────────────────────────────────── */
+.d5 .d5-stops {
   display: none;
 }
 
-.d5 .d5-branch {
-  position: absolute;
-  top: 19px;
-  right: 0;
-  left: var(--d5-edge);
+.d5[data-motion='full'] .d5-stops {
+  display: block;
 }
 
-.d5 .d5-junction {
-  top: 12px;
-  left: calc(var(--d5-edge) - var(--d5-lane));
+.d5 .d5-stop-label {
+  opacity: 0.62;
+  transition:
+    opacity 0.35s,
+    transform 0.45s var(--out);
 }
 
-@media (min-width: 1024px) {
-  .d5 .d5-branch {
-    left: calc(var(--d5-edge) - var(--d5-lane));
-  }
+.d5 .d5-stop:hover .d5-stop-label,
+.d5 .d5-stop[data-active='true'] .d5-stop-label {
+  opacity: 1;
 }
 
-.d5 .d5-stopnum {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 9999px;
-  background: #a3161a;
-  color: #fff;
-  box-shadow: 0 0 0 7px #fff;
+.d5 .d5-stop[data-active='true'] .d5-stop-label {
+  color: var(--accent);
+  transform: translateY(4px);
 }
 
-/* ── Tabla comparativa ────────────────────────────────────────────────────── */
-.d5 .d5-compare {
-  border-collapse: separate;
-  border-spacing: 0;
+.d5 .d5-stop:active .d5-stop-label {
+  transform: scale(0.94);
 }
 
-.d5 .d5-compare thead th {
+.d5[data-motion='full'] .d5-tour {
+  height: 520svh;
+}
+
+.d5[data-motion='full'] .d5-tour > div {
   position: sticky;
-  top: 72px;
-  z-index: 1;
-  background: #fff;
-  border-bottom: 1px solid rgba(36, 24, 21, 0.2);
+  top: 0;
+  height: 100svh;
 }
 
-.d5 .d5-compare tbody th,
-.d5 .d5-compare tbody td {
-  border-bottom: 1px solid rgba(36, 24, 21, 0.09);
+.d5[data-motion='full'] .d5-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.d5 .d5-yes {
-  display: inline-grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 9999px;
-  background: #a3161a;
-  color: #fff;
+.d5[data-motion='full'] .d5-panels > li {
+  grid-area: 1 / 1;
 }
 
-.d5 .d5-no {
-  display: inline-grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border: 2px solid rgba(36, 24, 21, 0.22);
-  border-radius: 9999px;
-  color: rgba(36, 24, 21, 0.45);
+/* ── Fotos que pasan alrededor de un titular quieto ──────────────────────── */
+.d5[data-motion='full'] .d5-drift {
+  height: 300svh;
 }
 
-/* ── Menú móvil ───────────────────────────────────────────────────────────── */
-@keyframes d5-menu-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.d5[data-motion='full'] .d5-drift-title {
+  position: sticky;
+  top: 0;
+  height: 100svh;
 }
 
-.d5 .d5-menu {
-  animation: d5-menu-in 0.22s ease-out;
+.d5[data-motion='full'] .d5-drift ul {
+  position: absolute;
+  inset: 0;
+  display: block;
+  max-width: none;
+  padding: 0;
 }
 
-/* ── Menos movimiento ─────────────────────────────────────────────────────── */
+.d5[data-motion='full'] .d5-drift li {
+  position: absolute;
+  top: var(--y);
+  left: var(--l, auto);
+  right: var(--r, auto);
+  width: min(25vw, 474px);
+  margin: 0;
+}
+
+/* ── Cursor de grano ─────────────────────────────────────────────────────── */
+.d5 .d5-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 95;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.d5 .d5-cursor svg {
+  display: block;
+  margin: -15px 0 0 -11px;
+}
+
+.d5[data-cursor='bean'],
+.d5[data-cursor='bean'] :is(a, button, label) {
+  cursor: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .d5 .d5-btn,
-  .d5 .d5-pin::after {
-    transition: none;
+  .d5 *,
+  .d5 *::before,
+  .d5 *::after {
+    transition-duration: 0.01ms !important;
   }
+}
 
-  .d5 .d5-btn:hover,
-  .d5 .d5-btn:active {
-    transform: none;
-  }
+/* Parada activa del recorrido: foto a la izquierda, nombre enorme a la derecha */
+.d5[data-motion='full'] .d5-panel {
+  display: grid;
+  grid-template-columns: min(314px, 40svh) 1fr;
+  align-items: center;
+  gap: clamp(3rem, 6vw, 7rem);
+  margin: 0;
+}
 
-  .d5 .d5-menu {
-    animation: none;
-  }
+.d5[data-motion='full'] .d5-panel h3 {
+  margin: 0;
+  font-size: min(8.4vw, 20svh, 9rem);
+}
+
+.d5[data-motion='full'] .d5-panel p {
+  margin-top: 1.75rem;
+  font-size: 1.25rem;
 }
