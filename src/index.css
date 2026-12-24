@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base común a los 5 diseños. Lo propio de cada diseño vive en
+   src/designs/dN/styles.css, siempre bajo su clase raíz (.d1 … .d5). */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* Deja aire bajo las cabeceras fijas al saltar a una sección (#precios…). */
+    scroll-padding-top: var(--cc-scroll-offset, 5.5rem);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  img,
+  svg,
+  video,
+  iframe {
+    display: block;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+/* Entrada suave al cambiar de diseño o de vista */
+@keyframes cc-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.cc-fade-in {
+  animation: cc-fade-in 0.28s ease-out;
+}
+
+/* Cinta en movimiento: ver src/shared/Marquee.jsx */
+@keyframes cc-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.cc-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: cc-marquee var(--cc-marquee-duration, 40s) linear infinite;
+  animation-direction: var(--cc-marquee-direction, normal);
+}
+
+.cc-marquee:hover .cc-marquee-track,
+.cc-marquee:focus-within .cc-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-fade-in,
+  .cc-marquee-track {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

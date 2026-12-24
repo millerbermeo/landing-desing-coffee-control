@@ -1,0 +1,347 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Diseño 4 · Fique
+   El lenguaje de los costales de café: esténcil, tinta, fique y bloques planos.
+   Todo vive bajo .d4 · borde 3px · sombra dura 6px · esquinas rectas.
+   ──────────────────────────────────────────────────────────────────────────── */
+
+.d4 {
+  --d4-ink: #241815;
+  --d4-kraft: #f2e6cc;
+  --d4-paper: #fff9ea;
+  --d4-slab: #241815; /* color del bloque de sombra de los botones */
+  --d4-focus: #241815;
+  --d4-burlap-img: none; /* la pone index.jsx con la ruta real del fique */
+  color: var(--d4-ink);
+  font-optical-sizing: auto;
+}
+
+.d4 ::selection {
+  background: #241815;
+  color: #fae999;
+}
+
+.d4 :focus-visible {
+  outline: 3px solid var(--d4-focus);
+  outline-offset: 3px;
+}
+
+.d4 .d4-on-dark {
+  --d4-focus: #fae999;
+}
+
+/* Superficies claras dentro de un bloque oscuro (etiquetas de precio…) */
+.d4 .d4-on-light {
+  --d4-focus: #241815;
+}
+
+/* ── Tipografía ───────────────────────────────────────────────────────────── */
+
+.d4 .d4-stencil {
+  font-family: 'Big Shoulders Stencil Variable', Impact, 'Arial Narrow', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: 0.012em;
+}
+
+/* Corte "display" fijo: el ancho de cada letra escala en línea recta con el
+   tamaño, así los titulares ajustados al ancho (FitLine) calzan exactos. */
+.d4 .d4-display {
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' 72;
+  font-weight: 900;
+}
+
+/* Rótulos de etiqueta de carga: Archivo condensada. Nunca para texto corrido. */
+.d4 .d4-label {
+  font-family: 'Archivo Variable', system-ui, sans-serif;
+  font-stretch: 78%;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+/* ── Fique ────────────────────────────────────────────────────────────────── */
+
+/* Bloques pequeños (celdas): la foto del costal como fondo, a escala natural. */
+.d4 .d4-burlap {
+  background-color: #d9b981;
+  background-image: var(--d4-burlap-img);
+  background-size: max(100%, 1280px) auto;
+  background-position: center;
+}
+
+/* Bloques grandes: ver <Burlap /> en parts/ui.jsx. La foto es una tira ancha
+   (1921×474); se apila en franjas, una sí y una no reflejadas, para que las
+   uniones no se noten. Cada franja recorta un pelo los bordes de la foto. */
+.d4 .d4-burlap-tile {
+  aspect-ratio: 1921 / 450;
+  background-image: var(--d4-burlap-img);
+  background-size: 100% auto;
+  background-position: center;
+}
+
+.d4 .d4-burlap-tile + .d4-burlap-tile {
+  margin-top: -1px;
+}
+
+.d4 .d4-burlap-tile:nth-child(even) {
+  transform: scaleY(-1);
+}
+
+/* Trama fina dibujada en CSS: mantiene el tejido nítido en cualquier pantalla. */
+.d4 .d4-weave {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(74, 48, 24, 0.07) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(74, 48, 24, 0.05) 0 1px, transparent 1px 3px);
+}
+
+/* Tinta estampada sobre el costal: deja ver el tejido y tiene el borde un
+   poco irregular (filtros SVG definidos en index.jsx). .d4-ink es para letras
+   gigantes (con poros); .d4-ink-sm para sellos y rótulos pequeños (sin poros). */
+.d4 .d4-ink,
+.d4 .d4-ink-sm {
+  mix-blend-mode: multiply;
+  opacity: 0.92;
+}
+
+.d4 .d4-ink {
+  filter: url(#d4-rough);
+}
+
+.d4 .d4-ink-sm {
+  filter: url(#d4-rough-sm);
+}
+
+/* En pantallas pequeñas las letras son más chicas: sin poros, para que se lean. */
+@media (max-width: 639.98px) {
+  .d4 .d4-ink {
+    filter: url(#d4-rough-sm);
+  }
+}
+
+/* El titular del héroe "cae" sobre el costal, un renglón tras otro, una vez. */
+@keyframes d4-press-in {
+  from {
+    opacity: 0;
+    transform: scale(1.045);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .d4 .d4-press > * {
+    transform-origin: 50% 60%;
+    animation: d4-press-in 0.5s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+  }
+
+  .d4 .d4-press > :nth-child(2) {
+    animation-delay: 0.14s;
+  }
+}
+
+/* Signos de apertura (¿ ¡) subidos a la altura de las mayúsculas. */
+.d4 .d4-raise {
+  display: inline-block;
+  transform: translateY(-0.19em);
+}
+
+/* ── Botones: la cara se hunde en su sombra (solo transform) ──────────────── */
+
+.d4 .d4-btn {
+  position: relative;
+  display: inline-flex;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.d4 .d4-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--d4-slab);
+  transform: translate(6px, 6px);
+}
+
+.d4 .d4-btn__face {
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border: 3px solid var(--d4-ink);
+  line-height: 1;
+  letter-spacing: 0.035em;
+  white-space: nowrap;
+  transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.d4 .d4-btn:hover .d4-btn__face,
+.d4 button:hover .d4-btn .d4-btn__face {
+  transform: translate(3px, 3px);
+}
+
+.d4 .d4-btn:active .d4-btn__face,
+.d4 button:active .d4-btn .d4-btn__face {
+  transform: translate(6px, 6px);
+}
+
+/* ── Sellos ───────────────────────────────────────────────────────────────── */
+
+.d4 .d4-stamp {
+  --d4-rot: -6deg;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5em 0.8em 0.42em;
+  border: 3px solid currentColor;
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  text-align: center;
+  white-space: nowrap;
+  transform: rotate(var(--d4-rot));
+}
+
+@keyframes d4-stamp-in {
+  from {
+    opacity: 0;
+    transform: rotate(calc(var(--d4-rot) - 12deg)) scale(1.45);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .d4 .d4-stamp[data-in='false'] {
+    opacity: 0;
+  }
+
+  .d4 .d4-stamp[data-in='true'] {
+    animation: d4-stamp-in 0.42s cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
+  }
+}
+
+/* ── Franjas del costal ───────────────────────────────────────────────────── */
+
+/* Orillo tejido: banda pergamino entre dos hilos cereza. El color de los
+   huecos es el del fondo donde se pone. */
+.d4 .d4-stripes {
+  height: 24px;
+  background: linear-gradient(
+    to bottom,
+    #c0392b 0 4px,
+    transparent 4px 8px,
+    #f5d766 8px 16px,
+    transparent 16px 20px,
+    #c0392b 20px 24px
+  );
+}
+
+/* ── Características: tablero de ajedrez amarillo / fique ─────────────────── */
+
+@media (max-width: 639.98px), (min-width: 1024px) {
+  .d4 .d4-feat:nth-child(odd) .d4-feat__photo {
+    background: #f5d766;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .d4 .d4-feat:nth-child(4n + 1) .d4-feat__photo,
+  .d4 .d4-feat:nth-child(4n) .d4-feat__photo {
+    background: #f5d766;
+  }
+}
+
+/* El título de cada celda se mide contra el ancho de la celda: la palabra más
+   larga ("Transformación") cabe siempre en un renglón. */
+.d4 .d4-feat {
+  container-type: inline-size;
+}
+
+.d4 .d4-feat__title {
+  font-size: 2.25rem;
+  font-size: clamp(2rem, 11.4cqw, 3.25rem);
+}
+
+/* ── Etiquetas de precio ──────────────────────────────────────────────────── */
+
+/* Nombre y precio dentro de la etiqueta de la tabla: se miden contra el ancho
+   de la etiqueta (la primera línea es el respaldo para navegadores viejos). */
+.d4 .d4-tag-name {
+  font-size: 3.25rem;
+  font-size: clamp(2.25rem, 24cqw, 4rem);
+}
+
+.d4 .d4-tag-price {
+  font-size: 3rem;
+  font-size: clamp(2.25rem, 22.5cqw, 3.75rem);
+}
+
+/* Ojal de la etiqueta: arandela clara con el agujero del color del fondo. */
+.d4 .d4-eyelet {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 3px solid var(--d4-ink);
+  border-radius: 9999px;
+  background: var(--d4-paper);
+}
+
+.d4 .d4-eyelet::after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--d4-ink);
+  border-radius: 9999px;
+  background: var(--d4-hole, #241815);
+}
+
+/* Cabeza de las etiquetas de contacto: el título se mide contra el ancho de
+   la tarjeta para que "Soporte técnico" quepa siempre en un renglón. */
+.d4 .d4-tag-head {
+  container-type: inline-size;
+}
+
+.d4 .d4-tag-title {
+  font-size: 2.5rem;
+  font-size: clamp(2.25rem, 12cqw, 4.75rem);
+}
+
+/* Línea de corte con muescas a los lados (el color de la muesca = fondo). */
+.d4 .d4-perf {
+  position: relative;
+  border-top: 3px dashed var(--d4-ink);
+}
+
+.d4 .d4-perf::before,
+.d4 .d4-perf::after {
+  content: '';
+  position: absolute;
+  top: -12.5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: var(--d4-hole, #241815);
+}
+
+.d4 .d4-perf::before {
+  left: calc(-1 * var(--d4-perf-out, 0px) - 11px);
+}
+
+.d4 .d4-perf::after {
+  right: calc(-1 * var(--d4-perf-out, 0px) - 11px);
+}
+
+/* ── Recorrido del pie: barra de desplazamiento discreta ──────────────────── */
+
+.d4 .d4-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #241815 transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .d4 .d4-btn__face {
+    transition: none;
+  }
+}

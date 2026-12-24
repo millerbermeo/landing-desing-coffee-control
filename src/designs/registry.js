@@ -1,0 +1,47 @@
+// Registro de los 5 diseños. Cada uno se carga bajo demanda (su código, sus
+// estilos y sus fuentes solo se descargan cuando se elige).
+//
+// Cada módulo exporta por defecto un componente:
+//     export default function Design({ page })   // page: 'inicio' | 'contacto'
+// que pinta la vista completa: navegación, contenido, pie y botón de WhatsApp.
+//
+// `bg` es el color de fondo base del diseño (se aplica al <body> y al theme-color
+// del navegador para que no haya destellos al cambiar de diseño).
+
+export const DESIGNS = [
+  {
+    id: 1,
+    name: 'Cosecha',
+    tagline: 'Editorial, claro y cálido',
+    bg: '#FFFDF7',
+    load: () => import('./d1/index.jsx'),
+  },
+  {
+    id: 2,
+    name: 'Tueste oscuro',
+    tagline: 'Oscuro, cristal y brillo dorado',
+    bg: '#150E0B',
+    load: () => import('./d2/index.jsx'),
+  },
+  {
+    id: 3,
+    name: 'Bento',
+    tagline: 'Mosaico de tarjetas',
+    bg: '#F5EFE2',
+    load: () => import('./d3/index.jsx'),
+  },
+  {
+    id: 4,
+    name: 'Fique',
+    tagline: 'Costal, esténcil y bloques',
+    bg: '#F2E6CC',
+    load: () => import('./d4/index.jsx'),
+  },
+  {
+    id: 5,
+    name: 'Ruta',
+    tagline: 'Recorrido del grano, a pantalla completa',
+    bg: '#FFFFFF',
+    load: () => import('./d5/index.jsx'),
+  },
+]

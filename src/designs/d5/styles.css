@@ -1,0 +1,346 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Diseño 5 · Ruta
+   La página es el recorrido del grano: una línea de puntos color cereza baja por
+   el margen izquierdo, pasa por cada sección ("parada") y un grano la recorre
+   con el scroll. Todo lo propio del diseño vive bajo .d5.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.d5 {
+  --d5-pad: 1.25rem; /* margen lateral del contenido */
+  --d5-max: 1320px; /* ancho máximo de la caja de contenido */
+  --d5-lane: 36px; /* distancia entre el contenido y la línea de la ruta */
+  /* Borde izquierdo del contenido, para piezas a sangre (se resuelve donde se usa) */
+  --d5-edge: max(var(--d5-pad), calc((100% - var(--d5-max)) / 2 + var(--d5-pad)));
+  --d5-route: #a3161a; /* cereza-600: la ruta */
+  --d5-pin-ink: #a3161a;
+  --d5-pin-bg: #ffffff;
+  --d5-focus: #a3161a;
+  overflow-x: clip;
+}
+
+@media (min-width: 640px) {
+  .d5 {
+    --d5-pad: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .d5 {
+    --d5-pad: 4rem;
+  }
+}
+
+@media (min-width: 1700px) {
+  .d5 {
+    --d5-max: 1480px;
+  }
+}
+
+/* Caja de contenido. Queda por encima de la línea de la ruta (z-index 1). */
+.d5 .d5-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--d5-max);
+  margin-inline: auto;
+  padding-inline: var(--d5-pad);
+}
+
+.d5 .d5-in {
+  position: relative;
+}
+
+/* ── Tipografía ───────────────────────────────────────────────────────────── */
+/* Bricolage Grotesque: se usa angosta (eje wdth) y pesada para los titulares,
+   y ancha y liviana para la primera línea de los títulos dobles. El eje opsz se
+   ajusta solo con el tamaño (font-optical-sizing). */
+.d5 .d5-display {
+  font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  font-optical-sizing: auto;
+  font-stretch: 82%;
+  font-weight: 740;
+  letter-spacing: -0.012em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+
+.d5 .d5-thin {
+  font-stretch: 100%;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+
+.d5 .d5-num {
+  font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  font-optical-sizing: auto;
+  font-stretch: 75%;
+  font-weight: 800;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.012em;
+  line-height: 0.9;
+}
+
+.d5 .d5-label {
+  font-stretch: 92%;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+
+/* ── Foco ─────────────────────────────────────────────────────────────────── */
+.d5 :focus-visible {
+  outline: 3px solid var(--d5-focus);
+  outline-offset: 3px;
+}
+
+.d5 .d5-dark {
+  --d5-focus: #fae999;
+  --d5-route: #fae999;
+  --d5-pin-ink: #fae999;
+  --d5-pin-bg: #241815;
+}
+
+.d5 .d5-dark--cereza {
+  --d5-pin-bg: #7f1416;
+}
+
+/* ── Botones ──────────────────────────────────────────────────────────────── */
+.d5 .d5-btn {
+  transition: transform 0.18s ease;
+}
+
+.d5 .d5-btn:hover {
+  transform: translateY(-2px);
+}
+
+.d5 .d5-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ── Guirnalda de cafeto (imagen de marca) ────────────────────────────────── */
+.d5 .d5-garland {
+  aspect-ratio: 1920 / 210;
+  min-height: 92px;
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: max(100%, 880px) auto;
+}
+
+/* ── La ruta ──────────────────────────────────────────────────────────────── */
+/* Líneas de puntos hechas con CSS (ramales y versión móvil). */
+.d5 .d5-dots-x {
+  height: 6px;
+  background-image: radial-gradient(circle at center, var(--d5-route) 2.3px, transparent 2.9px);
+  background-size: 14px 6px;
+  background-repeat: repeat-x;
+  background-position: left center;
+}
+
+.d5 .d5-dots-y {
+  width: 6px;
+  background-image: radial-gradient(circle at center, var(--d5-route) 2.3px, transparent 2.9px);
+  background-size: 6px 14px;
+  background-repeat: repeat-y;
+  background-position: center top;
+}
+
+/* Marcador de parada sobre la línea (solo escritorio). */
+.d5 .d5-pin {
+  position: absolute;
+  left: calc(var(--d5-lane) * -1);
+  display: none;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  border: 3px solid var(--d5-pin-ink);
+  border-radius: 9999px;
+  background: var(--d5-pin-bg);
+}
+
+.d5 .d5-pin::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: inherit;
+  background: var(--d5-pin-ink);
+  transform: scale(0);
+  transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.d5 .d5-pin[data-passed='true']::after {
+  transform: scale(1);
+}
+
+/* Dentro de un titular: centrado con la primera línea */
+.d5 .d5-pin--cap {
+  top: calc(0.46em - 10px);
+}
+
+/* Punto donde nace o termina la ruta (no se ve: solo marca la posición) */
+.d5 .d5-anchor {
+  position: absolute;
+  left: calc(var(--d5-lane) * -1);
+  width: 0;
+  height: 0;
+}
+
+@media (min-width: 1024px) {
+  .d5 .d5-pin {
+    display: block;
+  }
+}
+
+/* Marcador de parada en móvil: un tramo corto de la línea sobre el título. */
+.d5 .d5-mstop {
+  position: relative;
+  display: block;
+  width: 6px;
+  height: 72px;
+  margin: -28px 0 22px 6px;
+  background-image: radial-gradient(circle at center, var(--d5-route) 2.3px, transparent 2.9px);
+  background-size: 6px 14px;
+  background-repeat: repeat-y;
+}
+
+.d5 .d5-mstop::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: -6px;
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--d5-pin-ink);
+  border-radius: 9999px;
+  background: var(--d5-pin-bg);
+}
+
+@media (min-width: 1024px) {
+  .d5 .d5-mstop {
+    display: none;
+  }
+}
+
+/* El grano que recorre la ruta */
+.d5 .d5-bean {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 2px solid #a3161a;
+  border-radius: 9999px;
+  background: #fff;
+  color: #4e3628;
+  box-shadow: 0 8px 22px -8px rgba(36, 24, 21, 0.55);
+}
+
+/* ── Pista horizontal de características ─────────────────────────────────── */
+.d5 .d5-track {
+  margin-left: var(--d5-edge);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.d5 .d5-track::-webkit-scrollbar {
+  display: none;
+}
+
+.d5 .d5-branch {
+  position: absolute;
+  top: 19px;
+  right: 0;
+  left: var(--d5-edge);
+}
+
+.d5 .d5-junction {
+  top: 12px;
+  left: calc(var(--d5-edge) - var(--d5-lane));
+}
+
+@media (min-width: 1024px) {
+  .d5 .d5-branch {
+    left: calc(var(--d5-edge) - var(--d5-lane));
+  }
+}
+
+.d5 .d5-stopnum {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: #a3161a;
+  color: #fff;
+  box-shadow: 0 0 0 7px #fff;
+}
+
+/* ── Tabla comparativa ────────────────────────────────────────────────────── */
+.d5 .d5-compare {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.d5 .d5-compare thead th {
+  position: sticky;
+  top: 72px;
+  z-index: 1;
+  background: #fff;
+  border-bottom: 1px solid rgba(36, 24, 21, 0.2);
+}
+
+.d5 .d5-compare tbody th,
+.d5 .d5-compare tbody td {
+  border-bottom: 1px solid rgba(36, 24, 21, 0.09);
+}
+
+.d5 .d5-yes {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: #a3161a;
+  color: #fff;
+}
+
+.d5 .d5-no {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid rgba(36, 24, 21, 0.22);
+  border-radius: 9999px;
+  color: rgba(36, 24, 21, 0.45);
+}
+
+/* ── Menú móvil ───────────────────────────────────────────────────────────── */
+@keyframes d5-menu-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.d5 .d5-menu {
+  animation: d5-menu-in 0.22s ease-out;
+}
+
+/* ── Menos movimiento ─────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .d5 .d5-btn,
+  .d5 .d5-pin::after {
+    transition: none;
+  }
+
+  .d5 .d5-btn:hover,
+  .d5 .d5-btn:active {
+    transform: none;
+  }
+
+  .d5 .d5-menu {
+    animation: none;
+  }
+}

@@ -1,0 +1,371 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Diseño 2 · "Tueste oscuro"
+   Sala de control nocturna: tueste oscuro, luz cálida, paneles de cristal.
+   Todo vive bajo .d2 · animaciones con prefijo d2- · solo transform/opacity.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.d2 {
+  --d2-bg: #150e0b;
+  --d2-gold: #fae999;
+  color: #fbf6f0;
+  overflow-x: clip;
+}
+
+.d2 ::selection {
+  background: #fae999;
+  color: #150e0b;
+}
+
+.d2 :focus-visible {
+  outline: 2px solid #fae999;
+  outline-offset: 3px;
+}
+
+/* ── Tipografía ─────────────────────────────────────────────────────────── */
+
+.d2 .d2-display {
+  font-family: 'Unbounded Variable', system-ui, sans-serif;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* Degradado dorado para los titulares protagonistas (toda la línea, no una palabra) */
+.d2 .d2-gold-text {
+  background-image: linear-gradient(100deg, #fffceb 0%, #fae999 42%, #eec23a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  padding-bottom: 0.08em;
+}
+
+@media (forced-colors: active) {
+  .d2 .d2-gold-text {
+    background-image: none;
+    color: CanvasText;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+/* ── Guirnalda: el dosel del cafetal visto de noche ─────────────────────────
+   La imagen tiene fondo blanco. Se multiplica sobre un degradado cálido que
+   termina en el color de la página: lo blanco toma el color del fondo (luz
+   ámbar arriba, noche abajo) y las hojas se oscurecen hacia las puntas. */
+.d2 .d2-canopy {
+  --d2-canopy-w: max(145vw, 1800px);
+  height: calc(var(--d2-canopy-w) * 0.112);
+  isolation: isolate;
+  /* el borde inferior se disuelve: evita una línea de 1px por alturas fraccionarias */
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 16px), transparent 100%);
+  background: linear-gradient(
+    180deg,
+    #e0b862 0%,
+    #d9ab56 26%,
+    #8a5f2c 46%,
+    #3d2616 60%,
+    #1d130e 74%,
+    #150e0b 88%
+  );
+}
+
+.d2 .d2-canopy-img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--d2-canopy-w);
+  aspect-ratio: 1920 / 909;
+  transform: translateX(-50%);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  mix-blend-mode: multiply;
+}
+
+/* ── Navegación de cristal ──────────────────────────────────────────────── */
+
+.d2 .d2-nav {
+  background: rgba(24, 16, 12, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 20px 44px -22px rgba(0, 0, 0, 0.85);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  transition: background-color 0.3s ease;
+}
+
+.d2 .d2-nav[data-scrolled='true'] {
+  background: rgba(21, 14, 11, 0.84);
+}
+
+.d2 .d2-menu:not([hidden]) {
+  animation: d2-fade 0.22s ease-out;
+}
+
+/* ── Paneles de cristal con foco que sigue al cursor ────────────────────────
+   --mx / --my los actualiza <Spotlight> en pointermove. Sin cursor (táctil) o
+   con movimiento reducido quedan en su valor fijo: un brillo suave arriba. */
+:where(.d2 .d2-glass) {
+  position: relative;
+}
+
+.d2 .d2-glass {
+  --mx: 26%;
+  --my: 0%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.035) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 34px 60px -38px rgba(0, 0, 0, 0.9);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+  backdrop-filter: blur(14px) saturate(1.25);
+}
+
+.d2 .d2-glass::before,
+.d2 .d2-glass::after {
+  content: '';
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+/* luz interior */
+.d2 .d2-glass::before {
+  inset: 0;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(250, 233, 153, 0.11), transparent 62%);
+  opacity: 0.55;
+}
+
+/* filo iluminado */
+.d2 .d2-glass::after {
+  inset: -1px;
+  padding: 1px;
+  background: radial-gradient(300px circle at var(--mx) var(--my), rgba(250, 233, 153, 0.85), transparent 62%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0.4;
+}
+
+.d2 [data-spot='on'] .d2-glass::before,
+.d2 [data-spot='on'] .d2-glass::after {
+  opacity: 1;
+}
+
+/* Panel con filo dorado fijo (el de "Llámanos") */
+.d2 .d2-glass--gold {
+  border-color: rgba(250, 233, 153, 0.26);
+  background:
+    radial-gradient(90% 70% at 0% 0%, rgba(250, 233, 153, 0.1), transparent 60%),
+    radial-gradient(70% 60% at 100% 100%, rgba(154, 111, 72, 0.22), transparent 65%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.03) 100%);
+}
+
+/* ── Borde cónico animado: solo para el plan Premium ────────────────────── */
+
+.d2 .d2-halo {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 1.5px;
+  border-radius: 30px;
+  background: rgba(250, 233, 153, 0.44);
+  box-shadow:
+    0 0 0 1px rgba(250, 233, 153, 0.05),
+    0 40px 90px -40px rgba(238, 194, 58, 0.45);
+}
+
+.d2 .d2-halo::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  height: 170%;
+  aspect-ratio: 1 / 1;
+  margin: 0;
+  translate: -50% -50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(250, 233, 153, 0) 0deg,
+    #fffceb 38deg,
+    #eec23a 62deg,
+    rgba(250, 233, 153, 0) 120deg,
+    rgba(250, 233, 153, 0) 180deg,
+    #fffceb 218deg,
+    #eec23a 242deg,
+    rgba(250, 233, 153, 0) 300deg,
+    rgba(250, 233, 153, 0) 360deg
+  );
+  animation: d2-spin 11s linear infinite;
+}
+
+.d2 .d2-halo-in {
+  position: relative;
+  border-radius: 28.5px;
+  background:
+    radial-gradient(120% 420px at 50% 0%, rgba(250, 233, 153, 0.16), transparent 70%),
+    linear-gradient(180deg, #2a1c13 0%, #1d130e 38%, #19100c 100%);
+}
+
+/* ── Suelo en perspectiva bajo el héroe ─────────────────────────────────── */
+
+.d2 .d2-floor {
+  position: absolute;
+  left: 50%;
+  bottom: -10%;
+  width: 150%;
+  height: 62%;
+  overflow: hidden;
+  transform: translateX(-50%) perspective(820px) rotateX(63deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: radial-gradient(ellipse 52% 72% at 50% 62%, #000 8%, transparent 72%);
+  mask-image: radial-gradient(ellipse 52% 72% at 50% 62%, #000 8%, transparent 72%);
+  pointer-events: none;
+}
+
+.d2 .d2-floor > i {
+  position: absolute;
+  inset: -72px 0 0 0;
+  background-image:
+    linear-gradient(rgba(250, 233, 153, 0.42) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(250, 233, 153, 0.42) 1px, transparent 1px);
+  background-size: 72px 72px;
+  animation: d2-floor 7s linear infinite;
+}
+
+/* Trama de puntos tenue para paneles */
+.d2 .d2-dots {
+  background-image: radial-gradient(rgba(250, 233, 153, 0.22) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+
+/* Línea divisoria: un hilo dorado que se apaga en los extremos */
+.d2 .d2-hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(250, 233, 153, 0.35) 22%, rgba(250, 233, 153, 0.35) 78%, transparent);
+}
+
+/* Recorte de la postal: solo el mapa de Colombia (arriba a la derecha del JPG) */
+.d2 .d2-map {
+  background-repeat: no-repeat;
+  background-size: 760% auto;
+  background-position: 94.5% 3%;
+}
+
+/* Desvanecido lateral para tiras con scroll horizontal */
+.d2 .d2-fade-x {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.d2 .d2-scroll-x {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(250, 233, 153, 0.35) transparent;
+}
+
+/* ── Movimiento ─────────────────────────────────────────────────────────── */
+
+.d2 .d2-float {
+  animation: d2-float 7.5s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.d2 .d2-float-b {
+  animation: d2-float 9s ease-in-out -3s infinite alternate;
+}
+
+.d2 .d2-pulse {
+  animation: d2-pulse 5.5s ease-in-out infinite alternate;
+}
+
+.d2 .d2-ring {
+  animation: d2-ring 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.d2 .d2-ring-b {
+  animation-delay: 1.4s;
+}
+
+@keyframes d2-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes d2-float {
+  from {
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+@keyframes d2-pulse {
+  from {
+    opacity: 0.62;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes d2-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes d2-floor {
+  to {
+    transform: translate3d(0, 72px, 0);
+  }
+}
+
+@keyframes d2-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  80%,
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .d2 .d2-float,
+  .d2 .d2-float-b,
+  .d2 .d2-pulse,
+  .d2 .d2-floor > i,
+  .d2 .d2-menu:not([hidden]) {
+    animation: none;
+  }
+
+  .d2 .d2-ring {
+    animation: none;
+    opacity: 0;
+  }
+
+  .d2 .d2-halo::before {
+    animation: none;
+    transform: rotate(28deg);
+  }
+
+  .d2 .d2-glass::before,
+  .d2 .d2-glass::after,
+  .d2 .d2-nav {
+    transition: none;
+  }
+}

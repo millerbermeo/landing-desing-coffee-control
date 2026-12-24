@@ -1,0 +1,193 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Diseño 3 · Bento — estilos propios (todo bajo .d3)
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.d3 {
+  --d3-focus: #241815;
+}
+
+.d3 :focus-visible {
+  outline: 3px solid var(--d3-focus);
+  outline-offset: 3px;
+}
+
+/* Sobre baldosas oscuras el foco se pinta en pergamino */
+.d3 .d3-dark {
+  --d3-focus: #fae999;
+}
+
+.d3 a.d3-dark:focus-visible,
+.d3 button.d3-dark:focus-visible {
+  outline-color: #241815;
+}
+
+/* ── Material: costal de fique, con su costura ─────────────────────────────── */
+.d3 .d3-burlap {
+  background-color: #d2af77;
+  /* un velo claro calma la trama para que el texto se lea bien encima */
+  background-image: linear-gradient(rgba(242, 228, 198, 0.46), rgba(242, 228, 198, 0.46)), var(--d3-burlap);
+  background-size: cover;
+  background-position: center;
+}
+
+.d3 .d3-burlap::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 2px dashed rgba(65, 51, 50, 0.4);
+  border-radius: 16px;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .d3 .d3-burlap::after {
+    inset: 11px;
+    border-radius: 22px;
+  }
+}
+
+/* ── Respuesta al cursor: la imagen crece un poco, la flecha se asoma ───────── */
+.d3 .d3-zoom,
+.d3 .d3-nudge {
+  transition:
+    scale 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .d3 .d3-tile:hover .d3-zoom {
+    scale: 1.045;
+  }
+
+  .d3 a:hover .d3-nudge,
+  .d3 button:hover .d3-nudge {
+    translate: 3px -3px;
+  }
+
+  .d3 a:hover .d3-nudge-down,
+  .d3 button:hover .d3-nudge-down {
+    translate: 0 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .d3 .d3-zoom,
+  .d3 .d3-nudge {
+    transition: none;
+  }
+}
+
+/* ── Entrada del mosaico del héroe (único momento animado al cargar) ───────── */
+@keyframes d3-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes d3-menu-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .d3 .d3-rise {
+    animation: d3-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--d3-i, 0) * 70ms + 60ms);
+  }
+
+  .d3 .d3-menu-in {
+    animation: d3-menu-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+
+/* ── Baldosas de características: la baldosa decide su composición según su
+      propio ancho (fila si es ancha, columna si es angosta) ───────────────── */
+.d3 .d3-feat {
+  container-type: inline-size;
+}
+
+.d3 .d3-feat-in {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 100%;
+}
+
+.d3 .d3-feat-in[data-text-first] {
+  flex-direction: column-reverse;
+  justify-content: space-between;
+}
+
+.d3 .d3-feat-photo {
+  position: relative;
+  align-self: center;
+  width: min(78%, 290px);
+  flex-shrink: 0;
+}
+
+/* Sobre baldosas oscuras la foto va dentro de un "nicho" claro a todo el ancho */
+.d3 .d3-feat-photo[data-well] {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  flex: 1 1 auto;
+}
+
+/* Móvil: las baldosas "compactas" van en fila, con la foto a un lado */
+@media (max-width: 767px) {
+  .d3 .d3-feat-in[data-compact] {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 1rem;
+  }
+
+  .d3 .d3-feat-in[data-compact] .d3-feat-photo {
+    width: 116px;
+    flex: 0 0 auto;
+    align-self: flex-start;
+  }
+}
+
+@container (min-width: 400px) {
+  .d3 .d3-feat-in,
+  .d3 .d3-feat-in[data-text-first] {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2.25rem;
+  }
+
+  .d3 .d3-feat-in[data-photo-right] {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+  }
+
+  .d3 .d3-feat-photo,
+  .d3 .d3-feat-photo[data-well] {
+    width: 40%;
+    max-width: 300px;
+    flex: 0 0 auto;
+    align-self: center;
+  }
+}
+
+/* Desplazamiento horizontal discreto (línea de tiempo en móvil) */
+.d3 .d3-scroll-x {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(65, 51, 50, 0.35) transparent;
+  -webkit-overflow-scrolling: touch;
+}

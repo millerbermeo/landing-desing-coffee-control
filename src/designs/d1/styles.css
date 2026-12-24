@@ -1,0 +1,248 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Diseño 1 · Cosecha — editorial, claro y cálido.
+   Todo lo que hay aquí vive bajo .d1; los @keyframes llevan el prefijo d1-.
+
+   Papel   #FFFDF7   fondo de la página
+   Tinta   cafe-950 (titulares) · cafe-800 (texto) · cafe-700 (marca)
+   Relleno pergamino-200: la única superficie de color (Premium, banda "futuro")
+   Verde   solo acciones de WhatsApp y las palabras resaltadas de "Llámenos"
+   Cereza  solo puntuación diminuta
+   Regla   1px cafe-200 en lugar de tarjetas
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.d1 {
+  --d1-paper: #fffdf7;
+  --d1-ink: #241815;
+  --d1-rule: #e5cfb6;
+  --d1-nav-h: 68px;
+  background-color: var(--d1-paper);
+  color: #4e3628;
+  font-family: 'Nunito Variable', system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.d1 ::selection {
+  background: #fae999;
+  color: #241815;
+}
+
+.d1 :focus-visible {
+  outline: 2px solid #413332;
+  outline-offset: 3px;
+}
+
+/* ── Fraunces ────────────────────────────────────────────────────────────────
+   Se usan sus ejes a propósito:
+   · SOFT 100 redondea los remates: conversa con las terminaciones de Nunito.
+   · opsz 144 en los titulares grandes (más contraste y finura); en tamaños
+     medios el navegador ajusta el tamaño óptico solo (font-optical-sizing).
+   · WONK 1 solo en las cursivas: las formas "torcidas" dan el acento artesanal. */
+.d1 .d1-display {
+  font-family: 'Fraunces Variable', Georgia, serif;
+  font-variation-settings: 'SOFT' 100, 'WONK' 0;
+  font-weight: 420;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+.d1 .d1-display-xl {
+  font-family: 'Fraunces Variable', Georgia, serif;
+  font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 0;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+@media (min-width: 640px) {
+  .d1 .d1-display-xl {
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+  }
+}
+
+.d1 .d1-italic {
+  font-family: 'Fraunces Variable', Georgia, serif;
+  font-style: italic;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  font-weight: 380;
+  letter-spacing: -0.015em;
+}
+
+/* Fraunces para texto corrido grande (entradillas): tamaño óptico bajo = trazos
+   más firmes y legibles. */
+.d1 .d1-lead {
+  font-family: 'Fraunces Variable', Georgia, serif;
+  font-variation-settings: 'opsz' 30, 'SOFT' 70, 'WONK' 0;
+  font-weight: 400;
+  letter-spacing: -0.008em;
+  line-height: 1.38;
+}
+
+/* ── Guirnalda (bac-1.jpg) ───────────────────────────────────────────────────
+   Solo la franja superior de la imagen. El blanco del JPG se funde con el papel
+   gracias a multiply. En pantallas angostas la imagen no baja de 880px de ancho
+   para que las cerezas no queden diminutas. */
+.d1 .d1-garland {
+  height: max(92px, 10.6vw);
+  background-repeat: repeat-x;
+  background-position: center top;
+  background-size: max(100%, 880px) auto;
+  mix-blend-mode: multiply;
+}
+
+/* ── Fique ───────────────────────────────────────────────────────────────── */
+.d1 .d1-burlap {
+  background-image: var(--d1-burlap);
+  background-size: cover;
+  background-position: center;
+}
+
+@media (max-width: 1023.98px) {
+  .d1 .d1-burlap-lg {
+    background-image: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .d1 .d1-burlap-sm {
+    background-image: none;
+  }
+}
+
+/* ── Enlaces de texto ────────────────────────────────────────────────────── */
+.d1 .d1-link {
+  text-decoration: underline;
+  text-decoration-color: #d2b08a;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  transition: text-decoration-color 0.18s ease, color 0.18s ease;
+}
+
+.d1 .d1-link:hover {
+  color: #241815;
+  text-decoration-color: #241815;
+}
+
+/* ── Botones ─────────────────────────────────────────────────────────────── */
+.d1 .d1-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 52px;
+  padding: 0 1.625rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 1.0625rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.d1 .d1-btn:active {
+  transform: translateY(1px);
+}
+
+.d1 .d1-btn-sm {
+  min-height: 44px;
+  padding: 0 1.125rem;
+  font-size: 0.9375rem;
+}
+
+.d1 .d1-btn-ink {
+  background: #413332;
+  color: #fffdf7;
+}
+
+.d1 .d1-btn-ink:hover {
+  background: #241815;
+}
+
+.d1 .d1-btn-wa {
+  background: #2ecc71;
+  color: #241815;
+  box-shadow: inset 0 0 0 1px rgba(15, 68, 38, 0.18);
+}
+
+.d1 .d1-btn-wa:hover {
+  background: #4fd98c;
+}
+
+.d1 .d1-btn-line {
+  border: 1px solid #d2b08a;
+  color: #413332;
+  background: transparent;
+}
+
+.d1 .d1-btn-line:hover {
+  border-color: #413332;
+  background: #fbf6f0;
+}
+
+/* ── Tabla de precios ────────────────────────────────────────────────────── */
+.d1 .d1-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.d1 .d1-table tbody tr:hover > * {
+  background-image: linear-gradient(rgba(103, 72, 52, 0.055), rgba(103, 72, 52, 0.055));
+}
+
+/* ── Entrada del héroe (el único movimiento automático de la página) ─────── */
+@keyframes d1-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes d1-hang {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes d1-arrive {
+  from {
+    opacity: 0;
+    transform: translate3d(56px, 0, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .d1 .d1-hang {
+    animation: d1-hang 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .d1 .d1-rise {
+    animation: d1-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--d1-i, 0) * 90ms + 120ms);
+  }
+
+  .d1 .d1-arrive {
+    animation: d1-arrive 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .d1 *,
+  .d1 *::before,
+  .d1 *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
