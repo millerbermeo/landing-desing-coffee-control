@@ -1,371 +1,295 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   Diseño 2 · "Tueste oscuro"
-   Sala de control nocturna: tueste oscuro, luz cálida, paneles de cristal.
-   Todo vive bajo .d2 · animaciones con prefijo d2- · solo transform/opacity.
+   Diseño 2 · Tueste oscuro — editorial con tipografía cinética.
+   Una revista de noche: titulares gigantes en Unbounded que alternan peso fino y
+   negro, mucho aire, líneas de un píxel y un solo pliego claro para los precios.
+   Todo vive bajo .d2.
    ───────────────────────────────────────────────────────────────────────────── */
 
 .d2 {
-  --d2-bg: #150e0b;
-  --d2-gold: #fae999;
-  color: #fbf6f0;
-  overflow-x: clip;
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+  --inout: cubic-bezier(0.76, 0, 0.24, 1);
+  background-color: rgb(var(--fondo-tueste));
+  color: rgb(var(--cafe-100));
+  line-height: 1.6;
 }
 
 .d2 ::selection {
-  background: #fae999;
-  color: #150e0b;
+  background: rgb(var(--pergamino-200));
+  color: rgb(var(--cafe-950));
 }
 
 .d2 :focus-visible {
-  outline: 2px solid #fae999;
-  outline-offset: 3px;
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
 
-/* ── Tipografía ─────────────────────────────────────────────────────────── */
-
-.d2 .d2-display {
+.d2 .d2-type {
   font-family: 'Unbounded Variable', system-ui, sans-serif;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-  overflow-wrap: break-word;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
 }
 
-/* Degradado dorado para los titulares protagonistas (toda la línea, no una palabra) */
-.d2 .d2-gold-text {
-  background-image: linear-gradient(100deg, #fffceb 0%, #fae999 42%, #eec23a 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  padding-bottom: 0.08em;
+.d2 .d2-thin {
+  font-weight: 250;
+  letter-spacing: -0.055em;
 }
 
-@media (forced-colors: active) {
-  .d2 .d2-gold-text {
-    background-image: none;
-    color: CanvasText;
-    -webkit-text-fill-color: currentColor;
-  }
-}
-
-/* ── Guirnalda: el dosel del cafetal visto de noche ─────────────────────────
-   La imagen tiene fondo blanco. Se multiplica sobre un degradado cálido que
-   termina en el color de la página: lo blanco toma el color del fondo (luz
-   ámbar arriba, noche abajo) y las hojas se oscurecen hacia las puntas. */
-.d2 .d2-canopy {
-  --d2-canopy-w: max(145vw, 1800px);
-  height: calc(var(--d2-canopy-w) * 0.112);
-  isolation: isolate;
-  /* el borde inferior se disuelve: evita una línea de 1px por alturas fraccionarias */
-  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 16px), transparent 100%);
-  mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 16px), transparent 100%);
-  background: linear-gradient(
-    180deg,
-    #e0b862 0%,
-    #d9ab56 26%,
-    #8a5f2c 46%,
-    #3d2616 60%,
-    #1d130e 74%,
-    #150e0b 88%
-  );
-}
-
-.d2 .d2-canopy-img {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: var(--d2-canopy-w);
-  aspect-ratio: 1920 / 909;
-  transform: translateX(-50%);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  mix-blend-mode: multiply;
-}
-
-/* ── Navegación de cristal ──────────────────────────────────────────────── */
-
-.d2 .d2-nav {
-  background: rgba(24, 16, 12, 0.66);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 20px 44px -22px rgba(0, 0, 0, 0.85);
-  -webkit-backdrop-filter: blur(18px) saturate(1.5);
-  backdrop-filter: blur(18px) saturate(1.5);
-  transition: background-color 0.3s ease;
-}
-
-.d2 .d2-nav[data-scrolled='true'] {
-  background: rgba(21, 14, 11, 0.84);
-}
-
-.d2 .d2-menu:not([hidden]) {
-  animation: d2-fade 0.22s ease-out;
-}
-
-/* ── Paneles de cristal con foco que sigue al cursor ────────────────────────
-   --mx / --my los actualiza <Spotlight> en pointermove. Sin cursor (táctil) o
-   con movimiento reducido quedan en su valor fijo: un brillo suave arriba. */
-:where(.d2 .d2-glass) {
+/* ── Rótulo que rueda: el texto sale por arriba y entra su copia ─────────── */
+.d2 .d2-roll {
   position: relative;
+  display: inline-block;
+  overflow: clip;
+  line-height: 1.25;
 }
 
-.d2 .d2-glass {
-  --mx: 26%;
-  --my: 0%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.035) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 34px 60px -38px rgba(0, 0, 0, 0.9);
-  -webkit-backdrop-filter: blur(14px) saturate(1.25);
-  backdrop-filter: blur(14px) saturate(1.25);
+.d2 .d2-roll > span {
+  display: block;
+  transition: transform 0.5s var(--inout);
 }
 
-.d2 .d2-glass::before,
-.d2 .d2-glass::after {
-  content: '';
+.d2 .d2-roll > span + span {
   position: absolute;
-  border-radius: inherit;
-  pointer-events: none;
-  transition: opacity 0.45s ease;
-}
-
-/* luz interior */
-.d2 .d2-glass::before {
   inset: 0;
-  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(250, 233, 153, 0.11), transparent 62%);
-  opacity: 0.55;
+  transform: translateY(110%);
 }
 
-/* filo iluminado */
-.d2 .d2-glass::after {
-  inset: -1px;
-  padding: 1px;
-  background: radial-gradient(300px circle at var(--mx) var(--my), rgba(250, 233, 153, 0.85), transparent 62%);
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-  opacity: 0.4;
-}
-
-.d2 [data-spot='on'] .d2-glass::before,
-.d2 [data-spot='on'] .d2-glass::after {
-  opacity: 1;
-}
-
-/* Panel con filo dorado fijo (el de "Llámanos") */
-.d2 .d2-glass--gold {
-  border-color: rgba(250, 233, 153, 0.26);
-  background:
-    radial-gradient(90% 70% at 0% 0%, rgba(250, 233, 153, 0.1), transparent 60%),
-    radial-gradient(70% 60% at 100% 100%, rgba(154, 111, 72, 0.22), transparent 65%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.03) 100%);
-}
-
-/* ── Borde cónico animado: solo para el plan Premium ────────────────────── */
-
-.d2 .d2-halo {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  padding: 1.5px;
-  border-radius: 30px;
-  background: rgba(250, 233, 153, 0.44);
-  box-shadow:
-    0 0 0 1px rgba(250, 233, 153, 0.05),
-    0 40px 90px -40px rgba(238, 194, 58, 0.45);
-}
-
-.d2 .d2-halo::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  top: 50%;
-  height: 170%;
-  aspect-ratio: 1 / 1;
-  margin: 0;
-  translate: -50% -50%;
-  background: conic-gradient(
-    from 0deg,
-    rgba(250, 233, 153, 0) 0deg,
-    #fffceb 38deg,
-    #eec23a 62deg,
-    rgba(250, 233, 153, 0) 120deg,
-    rgba(250, 233, 153, 0) 180deg,
-    #fffceb 218deg,
-    #eec23a 242deg,
-    rgba(250, 233, 153, 0) 300deg,
-    rgba(250, 233, 153, 0) 360deg
-  );
-  animation: d2-spin 11s linear infinite;
-}
-
-.d2 .d2-halo-in {
-  position: relative;
-  border-radius: 28.5px;
-  background:
-    radial-gradient(120% 420px at 50% 0%, rgba(250, 233, 153, 0.16), transparent 70%),
-    linear-gradient(180deg, #2a1c13 0%, #1d130e 38%, #19100c 100%);
-}
-
-/* ── Suelo en perspectiva bajo el héroe ─────────────────────────────────── */
-
-.d2 .d2-floor {
-  position: absolute;
-  left: 50%;
-  bottom: -10%;
-  width: 150%;
-  height: 62%;
-  overflow: hidden;
-  transform: translateX(-50%) perspective(820px) rotateX(63deg);
-  transform-origin: 50% 100%;
-  -webkit-mask-image: radial-gradient(ellipse 52% 72% at 50% 62%, #000 8%, transparent 72%);
-  mask-image: radial-gradient(ellipse 52% 72% at 50% 62%, #000 8%, transparent 72%);
-  pointer-events: none;
-}
-
-.d2 .d2-floor > i {
-  position: absolute;
-  inset: -72px 0 0 0;
-  background-image:
-    linear-gradient(rgba(250, 233, 153, 0.42) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(250, 233, 153, 0.42) 1px, transparent 1px);
-  background-size: 72px 72px;
-  animation: d2-floor 7s linear infinite;
-}
-
-/* Trama de puntos tenue para paneles */
-.d2 .d2-dots {
-  background-image: radial-gradient(rgba(250, 233, 153, 0.22) 1px, transparent 1.4px);
-  background-size: 22px 22px;
-}
-
-/* Línea divisoria: un hilo dorado que se apaga en los extremos */
-.d2 .d2-hairline {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(250, 233, 153, 0.35) 22%, rgba(250, 233, 153, 0.35) 78%, transparent);
-}
-
-/* Recorte de la postal: solo el mapa de Colombia (arriba a la derecha del JPG) */
-.d2 .d2-map {
-  background-repeat: no-repeat;
-  background-size: 760% auto;
-  background-position: 94.5% 3%;
-}
-
-/* Desvanecido lateral para tiras con scroll horizontal */
-.d2 .d2-fade-x {
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-}
-
-.d2 .d2-scroll-x {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(250, 233, 153, 0.35) transparent;
-}
-
-/* ── Movimiento ─────────────────────────────────────────────────────────── */
-
-.d2 .d2-float {
-  animation: d2-float 7.5s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
-.d2 .d2-float-b {
-  animation: d2-float 9s ease-in-out -3s infinite alternate;
-}
-
-.d2 .d2-pulse {
-  animation: d2-pulse 5.5s ease-in-out infinite alternate;
-}
-
-.d2 .d2-ring {
-  animation: d2-ring 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
-.d2 .d2-ring-b {
-  animation-delay: 1.4s;
-}
-
-@keyframes d2-fade {
-  from {
-    opacity: 0;
+@media (hover: hover) {
+  .d2 a:hover .d2-roll > span,
+  .d2 button:hover .d2-roll > span {
+    transform: translateY(-110%);
   }
-  to {
-    opacity: 1;
+
+  .d2 a:hover .d2-roll > span + span,
+  .d2 button:hover .d2-roll > span + span {
+    transform: none;
   }
 }
 
-@keyframes d2-float {
-  from {
-    transform: translate3d(0, 10px, 0);
-  }
-  to {
-    transform: translate3d(0, -12px, 0);
-  }
+/* ── Botones ─────────────────────────────────────────────────────────────── */
+.d2 .d2-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 56px;
+  padding: 0 1.75rem;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 1rem;
+  white-space: nowrap;
+  transition: transform 0.35s var(--out);
 }
 
-@keyframes d2-pulse {
-  from {
-    opacity: 0.62;
-  }
-  to {
-    opacity: 1;
-  }
+.d2 .d2-btn svg {
+  flex-shrink: 0;
+  transition: transform 0.5s var(--out);
 }
 
-@keyframes d2-spin {
-  to {
+.d2 .d2-btn:active {
+  transform: scale(0.94);
+  transition-duration: 0.12s;
+}
+
+.d2 .d2-btn-sun {
+  background: rgb(var(--pergamino-200));
+  color: rgb(var(--cafe-950));
+}
+
+.d2 .d2-btn-wa {
+  background: rgb(var(--hoja-500));
+  color: rgb(var(--cafe-950));
+}
+
+.d2 .d2-btn-ink {
+  background: rgb(var(--cafe-950));
+  color: rgb(var(--pergamino-200));
+}
+
+@media (hover: hover) {
+  .d2 .d2-btn-sun:hover svg {
+    transform: translateY(4px);
+  }
+
+  .d2 .d2-btn-wa:hover svg {
     transform: rotate(360deg);
   }
 }
 
-@keyframes d2-floor {
-  to {
-    transform: translate3d(0, 72px, 0);
+/* ── Cabecera: se retira al bajar y vuelve al subir ──────────────────────── */
+.d2 .d2-head {
+  transition: transform 0.5s var(--out);
+}
+
+.d2 .d2-head[data-away='true'] {
+  transform: translateY(-110%);
+}
+
+.d2 .d2-head:has(:focus-visible) {
+  transform: none;
+}
+
+/* ── Menú a pantalla completa: dos capas que se cruzan (máscara) ─────────── */
+.d2 .d2-menu {
+  overflow: clip;
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition: transform 0.7s var(--inout), visibility 0s 0.7s;
+}
+
+.d2 .d2-menu-in {
+  transform: translateY(100%);
+  transition: transform 0.7s var(--inout);
+}
+
+.d2 .d2-menu[data-open='true'] {
+  transform: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.d2 .d2-menu[data-open='true'] .d2-menu-in {
+  transform: none;
+}
+
+.d2 .d2-menu-line {
+  display: block;
+  transform: translateY(115%);
+  transition: transform 0.7s var(--out);
+}
+
+.d2 .d2-menu[data-open='true'] .d2-menu-line {
+  transform: none;
+  transition-delay: calc(0.28s + var(--i) * 0.06s);
+}
+
+/* ── Índice de características ───────────────────────────────────────────── */
+.d2 .d2-row-title,
+.d2 .d2-row-body,
+.d2 .d2-row {
+  transition: transform 0.6s var(--out), opacity 0.4s ease;
+}
+
+.d2 .d2-peek {
+  display: none;
+  visibility: hidden; /* la muestra motion.js cuando el cursor entra al índice */
+}
+
+.d2[data-motion='full'] .d2-cross {
+  width: max-content;
+  white-space: nowrap;
+  padding-left: 3.5rem;
+  font-size: 13vw;
+}
+
+@media (hover: hover) and (min-width: 1024px) {
+  .d2 .d2-peek {
+    display: block;
+  }
+
+  .d2 .d2-index:hover .d2-row {
+    opacity: 0.32;
+  }
+
+  .d2 .d2-index .d2-row:hover {
+    opacity: 1;
+  }
+
+  .d2 .d2-row:hover .d2-row-title {
+    transform: translateX(3vw);
   }
 }
 
-@keyframes d2-ring {
-  0% {
-    transform: scale(1);
-    opacity: 0.55;
+/* ── Marquee con contorno ────────────────────────────────────────────────── */
+.d2 .d2-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(var(--cafe-400));
+}
+
+/* ── Tabla de precios ────────────────────────────────────────────────────── */
+.d2 .d2-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.d2 .d2-table tbody tr {
+  position: relative;
+}
+
+.d2 .d2-table tbody th > span {
+  display: inline-block;
+  transition: transform 0.45s var(--out);
+}
+
+@media (hover: hover) {
+  .d2 .d2-table tbody tr:hover > * {
+    background: rgb(var(--pergamino-200));
   }
-  80%,
+
+  .d2 .d2-table tbody tr:hover th > span {
+    transform: translateX(16px);
+  }
+}
+
+.d2 .d2-chev {
+  transition: transform 0.4s var(--out);
+}
+
+.d2 details[open] .d2-chev {
+  transform: rotate(180deg);
+}
+
+.d2 summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ── Raya que se retira y vuelve ─────────────────────────────────────────── */
+.d2 .d2-ul {
+  position: relative;
+  display: inline-block;
+}
+
+.d2 .d2-ul::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -3px;
+  height: 1.5px;
+  background: currentColor;
+  transform-origin: left;
+  transition: transform 0.5s var(--out);
+}
+
+@media (hover: hover) {
+  .d2 a:hover .d2-ul::after {
+    animation: d2-ul 0.8s var(--inout);
+  }
+}
+
+@keyframes d2-ul {
+  0% {
+    transform: scaleX(1);
+    transform-origin: right;
+  }
+  49% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+  50% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
   100% {
-    transform: scale(1.75);
-    opacity: 0;
+    transform: scaleX(1);
+    transform-origin: left;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .d2 .d2-float,
-  .d2 .d2-float-b,
-  .d2 .d2-pulse,
-  .d2 .d2-floor > i,
-  .d2 .d2-menu:not([hidden]) {
-    animation: none;
-  }
-
-  .d2 .d2-ring {
-    animation: none;
-    opacity: 0;
-  }
-
-  .d2 .d2-halo::before {
-    animation: none;
-    transform: rotate(28deg);
-  }
-
-  .d2 .d2-glass::before,
-  .d2 .d2-glass::after,
-  .d2 .d2-nav {
-    transition: none;
+  .d2 *,
+  .d2 *::before,
+  .d2 *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation: none !important;
   }
 }

@@ -21,7 +21,7 @@ export const DESIGNS = [
   {
     id: 2,
     name: 'Tueste oscuro',
-    tagline: 'Oscuro, cristal y brillo dorado',
+    tagline: 'Editorial nocturno con tipografía cinética',
     bg: '#150E0B',
     curtain: 'rgb(var(--pergamino-200))',
     load: () => import('./d2/index.jsx'),

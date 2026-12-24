@@ -1,41 +1,57 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// DISEÑO 2 · TUESTE OSCURO — editorial con tipografía cinética
+// Titulares gigantes que alternan peso fino y negro, cintas que aceleran con el
+// scroll, imágenes que aparecen con máscara y un menú a pantalla completa.
+//
+//   motion.js          todas las animaciones
+//   Home.jsx           vista Inicio
+//   Contact.jsx        vista Contacto
+//   parts/Header.jsx   cabecera, menú a pantalla completa, cinta de precios
+//   parts/Pricing.jsx  tabla de revista (escritorio) y lista de planes (móvil)
+//   parts/Footer.jsx   pie de página
+//   parts/ui.jsx       titulares, máscaras, rótulos que ruedan, botones
+// ─────────────────────────────────────────────────────────────────────────────
 import '@fontsource-variable/unbounded/wght.css'
 import '@fontsource-variable/manrope/wght.css'
 import './styles.css'
 
+import { whatsappFab } from '../../data/content.js'
+import { useDesignMotion } from '../../motion/engine.js'
+import { WhatsAppIcon } from '../../shared/icons.jsx'
 import Contact from './Contact.jsx'
 import Home from './Home.jsx'
-import { Canopy, Header, PriceTicker, UtilityBar, WhatsAppFab } from './parts/Chrome.jsx'
 import Footer from './parts/Footer.jsx'
+import Header, { PriceTicker } from './parts/Header.jsx'
+import { external } from './parts/ui.jsx'
+import setup from './motion.js'
 
-// Diseño 2 · "Tueste oscuro": sala de control nocturna. Tueste oscuro, luz
-// cálida, paneles de cristal y el dorado pergamino como acento luminoso.
+const MAIN_ID = 'd2-contenido'
+
 export default function Design({ page }) {
+  const root = useDesignMotion(setup)
   return (
-    <div className="d2 relative min-h-screen bg-[#150E0B] font-manrope text-cafe-50 antialiased">
-      <a
-        href="#contenido"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[190] focus:rounded-full focus:bg-pergamino-200 focus:px-5 focus:py-3 focus:font-bold focus:text-cafe-950"
-        onClick={(e) => {
-          e.preventDefault()
-          const main = document.getElementById('contenido')
-          main?.focus()
-          main?.scrollIntoView()
-        }}
+    <div ref={root} className="d2 relative min-h-screen font-manrope">
+      <button
+        type="button"
+        onClick={() => document.getElementById(MAIN_ID)?.focus()}
+        className="fixed left-4 top-4 z-[160] -translate-y-[300%] rounded-[6px] bg-pergamino-200 px-5 py-3 font-bold text-cafe-950 focus:translate-y-0"
       >
         Saltar al contenido
-      </a>
-
-      <UtilityBar />
-      <Canopy />
+      </button>
       <Header />
       <PriceTicker />
-
-      <main id="contenido" tabIndex={-1} className="relative outline-none">
+      <main id={MAIN_ID} tabIndex={-1} className="outline-none">
         {page === 'contacto' ? <Contact /> : <Home />}
       </main>
-
       <Footer />
-      <WhatsAppFab />
+      <a
+        href={whatsappFab.href}
+        {...external}
+        aria-label={whatsappFab.label}
+        className="d2-btn d2-btn-wa !fixed bottom-4 right-4 z-40 !min-h-[56px] w-14 !p-0"
+      >
+        <WhatsAppIcon aria-hidden="true" className="h-7 w-7" />
+      </a>
     </div>
   )
 }

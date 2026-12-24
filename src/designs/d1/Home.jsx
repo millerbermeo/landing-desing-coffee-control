@@ -42,7 +42,7 @@ function Hero() {
     <section id="inicio" className="d1-hero relative">
       <div data-hero-stage className="d1-hero-stage relative overflow-clip bg-fondo-cosecha">
         <Garland />
-        <Container className="relative grid items-center gap-x-10 pb-4 pt-[132px] lg:h-full lg:grid-cols-12 lg:pb-[84px] lg:pt-[9vw]">
+        <Container className="relative grid items-center gap-x-10 pb-4 pt-[132px] lg:h-full lg:grid-cols-12 lg:pb-[84px] lg:pt-[8vw]">
           <div className="relative z-20 lg:col-span-5">
             <div data-hero-head className="lg:w-max" style={{ transformOrigin: '0 0' }}>
               <p data-hero-eyebrow className="d1-italic text-[1.375rem] text-cafe-600 lg:text-[clamp(1rem,1.6vw,1.5rem)]">
@@ -61,7 +61,7 @@ function Hero() {
             <p data-hero-body className="mt-6 max-w-[34rem] text-[1.0625rem] leading-[1.65] lg:text-[clamp(1rem,1.25vw,1.1875rem)]">
               {hero.body}
             </p>
-            <div data-hero-cta className="mt-8 flex flex-wrap gap-3 lg:w-max">
+            <div data-hero-cta className="mt-8 lg:mt-6 flex flex-wrap gap-3 lg:w-max">
               <PageLink page="inicio" section={hero.ctaPrimary.section} className="d1-btn d1-btn-ink flex-1 sm:flex-none">
                 {hero.ctaPrimary.label}
                 <ArrowDown aria-hidden="true" size={18} strokeWidth={2.5} />
