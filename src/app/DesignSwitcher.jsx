@@ -5,9 +5,9 @@ import { DESIGNS } from '../designs/registry.js'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // INTERRUPTOR DE DISEÑOS
-// Control flotante (abajo a la izquierda) para alternar entre las 5 propuestas.
+// Control flotante (abajo a la izquierda) para alternar entre las 6 propuestas.
 // Arranca plegado para no tapar el contenido; se abre al pulsarlo y se pliega
-// con la flecha, con Escape o al pulsar fuera. También responde a las teclas 1–5.
+// con la flecha, con Escape o al pulsar fuera. También responde a las teclas 1–6.
 // En móvil y tableta, plegado es una pestaña fina que cabe en el margen lateral.
 //
 // Cuando elijas un diseño definitivo puedes quitar este componente de App.jsx
@@ -41,7 +41,7 @@ export default function DesignSwitcher() {
     return () => clearTimeout(timer)
   }, [design])
 
-  // Teclas 1–5
+  // Teclas 1–6
   useEffect(() => {
     const onKey = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return

@@ -1,6 +1,6 @@
 # Coffee Control · Landing (Inicio + Contacto)
 
-Rediseño de las dos vistas públicas de [coffeecontrol.com.co](https://coffeecontrol.com.co/) — **Inicio** y **Contacto** — con **5 propuestas de diseño en un mismo proyecto**. Un interruptor flotante permite pasar de una a otra al instante.
+Rediseño de las dos vistas públicas de [coffeecontrol.com.co](https://coffeecontrol.com.co/) — **Inicio** y **Contacto** — con **6 propuestas de diseño en un mismo proyecto**. Un interruptor flotante permite pasar de una a otra al instante.
 
 - React 19 + Vite + Tailwind CSS 3
 - 100 % estático (sin backend): se puede publicar en cualquier hosting
@@ -23,7 +23,7 @@ pnpm preview    # sirve dist/ en local para revisarla
 
 ## El interruptor de diseños
 
-Abajo a la izquierda hay una píldora compacta con el diseño activo (por ejemplo **2/5**). Al pulsarla se abre y muestra los números **1 – 5**:
+Abajo a la izquierda hay una píldora compacta con el diseño activo (por ejemplo **2/6**). Al pulsarla se abre y muestra los números **1 – 6**:
 
 | # | Nombre | Idea | Tipografías |
 |---|--------|------|-------------|
@@ -32,8 +32,9 @@ Abajo a la izquierda hay una píldora compacta con el diseño activo (por ejempl
 | 3 | **Bento** | Mosaico modular con navegación lateral, piezas que se inclinan en 3D y tablero de planes. | Gabarito + Figtree |
 | 4 | **Fique** | Inmersivo: escenas a pantalla completa con capas que siguen al cursor, recorrido horizontal y telón. | Big Shoulders Stencil + Archivo |
 | 5 | **Ruta** | Minimalista: blanco, una idea por pantalla, cursor de grano y selector de plan. | Bricolage Grotesque + Instrument Sans |
+| 6 | **Vitrina** | Comercial y directo, con la estructura de [mascontrol.com.co](https://mascontrol.com.co/): mascota con globo, «¿Te llamamos?», módulos con letrero, pestañas y planes. | Rubik + Merienda |
 
-- También funciona con las teclas **1 – 5**.
+- También funciona con las teclas **1 – 6**.
 - El diseño elegido se recuerda en el navegador.
 - Para abrir directamente un diseño: `http://localhost:5173/?d=3`
 - En móvil y tableta, cerrada, es una pestaña fina pegada al borde izquierdo.
@@ -58,12 +59,13 @@ src/
 │   └── engine.js       ← GSAP, ScrollTrigger y scroll suave (Lenis)
 ├── shared/             ← piezas comunes (imagen, video, cinta, íconos)
 ├── designs/
-│   ├── registry.js     ← lista de los 5 diseños
+│   ├── registry.js     ← lista de los 6 diseños
 │   ├── d1/  Cosecha
 │   ├── d2/  Tueste oscuro
 │   ├── d3/  Bento
 │   ├── d4/  Fique
-│   └── d5/  Ruta
+│   ├── d5/  Ruta
+│   └── d6/  Vitrina
 ├── App.jsx
 ├── colors.css          ← TODOS los colores, en variables CSS
 └── index.css
@@ -92,12 +94,15 @@ El HTML siempre es la composición final: si una animación no corre, la página
 
 ## Cambiar textos, precios o enlaces
 
-Todo está en **`src/data/content.js`**. Al cambiar algo ahí, cambia en los 5 diseños a la vez:
+Todo está en **`src/data/content.js`**. Al cambiar algo ahí, cambia en los 6 diseños a la vez:
 
 - Teléfono, correo, horario, redes y enlaces de WhatsApp
 - Textos de cada sección
 - Planes: la tabla `MATRIX` tiene una fila por característica y una columna por plan (`true` incluido, `false` no incluido, o un valor como `'3'`)
 - **Precios de referencia:** en el sitio actual la cinta aparece sin valores. Agrega elementos en `referencePrices.items` (`{ label, value }`) y la cinta aparece sola en todos los diseños.
+- **Rótulos del diseño 6:** están en el bloque `vitrina`, al final del archivo. Resumen los textos generales; si cambias uno de esos, revisa también este bloque.
+- **Horario:** además de `contact.hours` (el texto) está `officeHours` (los números), que el diseño 6 usa para saber si hay alguien atendiendo. Cámbialos juntos.
+- **«¿Te llamamos?»** (diseño 6): no hay servidor, así que abre WhatsApp con la solicitud ya escrita.
 
 ## Imágenes
 
@@ -124,7 +129,7 @@ Las texturas sin unión del diseño 4 (`fique.jpg` y `follaje.jpg`) están en `s
 
 Se conservó todo el contenido: textos, las 6 características, los 3 planes con sus 28 filas, precios, video, enlaces de WhatsApp de cada plan, propuesta comercial, teléfono, correo, horario, redes y todas las imágenes.
 
-Cambios deliberados, iguales en los 5 diseños:
+Cambios deliberados, iguales en los 6 diseños:
 
 - **Los títulos y el menú ahora son texto real**, no imágenes (antes "Algunas características", "Tabla de precios", los nombres de los planes y los botones del menú eran PNG). Se ven nítidos en cualquier pantalla, los lee Google y los lectores de pantalla. Las imágenes originales siguen declaradas en `assets.js` (`img.legacy`) por si las quieres reutilizar.
 - **Ortografía:** se corrigieron tildes y erratas ("Registró de perfil" → "Registro de perfil", "Conversion" → "Conversión", "Creditos" → "Créditos", "Cafe en deposito" → "Café en depósito", "Facturación electronica" → "electrónica", "Analitica" → "Analítica", "lineas" → "Líneas", "MAS INFORMACIÓN" → "Más información", "Soporte Tecnico" → "Soporte Técnico"). El resto del texto está tal cual.

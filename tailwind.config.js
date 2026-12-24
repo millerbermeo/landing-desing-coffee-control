@@ -28,7 +28,7 @@ export default {
           hover: 'rgb(var(--wa-hover) / <alpha-value>)',
         },
         fondo: Object.fromEntries(
-          ['cosecha', 'tueste', 'bento', 'fique', 'ruta'].map((n) => [n, `rgb(var(--fondo-${n}) / <alpha-value>)`]),
+          ['cosecha', 'tueste', 'bento', 'fique', 'ruta', 'vitrina'].map((n) => [n, `rgb(var(--fondo-${n}) / <alpha-value>)`]),
         ),
       },
       fontFamily: {
@@ -47,6 +47,9 @@ export default {
         // Diseño 5 · Ruta
         bricolage: ['"Bricolage Grotesque Variable"', 'system-ui', 'sans-serif'],
         instrument: ['"Instrument Sans Variable"', 'system-ui', 'sans-serif'],
+        // Diseño 6 · Vitrina
+        rubik: ['"Rubik Variable"', 'system-ui', 'sans-serif'],
+        merienda: ['"Merienda Variable"', 'cursive'],
       },
     },
   },

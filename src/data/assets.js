@@ -116,7 +116,7 @@ export const img = {
   burlapBox: a('/web_page/images/iconos/caja1.png', 400, 405, ''),
 
   // ── Rótulos del sitio original (texto dentro de la imagen) ──────────────
-  // Se conservan por si quieres reutilizarlos; los 5 diseños usan texto real
+  // Se conservan por si quieres reutilizarlos; los 6 diseños usan texto real
   // (mejor para SEO, accesibilidad y nitidez) en lugar de estos rótulos.
   legacy: {
     featuresTitle: a('/web_page/images/iconos/caracterisiticas.png', 667, 139, 'Algunas características Coffee Control'),

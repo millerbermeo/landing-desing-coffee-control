@@ -6,7 +6,7 @@ import Lenis from 'lenis'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // MOTOR DE MOVIMIENTO
-// Un solo ciclo de vida para los 5 diseños. Al montar un diseño se crean su
+// Un solo ciclo de vida para los 6 diseños. Al montar un diseño se crean su
 // scroll suave y sus animaciones; al desmontarlo (cambio de pestaña o de vista)
 // se eliminan tweens, ScrollTriggers, SplitText, listeners y Lenis.
 // ─────────────────────────────────────────────────────────────────────────────

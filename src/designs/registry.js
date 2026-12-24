@@ -1,4 +1,4 @@
-// Registro de los 5 diseños. Cada uno se carga bajo demanda (su código, sus
+// Registro de los 6 diseños. Cada uno se carga bajo demanda (su código, sus
 // estilos y sus fuentes solo se descargan cuando se elige).
 //
 // Cada módulo exporta por defecto un componente:
@@ -49,5 +49,13 @@ export const DESIGNS = [
     bg: 'rgb(var(--fondo-ruta))',
     curtain: 'rgb(var(--cereza-600))',
     load: () => import('./d5/index.jsx'),
+  },
+  {
+    id: 6,
+    name: 'Vitrina',
+    tagline: 'Comercial y directo: módulos, pestañas y planes a la mano',
+    bg: 'rgb(var(--fondo-vitrina))',
+    curtain: 'rgb(var(--pergamino-400))',
+    load: () => import('./d6/index.jsx'),
   },
 ]

@@ -2,7 +2,7 @@
   "name": "coffee-control-landing",
   "private": true,
   "version": "1.0.0",
-  "description": "Landing de Coffee Control (Inicio + Contacto) con 5 propuestas de diseño intercambiables. React + Vite + Tailwind, 100% estático.",
+  "description": "Landing de Coffee Control (Inicio + Contacto) con 6 propuestas de diseño intercambiables. React + Vite + Tailwind, 100% estático.",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -19,7 +19,9 @@
     "@fontsource-variable/gabarito": "^5.2.0",
     "@fontsource-variable/instrument-sans": "^5.2.0",
     "@fontsource-variable/manrope": "^5.2.0",
+    "@fontsource-variable/merienda": "^5.3.1",
     "@fontsource-variable/nunito": "^5.2.0",
+    "@fontsource-variable/rubik": "^5.3.1",
     "@fontsource-variable/unbounded": "^5.2.0",
     "gsap": "^3.15.1",
     "lenis": "^1.3.32",

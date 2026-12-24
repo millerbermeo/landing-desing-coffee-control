@@ -2,8 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Base común a los 5 diseños. Lo propio de cada diseño vive en
-   src/designs/dN/styles.css, siempre bajo su clase raíz (.d1 … .d5). */
+/* Base común a los 6 diseños. Lo propio de cada diseño vive en
+   src/designs/dN/styles.css, siempre bajo su clase raíz (.d1 … .d6). */
 
 @layer base {
   html {

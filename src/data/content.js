@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // CONTENIDO DEL SITIO
 // Todo el texto, los enlaces y los planes de las dos vistas (Inicio y Contacto)
-// viven aquí. Los 5 diseños leen de este archivo: si cambias un texto o un precio
+// viven aquí. Los 6 diseños leen de este archivo: si cambias un texto o un precio
 // aquí, cambia en todos los diseños a la vez.
 // Fuente: https://coffeecontrol.com.co/ y /webpage/contacto
 // ─────────────────────────────────────────────────────────────────────────────
@@ -26,6 +26,13 @@ export const contact = {
   location: 'Pitalito, Huila - Colombia',
   hours: 'Lunes - Viernes: 8:00 am - 6:00 pm',
 }
+
+// El mismo horario en números (0 = domingo). El diseño 6 lo usa para decir si
+// hay alguien atendiendo. Si cambias `contact.hours`, cámbialo también aquí.
+export const officeHours = { days: [1, 2, 3, 4, 5], from: 8, to: 18, timeZone: 'America/Bogota' }
+
+/** Enlace de WhatsApp con un mensaje ya escrito. */
+export const whatsappWith = (text) => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`
 
 export const links = {
   whatsapp: `https://wa.me/${PHONE}?text=${encodeURIComponent(WA_TEXT)}`,
@@ -276,4 +283,91 @@ export const contactPage = {
       cta: { label: 'Soporte Técnico', href: links.whatsapp },
     },
   ],
+}
+
+// ── DISEÑO 6 · VITRINA ───────────────────────────────────────────────────────
+// Rótulos cortos que solo usa ese diseño. Resumen lo que ya dicen los textos de
+// arriba: si cambias uno de aquellos, revisa también este bloque.
+
+export const vitrina = {
+  hero: {
+    highlight: 'Coffee Control?', // tramo del titular que va subrayado
+    bubble: { title: '¡Hola!', text: 'Te ayudo a dejar atrás los registros en Excel' },
+    points: [
+      { key: 'digital', label: 'Procesos 100% digitales' },
+      { key: 'tiempo', label: 'Datos en tiempo real' },
+      { key: 'dispositivos', label: 'En todos tus dispositivos' },
+      { key: 'trazabilidad', label: 'Trazabilidad completa' },
+    ],
+    checks: ['Licencia de 1 año', 'Soporte incluido', 'Actualizaciones incluidas'],
+  },
+  callMe: {
+    title: '¿Te llamamos?',
+    body: 'Déjanos tu número y un asesor te da toda la información.',
+    field: 'Tu número de teléfono',
+    slotsLabel: '¿Cuándo te llamamos?',
+    slots: ['Ahora', 'En 1 hora', 'En 2 horas', 'En 3 horas'],
+    cta: 'Solicitar llamada',
+    hint: 'Se abre WhatsApp con la solicitud escrita. Solo tienes que enviarla.',
+    error: 'Escribe un número de 10 dígitos, por ejemplo 312 347 6030.',
+    message: (phone, slot) => `Hola, quiero que me llamen al ${phone} (${slot.toLowerCase()}) para conocer Coffee Control.`,
+  },
+  stats: [
+    { value: 100, suffix: '%', label: 'procesos digitales' },
+    { value: 300, suffix: '%', label: 'más productividad' },
+    { value: MATRIX.length, suffix: '', label: 'funciones en un solo lugar' },
+  ],
+  modules: {
+    eyebrow: 'Módulos del sistema',
+    video: 'Video',
+    ask: 'Consultar',
+    message: (name) => `Hola, quiero más información sobre el módulo de ${name} de Coffee Control.`,
+  },
+  proposal: {
+    title: '¿Quieres verlo con tu equipo?',
+    body: 'Descarga la propuesta comercial y compártela.',
+    note: 'Tu café, bajo control',
+  },
+  // Pestañas de "Tu comercializadora inteligente". `rows` son nombres exactos de
+  // filas de MATRIX: el plan desde el que se incluye cada una se calcula solo.
+  tabs: {
+    inventarios: {
+      body: 'Consulta el estado de tu inventario desde cualquier lugar y en tiempo real.',
+      cards: ['Bodegas al día', 'Destare automático'],
+      rows: ['Ingreso a bodega', 'Inventarios', 'Bodegas', 'Inventario de tulas y costales', 'Café en depósito'],
+    },
+    analitica: {
+      body: 'Generar un informe te toma segundos, y decides con datos desde cualquier sitio.',
+      cards: ['Informes en segundos', 'Costos claros'],
+      rows: ['Análisis / Factor', 'Laboratorio', 'Reportes en tiempo real', 'Reportes control de calidad', 'Costo y utilidad'],
+    },
+    organizacion: {
+      body: 'Toda la información de la empresa, centralizada y organizada en un solo lugar.',
+      cards: ['Todo en un lugar', 'Sin papeles'],
+      rows: ['Caja', 'Gestión de asociados', 'Facturación electrónica', 'Gastos', 'Créditos para asociados'],
+    },
+    trazabilidad: {
+      body: 'Sigue cada lote desde la compra hasta la venta: costos, movimientos, transformación y calidad.',
+      cards: ['De la compra a la venta', 'Cada lote, su historia'],
+      rows: ['Liquidación de compra', 'Ventas / Despachos', 'Proceso de trilla', 'Conversión café verde', 'Conversión café cereza'],
+    },
+  },
+  future: {
+    highlight: 'futuro',
+    note: 'Del grano a la venta',
+    points: ['Informes en segundos', 'Decisiones desde cualquier sitio', 'Todo tipo de dispositivos'],
+  },
+  automate: {
+    eyebrow: 'Así trabaja el sistema',
+    highlight: 'Coffee Control',
+    intro: 'La digitalización y automatización de procesos u operaciones ahorra mucho tiempo y recursos. Míralo en el video y sigue un lote paso a paso.',
+    steps: [
+      { key: 'ingreso', title: 'Ingreso del lote', body: 'Con destare de tulas y costales totalmente automático.' },
+      { key: 'factor', title: 'Análisis de factor', body: 'Se genera de forma digital, sin cálculos a mano.' },
+      { key: 'laboratorio', title: 'Laboratorio y taza', body: 'Las pruebas se ejecutan de forma automatizada.' },
+      { key: 'liquidacion', title: 'Liquidación', body: 'Tiene en cuenta el factor y las variables de precios.' },
+    ],
+  },
+  pricing: { best: 'El más completo', compare: 'Comparar las funciones de cada plan', hide: 'Ocultar la comparación' },
+  fab: { open: 'En horario de oficina', closed: 'Déjanos tu mensaje', cta: 'Contactar con ventas' },
 }

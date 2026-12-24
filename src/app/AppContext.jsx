@@ -4,7 +4,7 @@ import { scrollToTarget } from '../motion/engine.js'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Estado global mínimo, sin librerías:
-//   · design → cuál de los 5 diseños está activo (1–5)
+//   · design → cuál de los 6 diseños está activo (1–6)
 //   · page   → 'inicio' | 'contacto'
 //
 // La vista vive en el hash (#/ y #/contacto) para que el sitio funcione en

@@ -1,12 +1,12 @@
 import { forwardRef, useImperativeHandle, useRef } from 'react'
 import { gsap } from '../motion/engine.js'
 
-const PANELS = 5 // uno por diseño
+const PANELS = 6 // uno por diseño
 
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
- * Cortina que cubre la página mientras se cambia de diseño o de vista: cinco
+ * Cortina que cubre la página mientras se cambia de diseño o de vista: seis
  * paneles que suben escalonados y salen por arriba. Va por debajo del
  * interruptor (z-1000) para que las pestañas sigan siempre a mano.
  */

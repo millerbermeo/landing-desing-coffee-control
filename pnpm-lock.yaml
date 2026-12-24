@@ -190,8 +190,14 @@ importers:
       '@fontsource-variable/manrope':
         specifier: ^5.2.0
         version: 5.3.2
+      '@fontsource-variable/merienda':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource-variable/nunito':
         specifier: ^5.2.0
+        version: 5.3.1
+      '@fontsource-variable/rubik':
+        specifier: ^5.3.1
         version: 5.3.1
       '@fontsource-variable/unbounded':
         specifier: ^5.2.0
@@ -261,8 +267,14 @@ packages:
   '@fontsource-variable/manrope@5.3.2':
     resolution: {integrity: sha512-j5bkPIJfdCdwLbeqxTn+/eCWEA5MYDC47nQTQI55OaXT6JfjjeHZpSkFpVsEVHaZC9DU63RITWnw0UDoro6raw==}
 
+  '@fontsource-variable/merienda@5.3.1':
+    resolution: {integrity: sha512-Y/boqHIFWsXNWTUaI8sasP51AFjXn7NdgH0Oq6caIsvn9E9rd36+QXzFGEQC4QbwdS4m3sf/Pfz8+u/OPmwVSw==}
+
   '@fontsource-variable/nunito@5.3.1':
     resolution: {integrity: sha512-u19JtI1Qw2Hn0875WF1a3ggiLj+hy5pgS+/JDuYOh/YpzK9cOa4M+DyIWXveA23BMaPKXzacelgz7RSswOXjPQ==}
+
+  '@fontsource-variable/rubik@5.3.1':
+    resolution: {integrity: sha512-PfzyMlMNqx6JblIFiSv8p3YqDWubKu3HlriB5fy9R+GxsOJw7hUkxoDXxvewPhPmHW6DhIEVLvP+tJyk+cvCIA==}
 
   '@fontsource-variable/unbounded@5.3.1':
     resolution: {integrity: sha512-05+bMKGnxFdMNZwlXijz5sETGkd5/pWTGkNPS9FVLzzFmFA/88J8wMBt+vQTT7Ta6dcnXwm7m0h1cWeSVN0/Pw==}
@@ -915,7 +927,11 @@ snapshots:
 
   '@fontsource-variable/manrope@5.3.2': {}
 
+  '@fontsource-variable/merienda@5.3.1': {}
+
   '@fontsource-variable/nunito@5.3.1': {}
+
+  '@fontsource-variable/rubik@5.3.1': {}
 
   '@fontsource-variable/unbounded@5.3.1': {}
 
