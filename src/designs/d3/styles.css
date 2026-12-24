@@ -1,193 +1,296 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   Diseño 3 · Bento — estilos propios (todo bajo .d3)
+   Diseño 3 · Bento — todo el sitio es un mosaico.
+   Un riel lateral fijo con la navegación y, a su lado, piezas de tamaños
+   desiguales que se inclinan con el cursor. Todo vive bajo .d3.
    ───────────────────────────────────────────────────────────────────────────── */
 
 .d3 {
-  --d3-focus: #241815;
+  --gap: 12px;
+  --radius: 30px;
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.5, 0.64, 1);
+  background-color: rgb(var(--fondo-bento));
+  color: rgb(var(--cafe-950));
+  line-height: 1.55;
+}
+
+.d3 ::selection {
+  background: rgb(var(--pergamino-300));
 }
 
 .d3 :focus-visible {
-  outline: 3px solid var(--d3-focus);
+  outline: 3px solid rgb(var(--cafe-900));
   outline-offset: 3px;
 }
 
-/* Sobre baldosas oscuras el foco se pinta en pergamino */
-.d3 .d3-dark {
-  --d3-focus: #fae999;
+.d3 .d3-type {
+  font-family: 'Gabarito Variable', system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
 }
 
-.d3 a.d3-dark:focus-visible,
-.d3 button.d3-dark:focus-visible {
-  outline-color: #241815;
+.d3 .d3-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
 }
 
-/* ── Material: costal de fique, con su costura ─────────────────────────────── */
-.d3 .d3-burlap {
-  background-color: #d2af77;
-  /* un velo claro calma la trama para que el texto se lea bien encima */
-  background-image: linear-gradient(rgba(242, 228, 198, 0.46), rgba(242, 228, 198, 0.46)), var(--d3-burlap);
-  background-size: cover;
-  background-position: center;
+@media (min-width: 768px) {
+  .d3 .d3-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
 }
 
-.d3 .d3-burlap::after {
-  content: '';
+/* ── Pieza ───────────────────────────────────────────────────────────────── */
+.d3 .d3-cell {
+  perspective: 1100px;
+  min-width: 0;
+}
+
+.d3 .d3-tile {
+  position: relative;
+  height: 100%;
+  border-radius: var(--radius);
+  transform-style: preserve-3d;
+}
+
+.d3 .d3-clip {
   position: absolute;
-  inset: 9px;
-  border: 2px dashed rgba(65, 51, 50, 0.4);
-  border-radius: 16px;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+/* Brillo que sigue al cursor */
+.d3 .d3-glare {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
   pointer-events: none;
 }
 
-@media (min-width: 1024px) {
-  .d3 .d3-burlap::after {
-    inset: 11px;
-    border-radius: 22px;
+.d3 .d3-glare i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 420px;
+  height: 420px;
+  margin: -210px 0 0 -210px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.28), transparent);
+  opacity: 0;
+}
+
+.d3 .d3-pop {
+  transform: translateZ(38px);
+}
+
+.d3 .d3-pop-sm {
+  transform: translateZ(18px);
+}
+
+.d3:not([data-motion='full']) .d3-pop,
+.d3:not([data-motion='full']) .d3-pop-sm {
+  transform: none;
+}
+
+/* ── Botones ─────────────────────────────────────────────────────────────── */
+.d3 .d3-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 52px;
+  padding: 0 1.375rem;
+  border-radius: 18px;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  transition: transform 0.45s var(--spring);
+}
+
+.d3 .d3-btn svg {
+  flex-shrink: 0;
+  transition: transform 0.45s var(--spring);
+}
+
+.d3 .d3-btn:active {
+  transform: scale(0.92);
+  transition-duration: 0.12s;
+}
+
+@media (hover: hover) {
+  .d3 .d3-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+  }
+
+  .d3 .d3-btn:hover svg {
+    transform: rotate(-12deg) scale(1.18);
+  }
+
+  .d3 .d3-btn:active {
+    transform: scale(0.94);
   }
 }
 
-/* ── Respuesta al cursor: la imagen crece un poco, la flecha se asoma ───────── */
-.d3 .d3-zoom,
-.d3 .d3-nudge {
-  transition:
-    scale 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+/* ── Enlaces del riel: la pastilla crece detrás del texto ────────────────── */
+.d3 .d3-nav {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  padding: 0 1rem;
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 1.0625rem;
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .d3 .d3-tile:hover .d3-zoom {
-    scale: 1.045;
+.d3 .d3-nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgb(var(--cafe-100));
+  transform: scale(0.8, 0.5);
+  opacity: 0;
+  transition: transform 0.4s var(--spring), opacity 0.2s ease;
+}
+
+.d3 .d3-nav:hover::before,
+.d3 .d3-nav[aria-current='page']::before {
+  transform: none;
+  opacity: 1;
+}
+
+.d3 .d3-nav[aria-current='page']::before {
+  background: rgb(var(--pergamino-200));
+}
+
+.d3 .d3-nav:active {
+  transform: scale(0.97);
+}
+
+/* ── Enlaces que son una pieza completa ──────────────────────────────────── */
+.d3 .d3-arrow {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  overflow: clip;
+}
+
+.d3 .d3-arrow svg {
+  transition: transform 0.45s var(--out);
+}
+
+.d3 a:hover .d3-arrow svg {
+  transform: translate(4px, -4px) scale(1.15);
+}
+
+.d3 a:active > .d3-press {
+  transform: scale(0.97);
+}
+
+/* ── Fotos ───────────────────────────────────────────────────────────────── */
+.d3 .d3-photo img {
+  transition: transform 0.7s var(--out);
+}
+
+.d3 .d3-photo figcaption {
+  transition: transform 0.45s var(--spring);
+}
+
+@media (hover: hover) {
+  .d3 .d3-photo:hover img {
+    transform: scale(1.08);
   }
 
-  .d3 a:hover .d3-nudge,
-  .d3 button:hover .d3-nudge {
-    translate: 3px -3px;
+  .d3 .d3-photo:hover figcaption {
+    transform: translate(6px, -6px) scale(1.05);
   }
+}
 
-  .d3 a:hover .d3-nudge-down,
-  .d3 button:hover .d3-nudge-down {
-    translate: 0 3px;
-  }
+/* ── Tablero de planes ───────────────────────────────────────────────────── */
+.d3 .d3-pill {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 38px;
+  padding: 0 0.95rem 0 0.7rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  transition: transform 0.45s var(--spring), opacity 0.35s ease;
+  transition-delay: calc(var(--n) * 9ms);
+}
+
+.d3 .d3-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgb(var(--pergamino-200));
+  transform: scale(0.7);
+  opacity: 0;
+  transition: transform 0.45s var(--spring), opacity 0.25s ease;
+  transition-delay: inherit;
+}
+
+.d3 .d3-pill[data-in='true'] {
+  color: rgb(var(--cafe-950));
+}
+
+.d3 .d3-pill[data-in='true']::before {
+  transform: none;
+  opacity: 1;
+}
+
+.d3 .d3-pill[data-in='false'] {
+  opacity: 0.62;
+  transform: scale(0.94);
+}
+
+.d3 .d3-plan-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 4px rgb(var(--cafe-950));
+  transform: scale(0.96);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.45s var(--spring), opacity 0.2s ease;
+}
+
+.d3 .d3-tile:has([aria-pressed='true']) .d3-plan-ring {
+  transform: none;
+  opacity: 1;
+}
+
+/* Menú móvil: las piezas entran escalonadas */
+.d3 .d3-sheet > * > * {
+  transition: transform 0.5s var(--out), opacity 0.3s ease;
+  transition-delay: calc(var(--i, 0) * 45ms);
+}
+
+.d3 .d3-sheet[data-open='false'] > * > * {
+  transform: translateY(26px) scale(0.94);
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .d3 .d3-zoom,
-  .d3 .d3-nudge {
-    transition: none;
+  .d3 *,
+  .d3 *::before,
+  .d3 *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
-}
-
-/* ── Entrada del mosaico del héroe (único momento animado al cargar) ───────── */
-@keyframes d3-rise {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 26px, 0) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes d3-menu-in {
-  from {
-    opacity: 0;
-    transform: translate3d(0, -10px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .d3 .d3-rise {
-    animation: d3-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-    animation-delay: calc(var(--d3-i, 0) * 70ms + 60ms);
-  }
-
-  .d3 .d3-menu-in {
-    animation: d3-menu-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  }
-}
-
-/* ── Baldosas de características: la baldosa decide su composición según su
-      propio ancho (fila si es ancha, columna si es angosta) ───────────────── */
-.d3 .d3-feat {
-  container-type: inline-size;
-}
-
-.d3 .d3-feat-in {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.5rem;
-  height: 100%;
-}
-
-.d3 .d3-feat-in[data-text-first] {
-  flex-direction: column-reverse;
-  justify-content: space-between;
-}
-
-.d3 .d3-feat-photo {
-  position: relative;
-  align-self: center;
-  width: min(78%, 290px);
-  flex-shrink: 0;
-}
-
-/* Sobre baldosas oscuras la foto va dentro de un "nicho" claro a todo el ancho */
-.d3 .d3-feat-photo[data-well] {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  flex: 1 1 auto;
-}
-
-/* Móvil: las baldosas "compactas" van en fila, con la foto a un lado */
-@media (max-width: 767px) {
-  .d3 .d3-feat-in[data-compact] {
-    flex-direction: row;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 1rem;
-  }
-
-  .d3 .d3-feat-in[data-compact] .d3-feat-photo {
-    width: 116px;
-    flex: 0 0 auto;
-    align-self: flex-start;
-  }
-}
-
-@container (min-width: 400px) {
-  .d3 .d3-feat-in,
-  .d3 .d3-feat-in[data-text-first] {
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 2.25rem;
-  }
-
-  .d3 .d3-feat-in[data-photo-right] {
-    flex-direction: row-reverse;
-    justify-content: space-between;
-  }
-
-  .d3 .d3-feat-photo,
-  .d3 .d3-feat-photo[data-well] {
-    width: 40%;
-    max-width: 300px;
-    flex: 0 0 auto;
-    align-self: center;
-  }
-}
-
-/* Desplazamiento horizontal discreto (línea de tiempo en móvil) */
-.d3 .d3-scroll-x {
-  overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(65, 51, 50, 0.35) transparent;
-  -webkit-overflow-scrolling: touch;
 }

@@ -29,7 +29,7 @@ export const DESIGNS = [
   {
     id: 3,
     name: 'Bento',
-    tagline: 'Mosaico de tarjetas',
+    tagline: 'Mosaico de piezas con inclinación 3D',
     bg: '#F5EFE2',
     curtain: 'rgb(var(--hoja-700))',
     load: () => import('./d3/index.jsx'),

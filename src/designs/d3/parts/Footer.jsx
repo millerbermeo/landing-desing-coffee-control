@@ -1,116 +1,56 @@
-import { ArrowRight, ArrowUpRight, Clock, Headset, Mail, Phone } from 'lucide-react'
-import { PageLink } from '../../../app/AppContext.jsx'
-import { brand, contact, links, loginLabel, nav, topbar, whatsappFab } from '../../../data/content.js'
+import { brand, contact, links, topbar } from '../../../data/content.js'
 import { img } from '../../../data/assets.js'
 import Img from '../../../shared/Img.jsx'
-import { WhatsAppIcon } from '../../../shared/icons.jsx'
-import { EXT, GRID, SocialLinks, Tile, WRAP, cx } from './ui.jsx'
-
-const FOOT_LINK =
-  'group flex min-h-[48px] items-center justify-between gap-3 border-t border-cafe-900/10 py-2 font-gabarito text-[1.3rem] font-bold tracking-[-0.01em] text-cafe-950'
-
-function FootArrow({ external }) {
-  const Icon = external ? ArrowUpRight : ArrowRight
-  return <Icon size={18} strokeWidth={2.3} aria-hidden="true" className="d3-nudge shrink-0 text-cafe-500" />
-}
+import { NavList, SOCIALS } from './Rail.jsx'
+import { Tile, external } from './ui.jsx'
 
 export default function Footer() {
   return (
-    <footer className={cx(WRAP, 'mt-20 pb-28 lg:mt-28 lg:pb-10')}>
-      <div className={GRID}>
-        {/* Costal de fique: marca y descripción */}
-        <Tile material="burlap" className="col-span-2 flex flex-col justify-between gap-8 p-7 sm:p-10 md:col-span-6 lg:col-span-5 lg:p-12">
-          <PageLink page="inicio" aria-label="Coffee Control, ir al inicio" className="w-fit rounded-2xl">
-            <Img asset={img.logo} alt="Coffee Control" className="h-auto w-[200px] lg:w-[250px]" />
-          </PageLink>
-          <p className="max-w-[34ch] text-[17px] font-semibold leading-[1.5] lg:text-[19px]">{brand.description}</p>
-        </Tile>
+    <footer className="d3-grid pt-3">
+      <Tile span="col-span-2 md:col-span-12" tone="sun" flat className="overflow-hidden px-5 pb-6 pt-8 xl:px-10">
+        <Img data-march asset={img.mascotTimeline} className="h-auto w-[720px] max-w-none sm:w-full sm:max-w-full" />
+      </Tile>
 
-        {/* Enlaces */}
-        <Tile as="nav" aria-label="Pie de página" material="white" className="col-span-2 p-6 sm:p-8 md:col-span-3 lg:col-span-3 lg:p-9">
-          <ul className="-mt-2 [&>li:first-child>a]:border-t-0">
-            {nav.map((item) => (
-              <li key={item.label}>
-                {item.type === 'page' ? (
-                  <PageLink page={item.page} className={FOOT_LINK}>
-                    {item.label}
-                    <FootArrow />
-                  </PageLink>
-                ) : (
-                  <a href={item.href} {...EXT} className={FOOT_LINK}>
-                    {item.label}
-                    <FootArrow external />
-                  </a>
-                )}
-              </li>
-            ))}
-            <li>
-              <a href={links.login} {...EXT} className={FOOT_LINK}>
-                {loginLabel}
-                <FootArrow external />
-              </a>
-            </li>
-          </ul>
-        </Tile>
+      <Tile span="col-span-2 md:col-span-12 xl:col-span-6" tone="cafe" className="flex flex-col justify-between gap-10 p-7 xl:p-9">
+        <Img asset={img.logo} className="h-auto w-[180px]" />
+        <p className="d3-pop-sm text-[1.25rem] font-semibold leading-snug xl:text-[1.5rem]">{brand.description}</p>
+      </Tile>
 
-        {/* Contacto y redes */}
-        <Tile material="espresso" className="col-span-2 flex flex-col justify-between gap-8 p-6 sm:p-8 md:col-span-3 lg:col-span-4 lg:p-9">
-          <ul className="space-y-1 text-[16px] font-medium text-cafe-50 lg:text-[17px]">
-            <li className="flex min-h-[44px] items-center gap-3">
-              <Clock size={18} aria-hidden="true" className="shrink-0 text-pergamino-200" />
-              {topbar.hours}
-            </li>
-            <li>
-              <a href={contact.phoneHref} className="flex min-h-[44px] items-center gap-3 underline-offset-4 hover:underline">
-                <Phone size={18} aria-hidden="true" className="shrink-0 text-pergamino-200" />
-                {contact.phoneDisplay}
-              </a>
-            </li>
-            <li>
-              <a href={contact.emailHref} className="flex min-h-[44px] items-center gap-3 break-all underline-offset-4 hover:underline">
-                <Mail size={18} aria-hidden="true" className="shrink-0 text-pergamino-200" />
-                {topbar.email}
-              </a>
-            </li>
-            <li>
-              <a href={links.whatsapp} {...EXT} className="flex min-h-[44px] items-center gap-3 underline-offset-4 hover:underline">
-                <Headset size={18} aria-hidden="true" className="shrink-0 text-pergamino-200" />
-                {topbar.supportLabel}
-              </a>
-            </li>
-          </ul>
-          <SocialLinks className="gap-2" itemClassName="h-12 w-12 bg-white/10 text-pergamino-100 hover:bg-white/20" size={19} />
-        </Tile>
+      <Tile span="col-span-2 md:col-span-5 xl:col-span-3" className="p-3">
+        <nav aria-label="Pie de página">
+          <NavList />
+        </nav>
+      </Tile>
 
-        {/* La línea de tiempo del café, a todo el ancho (en móvil se desliza) */}
-        <Tile material="white" className="col-span-2 md:col-span-6 lg:col-span-12">
-          <div
-            className="d3-scroll-x px-6 py-7 sm:px-10 lg:px-12 lg:py-10"
-            role="group"
-            aria-label="Recorrido del café"
-            tabIndex={0}
+      <div className="col-span-2 grid grid-cols-3 gap-3 md:col-span-7 xl:col-span-3">
+        {SOCIALS.map(({ label, href, Icon }) => (
+          <a
+            key={label}
+            data-cell
+            href={href}
+            {...external}
+            aria-label={label}
+            className="d3-btn min-h-[92px] !rounded-[26px] bg-white !px-0"
           >
-            <Img asset={img.mascotTimeline} className="h-auto w-[760px] max-w-none md:w-full md:max-w-full" />
-          </div>
-        </Tile>
+            <Icon aria-hidden="true" className="h-6 w-6" />
+          </a>
+        ))}
+        <ul data-cell className="col-span-3 rounded-[30px] bg-white px-6 py-4 text-[0.9375rem] font-semibold">
+          {[
+            { text: contact.phoneDisplay, href: contact.phoneHref },
+            { text: topbar.email, href: contact.emailHref },
+            { text: topbar.supportLabel, href: links.whatsapp, out: true },
+          ].map((r) => (
+            <li key={r.text}>
+              <a href={r.href} {...(r.out ? external : {})} className="flex min-h-[40px] items-center hover:underline">
+                {r.text}
+              </a>
+            </li>
+          ))}
+          <li className="flex min-h-[40px] items-center leading-tight">{topbar.hours}</li>
+        </ul>
       </div>
-
-      <p className="mt-6 text-center text-[14.5px] font-medium text-cafe-700">{brand.copyright}</p>
+      <p className="col-span-2 px-3 pb-20 pt-3 text-[0.9375rem] text-cafe-700 md:col-span-12 xl:pb-24 xl:text-right xl:pr-24">{brand.copyright}</p>
     </footer>
-  )
-}
-
-// Botón flotante de WhatsApp (abajo a la derecha; la esquina izquierda es del interruptor)
-export function Fab() {
-  return (
-    <a
-      href={whatsappFab.href}
-      {...EXT}
-      aria-label={whatsappFab.label}
-      data-d3-outside
-      className="fixed bottom-4 right-4 z-[60] grid h-14 w-14 place-items-center rounded-full bg-hoja-500 text-cafe-950 ring-4 ring-[#F5EFE2] transition-transform duration-300 hover:scale-110 motion-reduce:transition-none motion-reduce:hover:scale-100 lg:bottom-6 lg:right-6 lg:h-16 lg:w-16"
-    >
-      <WhatsAppIcon aria-hidden="true" className="h-7 w-7 lg:h-8 lg:w-8" />
-    </a>
   )
 }

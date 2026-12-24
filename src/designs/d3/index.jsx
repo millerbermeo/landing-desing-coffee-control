@@ -1,34 +1,62 @@
-// Diseño 3 · Bento — todo el sitio es un mosaico de baldosas redondeadas.
+// ─────────────────────────────────────────────────────────────────────────────
+// DISEÑO 3 · BENTO — mosaico modular
+// Riel lateral fijo con la navegación y piezas de tamaños desiguales que caen en
+// su sitio, se inclinan con el cursor y tienen una mini animación propia.
+//
+//   motion.js          todas las animaciones
+//   Home.jsx           vista Inicio
+//   Contact.jsx        vista Contacto
+//   parts/Rail.jsx     riel lateral, barra móvil, cinta de precios
+//   parts/Minis.jsx    mini ilustraciones de las características
+//   parts/Pricing.jsx  planes y tablero comparador
+//   parts/Footer.jsx   pie de página
+//   parts/ui.jsx       pieza del mosaico, flecha, botón de WhatsApp
+// ─────────────────────────────────────────────────────────────────────────────
 import '@fontsource-variable/gabarito/wght.css'
 import '@fontsource-variable/figtree/wght.css'
 import './styles.css'
+
+import { whatsappFab } from '../../data/content.js'
 import { bg, img } from '../../data/assets.js'
-import Header, { PriceStrip } from './parts/Header.jsx'
-import Footer, { Fab } from './parts/Footer.jsx'
-import Home from './Home.jsx'
+import { useDesignMotion } from '../../motion/engine.js'
+import { WhatsAppIcon } from '../../shared/icons.jsx'
 import Contact from './Contact.jsx'
+import Home from './Home.jsx'
+import Footer from './parts/Footer.jsx'
+import { PriceStrip, Rail, TopBar } from './parts/Rail.jsx'
+import { external } from './parts/ui.jsx'
+import setup from './motion.js'
+
+const MAIN_ID = 'd3-contenido'
 
 export default function Design({ page }) {
-  const skipToContent = () => document.getElementById('d3-contenido')?.focus()
+  const root = useDesignMotion(setup)
   return (
-    <div
-      className="d3 relative min-h-screen overflow-x-clip bg-[#F5EFE2] font-figtree text-cafe-950"
-      style={{ '--d3-burlap': bg(img.burlap) }}
-    >
+    <div ref={root} className="d3 relative min-h-screen font-figtree xl:flex" style={{ '--burlap': bg(img.burlap) }}>
       <button
         type="button"
-        onClick={skipToContent}
-        className="fixed left-3 top-3 z-[90] min-h-[48px] -translate-y-[200%] rounded-full bg-cafe-900 px-5 font-bold text-cafe-50 focus:translate-y-0"
+        onClick={() => document.getElementById(MAIN_ID)?.focus()}
+        className="fixed left-3 top-3 z-[90] min-h-[48px] -translate-y-[200%] rounded-[18px] bg-cafe-900 px-5 font-bold text-cafe-50 focus:translate-y-0"
       >
         Saltar al contenido
       </button>
-      <Header />
-      <PriceStrip />
-      <main id="d3-contenido" tabIndex={-1} className="outline-none">
-        {page === 'contacto' ? <Contact /> : <Home />}
-      </main>
-      <Footer />
-      <Fab />
+      <Rail />
+      <TopBar />
+      <div className="min-w-0 flex-1 overflow-x-clip p-3">
+        <PriceStrip />
+        <main id={MAIN_ID} tabIndex={-1} className="outline-none">
+          {page === 'contacto' ? <Contact /> : <Home />}
+        </main>
+        <Footer />
+      </div>
+      <a
+        href={whatsappFab.href}
+        {...external}
+        aria-label={whatsappFab.label}
+        className="d3-btn !fixed bottom-4 right-4 z-40 h-14 w-14 !rounded-[20px] bg-hoja-500 !p-0 text-cafe-950 shadow-[0_12px_26px_-10px_rgb(var(--hoja-900)/0.8)]"
+      >
+        <WhatsAppIcon aria-hidden="true" className="h-7 w-7" />
+      </a>
     </div>
   )
 }
