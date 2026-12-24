@@ -1,347 +1,376 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   Diseño 4 · Fique
-   El lenguaje de los costales de café: esténcil, tinta, fique y bloques planos.
-   Todo vive bajo .d4 · borde 3px · sombra dura 6px · esquinas rectas.
-   ──────────────────────────────────────────────────────────────────────────── */
+   Diseño 4 · Fique — inmersivo, con profundidad.
+   Una película de cinco escenas: barras de formato ancho arriba y abajo, capas
+   que responden al cursor, un recorrido horizontal y un telón de fique.
+   Las escenas fijas solo existen con data-motion="full". Todo vive bajo .d4.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+html[data-design='4'] {
+  --cc-scroll-offset: 64px;
+}
 
 .d4 {
-  --d4-ink: #241815;
-  --d4-kraft: #f2e6cc;
-  --d4-paper: #fff9ea;
-  --d4-slab: #241815; /* color del bloque de sombra de los botones */
-  --d4-focus: #241815;
-  --d4-burlap-img: none; /* la pone index.jsx con la ruta real del fique */
-  color: var(--d4-ink);
-  font-optical-sizing: auto;
+  --top: 64px;
+  --bottom: 0px;
+  --stage-h: calc(100svh - var(--top) - var(--bottom));
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+  background-color: rgb(var(--cafe-950));
+  color: rgb(var(--cafe-950));
+  line-height: 1.6;
+}
+
+@media (min-width: 1024px) {
+  .d4 {
+    --bottom: 80px;
+  }
 }
 
 .d4 ::selection {
-  background: #241815;
-  color: #fae999;
+  background: rgb(var(--cereza-600));
+  color: rgb(var(--pergamino-100));
 }
 
 .d4 :focus-visible {
-  outline: 3px solid var(--d4-focus);
+  outline: 3px solid rgb(var(--pergamino-300));
   outline-offset: 3px;
 }
 
-.d4 .d4-on-dark {
-  --d4-focus: #fae999;
-}
-
-/* Superficies claras dentro de un bloque oscuro (etiquetas de precio…) */
-.d4 .d4-on-light {
-  --d4-focus: #241815;
-}
-
-/* ── Tipografía ───────────────────────────────────────────────────────────── */
-
-.d4 .d4-stencil {
-  font-family: 'Big Shoulders Stencil Variable', Impact, 'Arial Narrow', sans-serif;
+.d4 .d4-type {
+  font-family: 'Big Shoulders Stencil Variable', Impact, sans-serif;
   font-weight: 800;
   text-transform: uppercase;
-  line-height: 0.9;
-  letter-spacing: 0.012em;
+  letter-spacing: -0.005em;
+  line-height: 0.88;
 }
 
-/* Corte "display" fijo: el ancho de cada letra escala en línea recta con el
-   tamaño, así los titulares ajustados al ancho (FitLine) calzan exactos. */
-.d4 .d4-display {
-  font-optical-sizing: none;
-  font-variation-settings: 'opsz' 72;
-  font-weight: 900;
-}
-
-/* Rótulos de etiqueta de carga: Archivo condensada. Nunca para texto corrido. */
-.d4 .d4-label {
-  font-family: 'Archivo Variable', system-ui, sans-serif;
-  font-stretch: 78%;
-  font-weight: 700;
-  font-size: 0.8125rem;
-  line-height: 1.2;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-/* ── Fique ────────────────────────────────────────────────────────────────── */
-
-/* Bloques pequeños (celdas): la foto del costal como fondo, a escala natural. */
 .d4 .d4-burlap {
-  background-color: #d9b981;
-  background-image: var(--d4-burlap-img);
-  background-size: max(100%, 1280px) auto;
-  background-position: center;
+  /* La foto trae una fila clara en el borde superior. Cada repetición se mete
+     4 px debajo de la anterior para que no se vea como una línea. */
+  background-color: rgb(var(--fique-400));
+  background-image: var(--burlap), var(--burlap), var(--burlap), var(--burlap), var(--burlap);
+  background-size: 1921px 474px;
+  background-position:
+    50% -2px,
+    50% 468px,
+    50% 938px,
+    50% 1408px,
+    50% 1878px;
+  background-repeat: repeat-x;
 }
 
-/* Bloques grandes: ver <Burlap /> en parts/ui.jsx. La foto es una tira ancha
-   (1921×474); se apila en franjas, una sí y una no reflejadas, para que las
-   uniones no se noten. Cada franja recorta un pelo los bordes de la foto. */
-.d4 .d4-burlap-tile {
-  aspect-ratio: 1921 / 450;
-  background-image: var(--d4-burlap-img);
-  background-size: 100% auto;
-  background-position: center;
+/* ── Escenas ─────────────────────────────────────────────────────────────── */
+.d4 .d4-scene {
+  position: relative;
 }
 
-.d4 .d4-burlap-tile + .d4-burlap-tile {
-  margin-top: -1px;
+.d4 .d4-stage {
+  position: relative;
+  overflow: clip;
 }
 
-.d4 .d4-burlap-tile:nth-child(even) {
-  transform: scaleY(-1);
+.d4[data-motion='full'] .d4-scene[data-pin] {
+  height: var(--len);
 }
 
-/* Trama fina dibujada en CSS: mantiene el tejido nítido en cualquier pantalla. */
-.d4 .d4-weave {
-  background-image:
-    repeating-linear-gradient(0deg, rgba(74, 48, 24, 0.07) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(90deg, rgba(74, 48, 24, 0.05) 0 1px, transparent 1px 3px);
+.d4[data-motion='full'] .d4-scene[data-pin] > .d4-stage {
+  position: sticky;
+  top: var(--top);
+  height: var(--stage-h);
 }
 
-/* Tinta estampada sobre el costal: deja ver el tejido y tiene el borde un
-   poco irregular (filtros SVG definidos en index.jsx). .d4-ink es para letras
-   gigantes (con poros); .d4-ink-sm para sellos y rótulos pequeños (sin poros). */
-.d4 .d4-ink,
-.d4 .d4-ink-sm {
-  mix-blend-mode: multiply;
-  opacity: 0.92;
+/* La escena sube por encima de la anterior, que se queda quieta debajo */
+.d4[data-motion='full'] .d4-over {
+  margin-top: calc(var(--stage-h) * -1);
 }
 
-.d4 .d4-ink {
-  filter: url(#d4-rough);
+.d4 .d4-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background: rgb(var(--cafe-950));
+  opacity: 0;
+  pointer-events: none;
 }
 
-.d4 .d4-ink-sm {
-  filter: url(#d4-rough-sm);
+.d4 .d4-3d {
+  perspective: 1100px;
 }
 
-/* En pantallas pequeñas las letras son más chicas: sin poros, para que se lean. */
-@media (max-width: 639.98px) {
-  .d4 .d4-ink {
-    filter: url(#d4-rough-sm);
+/* ── Etiqueta cosida ─────────────────────────────────────────────────────── */
+.d4 .d4-label {
+  position: relative;
+  background: rgb(var(--fondo-fique));
+  color: rgb(var(--cafe-950));
+}
+
+.d4 .d4-label::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 2px dashed rgb(var(--fique-500));
+  pointer-events: none;
+}
+
+/* Texto dentro de una escena fija: se compacta si la pantalla es baja o angosta */
+.d4 .d4-copy {
+  padding: 1.75rem;
+}
+
+@media (min-width: 1024px) {
+  .d4 .d4-copy {
+    max-width: 34rem;
+    padding: 1.5rem 2rem;
+    font-size: clamp(0.9375rem, 1.12vw, 1.125rem);
   }
 }
 
-/* El titular del héroe "cae" sobre el costal, un renglón tras otro, una vez. */
-@keyframes d4-press-in {
-  from {
-    opacity: 0;
-    transform: scale(1.045);
+@media (min-width: 1024px) and (max-width: 1279px), (min-width: 1024px) and (max-height: 800px) {
+  .d4 .d4-copy {
+    max-width: none;
+    padding: 1.125rem 1.5rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .d4 .d4-press > * {
-    transform-origin: 50% 60%;
-    animation: d4-press-in 0.5s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
-  }
-
-  .d4 .d4-press > :nth-child(2) {
-    animation-delay: 0.14s;
-  }
-}
-
-/* Signos de apertura (¿ ¡) subidos a la altura de las mayúsculas. */
-.d4 .d4-raise {
-  display: inline-block;
-  transform: translateY(-0.19em);
-}
-
-/* ── Botones: la cara se hunde en su sombra (solo transform) ──────────────── */
-
+/* ── Botones: bloque con canto que se hunde ──────────────────────────────── */
 .d4 .d4-btn {
   position: relative;
   display: inline-flex;
-  text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 56px;
+  padding: 0 1.75rem;
+  font-family: 'Big Shoulders Stencil Variable', Impact, sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform-style: preserve-3d;
+  transition: transform 0.25s var(--out);
 }
 
-.d4 .d4-btn::before {
+.d4 .d4-btn::before,
+.d4 .d4-btn::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--d4-slab);
-  transform: translate(6px, 6px);
+  z-index: -1;
 }
 
-.d4 .d4-btn__face {
+.d4 .d4-btn::before {
+  z-index: -2;
+  background: rgb(var(--cafe-950));
+  transform: translate(7px, 7px);
+  transition: transform 0.25s var(--out);
+}
+
+.d4 .d4-btn::after {
+  background: var(--face);
+}
+
+.d4 .d4-btn-wrap {
   position: relative;
+  z-index: 0;
   display: inline-flex;
-  width: 100%;
-  align-items: center;
-  justify-content: center;
-  gap: 0.625rem;
-  border: 3px solid var(--d4-ink);
-  line-height: 1;
-  letter-spacing: 0.035em;
-  white-space: nowrap;
-  transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.d4 .d4-btn:hover .d4-btn__face,
-.d4 button:hover .d4-btn .d4-btn__face {
-  transform: translate(3px, 3px);
+.d4 .d4-btn svg {
+  flex-shrink: 0;
+  transition: transform 0.35s var(--out);
 }
 
-.d4 .d4-btn:active .d4-btn__face,
-.d4 button:active .d4-btn .d4-btn__face {
+@media (hover: hover) {
+  .d4 .d4-btn:hover {
+    transform: translate(-4px, -4px);
+  }
+
+  .d4 .d4-btn:hover::before {
+    transform: translate(12px, 12px);
+  }
+
+  .d4 .d4-btn:hover svg {
+    transform: scale(1.25);
+  }
+}
+
+.d4 .d4-btn:active {
   transform: translate(6px, 6px);
+  transition-duration: 0.08s;
 }
 
-/* ── Sellos ───────────────────────────────────────────────────────────────── */
+.d4 .d4-btn:active::before {
+  transform: translate(1px, 1px);
+}
 
-.d4 .d4-stamp {
-  --d4-rot: -6deg;
-  display: inline-flex;
-  flex-direction: column;
+/* ── Navegación en la barra superior ─────────────────────────────────────── */
+.d4 .d4-nav {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  height: 100%;
   align-items: center;
-  padding: 0.5em 0.8em 0.42em;
-  border: 3px solid currentColor;
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-  text-align: center;
+  overflow: clip;
+  padding: 0 clamp(0.875rem, 1.6vw, 1.5rem);
+  font-size: 1.375rem;
   white-space: nowrap;
-  transform: rotate(var(--d4-rot));
+  letter-spacing: 0.03em;
 }
 
-@keyframes d4-stamp-in {
-  from {
-    opacity: 0;
-    transform: rotate(calc(var(--d4-rot) - 12deg)) scale(1.45);
+.d4 .d4-nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(var(--pergamino-300));
+  transform: translateY(101%);
+  transition: transform 0.35s var(--out);
+}
+
+.d4 .d4-nav[aria-current='page']::before {
+  transform: translateY(calc(100% - 5px));
+}
+
+@media (hover: hover) {
+  .d4 .d4-nav:hover {
+    color: rgb(var(--cafe-950));
+  }
+
+  .d4 .d4-nav:hover::before {
+    transform: none;
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .d4 .d4-stamp[data-in='false'] {
-    opacity: 0;
+.d4 .d4-nav:active {
+  opacity: 0.8;
+}
+
+/* ── Recorrido horizontal ────────────────────────────────────────────────── */
+.d4 .d4-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.d4 .d4-track::-webkit-scrollbar {
+  display: none;
+}
+
+.d4 .d4-track > * {
+  flex: none;
+  scroll-snap-align: center;
+}
+
+.d4[data-motion='full'] .d4-track {
+  width: max-content;
+  height: 100%;
+  overflow: visible;
+  scroll-snap-type: none;
+}
+
+.d4[data-motion='full'] .d4-journey {
+  --len: calc(330vw + var(--stage-h) * 2);
+}
+
+/* Sin escenas fijas en pantalla ancha: cada una ocupa su cuadro, quieta */
+@media (min-width: 1024px) {
+  .d4:not([data-motion='full']) .d4-scene[data-pin] > .d4-stage {
+    height: max(var(--stage-h), 620px);
   }
 
-  .d4 .d4-stamp[data-in='true'] {
-    animation: d4-stamp-in 0.42s cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
+  .d4:not([data-motion='full']) .d4-journey[data-pin] > .d4-stage {
+    height: auto;
+    padding-bottom: 5rem;
+  }
+
+  .d4:not([data-motion='full']) .d4-track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4rem 3rem;
+    padding: 0 4rem;
+    overflow: visible;
+  }
+
+  .d4:not([data-motion='full']) .d4-track > * {
+    width: auto;
+    min-width: 0;
+    height: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  .d4:not([data-motion='full']) .d4-track > :first-child {
+    grid-column: 1 / -1;
+    padding-top: calc(17svh + 4rem);
+  }
+
+  .d4:not([data-motion='full']) .d4-track h3 {
+    margin-left: 0;
+    font-size: min(6.4vw, 7rem);
+  }
+
+  .d4:not([data-motion='full']) .d4-track h3 + div {
+    margin-top: -1.5rem;
+  }
+
+  .d4:not([data-motion='full']) .d4-track img {
+    width: min(18vw, 280px);
   }
 }
 
-/* ── Franjas del costal ───────────────────────────────────────────────────── */
+/* ── Telón ───────────────────────────────────────────────────────────────── */
+.d4 .d4-curtain {
+  display: none;
+}
 
-/* Orillo tejido: banda pergamino entre dos hilos cereza. El color de los
-   huecos es el del fondo donde se pone. */
-.d4 .d4-stripes {
-  height: 24px;
-  background: linear-gradient(
-    to bottom,
-    #c0392b 0 4px,
-    transparent 4px 8px,
-    #f5d766 8px 16px,
-    transparent 16px 20px,
-    #c0392b 20px 24px
+.d4[data-motion='full'] .d4-curtain {
+  display: block;
+}
+
+/* Pliegues del telón, con los cafés de la paleta */
+.d4 .d4-folds {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgb(var(--cafe-950) / 0.62) 0,
+    rgb(var(--cafe-950) / 0.08) 4.5%,
+    rgb(var(--fique-100) / 0.22) 7%,
+    rgb(var(--cafe-950) / 0.12) 9.5%,
+    rgb(var(--cafe-950) / 0.62) 12.5%
   );
 }
 
-/* ── Características: tablero de ajedrez amarillo / fique ─────────────────── */
-
-@media (max-width: 639.98px), (min-width: 1024px) {
-  .d4 .d4-feat:nth-child(odd) .d4-feat__photo {
-    background: #f5d766;
-  }
-}
-
-@media (min-width: 640px) and (max-width: 1023.98px) {
-  .d4 .d4-feat:nth-child(4n + 1) .d4-feat__photo,
-  .d4 .d4-feat:nth-child(4n) .d4-feat__photo {
-    background: #f5d766;
-  }
-}
-
-/* El título de cada celda se mide contra el ancho de la celda: la palabra más
-   larga ("Transformación") cabe siempre en un renglón. */
-.d4 .d4-feat {
-  container-type: inline-size;
-}
-
-.d4 .d4-feat__title {
-  font-size: 2.25rem;
-  font-size: clamp(2rem, 11.4cqw, 3.25rem);
-}
-
-/* ── Etiquetas de precio ──────────────────────────────────────────────────── */
-
-/* Nombre y precio dentro de la etiqueta de la tabla: se miden contra el ancho
-   de la etiqueta (la primera línea es el respaldo para navegadores viejos). */
-.d4 .d4-tag-name {
-  font-size: 3.25rem;
-  font-size: clamp(2.25rem, 24cqw, 4rem);
-}
-
-.d4 .d4-tag-price {
-  font-size: 3rem;
-  font-size: clamp(2.25rem, 22.5cqw, 3.75rem);
-}
-
-/* Ojal de la etiqueta: arandela clara con el agujero del color del fondo. */
-.d4 .d4-eyelet {
-  display: grid;
-  width: 38px;
-  height: 38px;
-  place-items: center;
-  border: 3px solid var(--d4-ink);
-  border-radius: 9999px;
-  background: var(--d4-paper);
-}
-
-.d4 .d4-eyelet::after {
-  content: '';
-  width: 14px;
-  height: 14px;
-  border: 3px solid var(--d4-ink);
-  border-radius: 9999px;
-  background: var(--d4-hole, #241815);
-}
-
-/* Cabeza de las etiquetas de contacto: el título se mide contra el ancho de
-   la tarjeta para que "Soporte técnico" quepa siempre en un renglón. */
-.d4 .d4-tag-head {
-  container-type: inline-size;
-}
-
-.d4 .d4-tag-title {
-  font-size: 2.5rem;
-  font-size: clamp(2.25rem, 12cqw, 4.75rem);
-}
-
-/* Línea de corte con muescas a los lados (el color de la muesca = fondo). */
-.d4 .d4-perf {
+/* ── Enlaces ─────────────────────────────────────────────────────────────── */
+.d4 .d4-ul {
   position: relative;
-  border-top: 3px dashed var(--d4-ink);
+  display: inline-block;
 }
 
-.d4 .d4-perf::before,
-.d4 .d4-perf::after {
+.d4 .d4-ul::after {
   content: '';
   position: absolute;
-  top: -12.5px;
-  width: 22px;
-  height: 22px;
-  border-radius: 9999px;
-  background: var(--d4-hole, #241815);
+  inset: auto 0 -2px;
+  height: 3px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--out);
 }
 
-.d4 .d4-perf::before {
-  left: calc(-1 * var(--d4-perf-out, 0px) - 11px);
-}
-
-.d4 .d4-perf::after {
-  right: calc(-1 * var(--d4-perf-out, 0px) - 11px);
-}
-
-/* ── Recorrido del pie: barra de desplazamiento discreta ──────────────────── */
-
-.d4 .d4-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: #241815 transparent;
+.d4 a:hover .d4-ul::after {
+  transform: none;
+  transform-origin: left;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .d4 .d4-btn__face {
-    transition: none;
+  .d4 *,
+  .d4 *::before,
+  .d4 *::after {
+    transition-duration: 0.01ms !important;
   }
 }

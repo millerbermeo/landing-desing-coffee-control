@@ -1,61 +1,60 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// DISEÑO 4 · FIQUE — inmersivo, con profundidad
+// La página se ve como una película: barras de formato ancho, escenas fijas que
+// se recorren con el scroll, capas que siguen al cursor, un tramo horizontal y
+// un telón de fique que se abre.
+//
+//   motion.js          todas las animaciones
+//   Home.jsx           vista Inicio (una función por escena)
+//   Contact.jsx        vista Contacto
+//   parts/Frame.jsx    barras superior e inferior, menú móvil, cinta de precios
+//   parts/Pricing.jsx  planes
+//   parts/Footer.jsx   pie de página
+//   parts/ui.jsx       capas, titulares estampados, botones, follaje
+// ─────────────────────────────────────────────────────────────────────────────
 import '@fontsource-variable/big-shoulders-stencil/standard.css'
 import '@fontsource-variable/archivo/standard.css'
 import './styles.css'
 
+import { whatsappFab } from '../../data/content.js'
 import { bg, img } from '../../data/assets.js'
-import Header from './parts/Header.jsx'
-import Footer, { WhatsAppFab } from './parts/Footer.jsx'
-import Home from './Home.jsx'
+import { useDesignMotion } from '../../motion/engine.js'
+import { WhatsAppIcon } from '../../shared/icons.jsx'
 import Contact from './Contact.jsx'
+import Home from './Home.jsx'
+import Footer from './parts/Footer.jsx'
+import { BottomBar, PriceTape, TopBar } from './parts/Frame.jsx'
+import { external } from './parts/ui.jsx'
+import setup from './motion.js'
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Diseño 4 · Fique
-// El lenguaje de los costales de exportación: titulares en esténcil estampados
-// sobre fique, bloques planos de color, bordes gruesos y sombras duras.
-// ─────────────────────────────────────────────────────────────────────────────
+const MAIN_ID = 'd4-contenido'
 
 export default function Design({ page }) {
+  const root = useDesignMotion(setup)
   return (
-    <div
-      className="d4 min-h-screen bg-[#F2E6CC] font-archivo text-[1.0625rem] text-cafe-950"
-      style={{ '--d4-burlap-img': bg(img.burlap) }}
-    >
-      {/* Filtro de "tinta": borde levemente irregular y poros, como un esténcil
-          pintado sobre tela. Lo usan los elementos con la clase .d4-ink */}
-      <svg aria-hidden="true" focusable="false" width="0" height="0" className="pointer-events-none absolute">
-        <filter id="d4-rough" x="-3%" y="-12%" width="106%" height="124%" colorInterpolationFilters="sRGB">
-          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="grain" />
-          <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="rough" />
-          <feTurbulence type="fractalNoise" baseFrequency="0.5 0.9" numOctaves="1" seed="3" result="specks" />
-          <feColorMatrix in="specks" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -11 3.55" result="holes" />
-          <feComposite in="rough" in2="holes" operator="out" />
-        </filter>
-        <filter id="d4-rough-sm" x="-4%" y="-12%" width="108%" height="124%" colorInterpolationFilters="sRGB">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11" result="grain" />
-          <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.5" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </svg>
-
-      <a
-        href="#d4-main"
-        onClick={(e) => {
-          // La vista vive en el hash (#/ y #/contacto): no se puede navegar a #d4-main
-          e.preventDefault()
-          const main = document.getElementById('d4-main')
-          main?.focus({ preventScroll: true })
-          main?.scrollIntoView()
-        }}
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[190] focus:border-[3px] focus:border-cafe-950 focus:bg-pergamino-300 focus:px-4 focus:py-3 focus:font-bold"
+    <div ref={root} className="d4 relative min-h-screen font-archivo" style={{ '--burlap': bg(img.burlap) }}>
+      <button
+        type="button"
+        onClick={() => document.getElementById(MAIN_ID)?.focus()}
+        className="fixed left-4 top-3 z-[90] -translate-y-[300%] bg-pergamino-300 px-5 py-2.5 font-bold text-cafe-950 focus:translate-y-0"
       >
         Saltar al contenido
-      </a>
-
-      <Header />
-      <main id="d4-main" tabIndex={-1} className="outline-none">
+      </button>
+      <TopBar />
+      <PriceTape />
+      <main id={MAIN_ID} tabIndex={-1} className="relative outline-none">
         {page === 'contacto' ? <Contact /> : <Home />}
       </main>
       <Footer />
-      <WhatsAppFab />
+      <BottomBar />
+      <a
+        href={whatsappFab.href}
+        {...external}
+        aria-label={whatsappFab.label}
+        className="fixed bottom-3 right-4 z-40 grid h-14 w-14 place-items-center bg-hoja-500 text-cafe-950 transition-transform duration-300 ease-out hover:-translate-y-1 active:scale-90 motion-reduce:transition-none lg:right-6"
+      >
+        <WhatsAppIcon aria-hidden="true" className="h-7 w-7" />
+      </a>
     </div>
   )
 }

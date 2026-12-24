@@ -37,7 +37,7 @@ export const DESIGNS = [
   {
     id: 4,
     name: 'Fique',
-    tagline: 'Costal, esténcil y bloques',
+    tagline: 'Escenas inmersivas con profundidad',
     bg: '#F2E6CC',
     curtain: 'rgb(var(--cafe-950))',
     load: () => import('./d4/index.jsx'),
