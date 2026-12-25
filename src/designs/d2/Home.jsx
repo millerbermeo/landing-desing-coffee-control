@@ -1,18 +1,27 @@
+import { lazy } from 'react'
 import { ArrowDown, Play } from 'lucide-react'
 import { PageLink } from '../../app/AppContext.jsx'
 import { automate, callUs, contact, features, future, hero, smart } from '../../data/content.js'
 import { bg, img } from '../../data/assets.js'
 import Img from '../../shared/Img.jsx'
+import Scene3D from '../../shared/three/Scene3D.jsx'
 import VideoEmbed from '../../shared/VideoEmbed.jsx'
+import roastPoster from './three/tueste.webp'
 import Pricing from './parts/Pricing.jsx'
 import { Container, Headline, Masked, Roll, WhatsAppLink } from './parts/ui.jsx'
+
+const RoastScene = lazy(() => import('./three/RoastScene.jsx'))
 
 // Las animaciones están en motion.js; aquí solo hay marcas (data-…).
 
 function Hero() {
   return (
     <section id="inicio" className="relative overflow-x-clip pt-[112px] lg:pt-[13svh]">
-      <Container>
+      {/* Grano recién tostado, detrás del título */}
+      <div data-roast className="d2-roast absolute">
+        <Scene3D scene={RoastScene} poster={roastPoster} className="relative h-full w-full" />
+      </div>
+      <Container className="relative">
         <p data-hero-fade className="text-[1.0625rem] font-semibold text-pergamino-200 lg:text-[1.25rem]">
           {hero.eyebrow}
         </p>

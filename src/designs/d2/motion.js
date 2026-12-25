@@ -1,4 +1,5 @@
 import { ScrollTrigger, enterBatch, gsap, revealBatch, riseLines } from '../../motion/engine.js'
+import { roast } from './three/roast.js'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Movimiento de "Tueste oscuro": la tipografía es la protagonista. Los titulares
@@ -16,6 +17,23 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
   gsap.from(heroLines, { yPercent: 125, duration: 0.8, ease: 'power4.out', stagger: 0.11, delay })
   gsap.from($$('[data-hero-fade]'), { opacity: 0, y: 28, stagger: 0.09, delay: delay + 0.35 })
   gsap.from($('[data-head]').firstElementChild, { opacity: 0, y: -24, duration: 0.6, delay: delay + 0.2 })
+
+  // ── Grano de la portada: gira con el scroll y la luz sigue al cursor ───────
+  const grain = $('[data-roast]')
+  if (grain) {
+    gsap.from(grain, { opacity: 0, scale: 0.86, duration: 1.4, ease: 'power3.out', delay })
+    gsap.fromTo(
+      roast,
+      { scroll: 0 },
+      { scroll: 1, ease: 'none', scrollTrigger: { trigger: grain, start: 0, end: 'bottom top', scrub: true } },
+    )
+    if (hover) {
+      on(window, 'pointermove', (e) => {
+        roast.x = (e.clientX / window.innerWidth) * 2 - 1
+        roast.y = (e.clientY / window.innerHeight) * 2 - 1
+      })
+    }
+  }
 
   // ── Titulares: suben al entrar ─────────────────────────────────────────────
   const lineOf = (masks) => masks.map((m) => m.querySelector('[data-line]'))

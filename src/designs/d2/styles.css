@@ -120,6 +120,23 @@
   }
 }
 
+/* ── Portada: el grano 3D queda detrás del título ────────────────────────── */
+.d2 .d2-roast {
+  --lado: 112vw;
+  top: 1.5rem;
+  right: -34vw;
+  width: var(--lado);
+  height: var(--lado);
+}
+
+@media (min-width: 1024px) {
+  .d2 .d2-roast {
+    --lado: min(94svh, 62vw);
+    top: -4svh;
+    right: max(-3vw, calc(50vw - 860px));
+  }
+}
+
 /* ── Cabecera: se retira al bajar y vuelve al subir ──────────────────────── */
 .d2 .d2-head {
   transition: transform 0.5s var(--out);
