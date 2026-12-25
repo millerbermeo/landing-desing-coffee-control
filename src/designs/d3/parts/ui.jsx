@@ -28,7 +28,7 @@ export function Tile({ as: Tag = 'div', span = '', tone = 'white', className = '
       >
         {children}
         {flat ? null : (
-          <span aria-hidden="true" className="d3-glare">
+          <span aria-hidden="true" data-light={TONES[tone].includes('cc-oscuro') ? undefined : ''} className="d3-glare">
             <i />
           </span>
         )}

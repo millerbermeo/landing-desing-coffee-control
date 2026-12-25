@@ -1,4 +1,5 @@
 import { ScrollTrigger, SplitText, enterBatch, gsap } from '../../motion/engine.js'
+import { look } from './three/look.js'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Movimiento de "Bento": físico y juguetón. Las piezas caen en su sitio de forma
@@ -44,6 +45,20 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
 
   minis()
   if (hover && full) tilt()
+
+  // ── Grano de la tarjeta de fique: gira hacia el cursor ─────────────────────
+  const card = $('[data-bean-card]')
+  if (card && hover) {
+    on(window, 'pointermove', (e) => {
+      const box = card.getBoundingClientRect()
+      look.x = gsap.utils.clamp(-1, 1, (e.clientX - box.left - box.width / 2) / (window.innerWidth / 2))
+      look.y = gsap.utils.clamp(-1, 1, (e.clientY - box.top - box.height / 2) / (window.innerHeight / 2))
+      look.on = true
+    })
+    on(document.documentElement, 'pointerleave', () => {
+      look.on = false
+    })
+  }
 
   const ring = $('[data-ring]')
   if (ring) {
@@ -156,7 +171,8 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
   // ── Inclinación 3D con brillo ──────────────────────────────────────────────
   function tilt() {
     $$('[data-tilt]').forEach((tile) => {
-      const glare = tile.querySelector('.d3-glare i')
+      const shine = tile.querySelector('.d3-glare')
+      const glare = shine.firstElementChild
       // Las piezas grandes se inclinan menos: el borde recorre la misma distancia
       const max = gsap.utils.clamp(2.2, 9, 2600 / Math.max(tile.offsetWidth, tile.offsetHeight))
       const rx = gsap.quickTo(tile, 'rotationX', { duration: 0.5 })
@@ -167,7 +183,7 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
 
       on(tile, 'pointerenter', () => {
         box = tile.parentElement.getBoundingClientRect()
-        gsap.to(glare, { opacity: 1, duration: 0.3 })
+        gsap.to(shine, { opacity: 1, duration: 0.3 })
         gsap.to(tile, { z: 14, duration: 0.4 })
       })
       on(tile, 'pointermove', (e) => {
@@ -178,12 +194,14 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
         ry((px - 0.5) * 2 * max)
         gx(px * box.width)
         gy(py * box.height)
+        shine.style.setProperty('--gx', `${px * 100}%`)
+        shine.style.setProperty('--gy', `${py * 100}%`)
       })
       on(tile, 'pointerleave', () => {
         rx(0)
         ry(0)
         gsap.to(tile, { z: 0, duration: 0.5 })
-        gsap.to(glare, { opacity: 0, duration: 0.4 })
+        gsap.to(shine, { opacity: 0, duration: 0.4 })
       })
     })
   }

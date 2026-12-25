@@ -1,13 +1,18 @@
+import { lazy } from 'react'
 import { ArrowDown, MapPin, Play } from 'lucide-react'
 import { PageLink } from '../../app/AppContext.jsx'
 import { automate, callUs, contact, features, future, hero, links, smart, topbar } from '../../data/content.js'
 import { bg, img } from '../../data/assets.js'
 import Img from '../../shared/Img.jsx'
 import { WhatsAppIcon } from '../../shared/icons.jsx'
+import Scene3D from '../../shared/three/Scene3D.jsx'
 import VideoEmbed from '../../shared/VideoEmbed.jsx'
 import { Gauge, Roast, Route, Seals, Stack, Bars } from './parts/Minis.jsx'
 import Pricing from './parts/Pricing.jsx'
 import { Arrow, Tile, WhatsAppLink, external } from './parts/ui.jsx'
+import beanPoster from './three/grano.webp'
+
+const BeanScene = lazy(() => import('./three/BeanScene.jsx'))
 
 function Hero() {
   return (
@@ -22,10 +27,10 @@ function Hero() {
           <span data-title>{hero.title}</span>
         </h1>
         {/* En pantallas anchas la ilustración llena el hueco junto al texto */}
-        <div className="mt-8 xl:mt-auto xl:grid xl:grid-cols-2 xl:items-end xl:gap-x-6 xl:pt-8 2xl:grid-cols-[4fr_6fr]">
+        <div className="mt-8 xl:mt-auto xl:grid xl:grid-cols-[5fr_7fr] xl:items-end xl:gap-x-3 xl:pt-6 2xl:grid-cols-[4fr_7fr]">
           <div>
             <p className="d3-pop-sm max-w-[42rem] text-[1.0625rem] leading-[1.6] text-cafe-100 xl:text-[clamp(1rem,1.2vw,1.1875rem)]">{hero.body}</p>
-            <div className="d3-pop mt-7 flex flex-wrap gap-3">
+            <div className="d3-pop relative z-10 mt-7 flex flex-wrap gap-3 xl:w-max">
               <PageLink page="inicio" section={hero.ctaPrimary.section} className="d3-btn flex-1 bg-pergamino-200 text-cafe-950 sm:flex-none">
                 {hero.ctaPrimary.label}
                 <ArrowDown aria-hidden="true" size={19} strokeWidth={2.6} />
@@ -35,7 +40,7 @@ function Hero() {
               </WhatsAppLink>
             </div>
           </div>
-          <Img asset={img.heroDevices} alt="" eager className="d3-pop -mr-6 hidden h-auto w-[calc(100%+1.5rem)] max-w-[760px] justify-self-end xl:block" />
+          <Img asset={img.heroDevices} alt="" eager className="d3-pop -mr-9 mb-9 hidden h-auto w-[calc(100%+2.75rem)] max-w-[900px] justify-self-end xl:block" />
         </div>
       </Tile>
 
@@ -54,9 +59,10 @@ function Hero() {
         </p>
       </Tile>
 
-      <Tile as="div" span="col-span-1 md:col-span-6 xl:col-span-4" tone="burlap" className="grid min-h-[210px] place-items-center">
-        <div className="d3-pop grid h-[62%] max-h-[210px] min-h-[130px] place-items-center rounded-full bg-fondo-bento p-6 [aspect-ratio:1]">
-          <Roast size={96} />
+      <Tile as="div" data-bean-card span="col-span-1 md:col-span-6 xl:col-span-4" tone="burlap" className="grid min-h-[210px] place-items-center">
+        <div className="d3-pop grid h-[62%] max-h-[210px] min-h-[130px] place-items-center rounded-full bg-fondo-bento [aspect-ratio:1]">
+          {/* Se asoma un poco del círculo */}
+          <Scene3D scene={BeanScene} poster={beanPoster} className="relative h-[138%] w-[138%]" />
         </div>
       </Tile>
 
