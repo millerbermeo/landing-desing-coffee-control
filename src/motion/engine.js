@@ -165,13 +165,32 @@ export function riseLines(el, { trigger = el, start = 'top 85%', delay = 0, stag
   })
 }
 
+/**
+ * ScrollTrigger.batch que no se atasca al llegar saltando (ancla, recarga a mitad
+ * de página). Un salto mete en un solo grupo todo lo que quedó atrás: eso va
+ * directo a su estado final (`done`) y solo se anima lo que se ve (`enter`).
+ */
+export function enterBatch(targets, { enter, done, start = 'top 88%' }) {
+  ScrollTrigger.batch(targets, {
+    start,
+    once: true,
+    onEnter: (batch) => {
+      const passed = batch.filter((el) => el.getBoundingClientRect().bottom < 0)
+      const visible = batch.filter((el) => !passed.includes(el))
+      if (passed.length) done(passed)
+      if (visible.length) enter(visible)
+    },
+  })
+}
+
 /** Revelado sencillo al entrar en pantalla, por grupos. */
 export function revealBatch(targets, { y = 36, stagger = 0.08, start = 'top 88%', ...vars } = {}) {
   if (!targets.length) return
   gsap.set(targets, { autoAlpha: 0, y })
-  ScrollTrigger.batch(targets, {
+  const shown = { autoAlpha: 1, y: 0, overwrite: true, ...vars }
+  enterBatch(targets, {
     start,
-    once: true,
-    onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, stagger, duration: 0.7, overwrite: true, ...vars }),
+    done: (batch) => gsap.set(batch, shown),
+    enter: (batch) => gsap.to(batch, { stagger, duration: 0.7, ...shown }),
   })
 }

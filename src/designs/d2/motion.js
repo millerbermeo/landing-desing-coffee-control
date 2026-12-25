@@ -1,4 +1,4 @@
-import { ScrollTrigger, gsap, revealBatch, riseLines } from '../../motion/engine.js'
+import { ScrollTrigger, enterBatch, gsap, revealBatch, riseLines } from '../../motion/engine.js'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Movimiento de "Tueste oscuro": la tipografía es la protagonista. Los titulares
@@ -18,16 +18,16 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
   gsap.from($('[data-head]').firstElementChild, { opacity: 0, y: -24, duration: 0.6, delay: delay + 0.2 })
 
   // ── Titulares: suben al entrar ─────────────────────────────────────────────
-  ScrollTrigger.batch(
+  const lineOf = (masks) => masks.map((m) => m.querySelector('[data-line]'))
+  enterBatch(
     $$('[data-line]').filter((el) => !inHero(el) && el.offsetParent).map((el) => {
       gsap.set(el, { yPercent: 125 })
       return el.closest('.cc-line-mask')
     }),
     {
       start: 'top 90%',
-      once: true,
-      onEnter: (masks) =>
-        gsap.to(masks.map((m) => m.querySelector('[data-line]')), { yPercent: 0, duration: 0.8, ease: 'power4.out', stagger: 0.1 }),
+      done: (masks) => gsap.set(lineOf(masks), { yPercent: 0 }),
+      enter: (masks) => gsap.to(lineOf(masks), { yPercent: 0, duration: 0.8, ease: 'power4.out', stagger: 0.1 }),
     },
   )
   // …y se deslizan hacia lados opuestos mientras cruzan la pantalla

@@ -1,4 +1,4 @@
-import { ScrollTrigger, gsap, riseLines } from '../../motion/engine.js'
+import { ScrollTrigger, enterBatch, gsap, riseLines } from '../../motion/engine.js'
 import { format } from './parts/ui.jsx'
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -97,10 +97,11 @@ export default function setup({ $, $$, mode, delay, hover, on }) {
   const reveals = $$('[data-reveal]')
   if (reveals.length) {
     gsap.set(reveals, { opacity: 0, y: 36 })
-    ScrollTrigger.batch(reveals, {
+    const shown = { opacity: 1, y: 0, overwrite: true, clearProps: 'transform,opacity' }
+    enterBatch(reveals, {
       start: 'top 90%',
-      once: true,
-      onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, stagger: 0.09, overwrite: true, clearProps: 'transform,opacity' }),
+      done: (batch) => gsap.set(batch, shown),
+      enter: (batch) => gsap.to(batch, { stagger: 0.09, ...shown }),
     })
   }
 
@@ -149,16 +150,20 @@ export default function setup({ $, $$, mode, delay, hover, on }) {
       play(steps[i])
     }
     gsap.fromTo($$('[data-lot-fill]'), { scaleY: 0 }, { scaleY: 1, ease: 'none', duration: 1, stagger: 1, scrollTrigger: { trigger: '.d6-lot', start: 'top top', end: 'bottom bottom', scrub: 0.3 } })
+    // El paso sale siempre de la posición real: al llegar saltando, onEnter y
+    // onUpdate se disparan juntos y deben coincidir.
+    const locate = () => {
+      const box = $('.d6-lot').getBoundingClientRect()
+      const progress = -box.top / (box.height - window.innerHeight)
+      show(gsap.utils.clamp(0, steps.length - 1, Math.floor(progress * steps.length)))
+    }
     ScrollTrigger.create({
       trigger: '.d6-lot',
       start: 'top 40%',
       end: 'bottom bottom',
-      onEnter: () => show(0),
-      onUpdate: () => {
-        const box = $('.d6-lot').getBoundingClientRect()
-        const progress = -box.top / (box.height - window.innerHeight)
-        show(gsap.utils.clamp(0, steps.length - 1, Math.floor(progress * steps.length)))
-      },
+      onEnter: locate,
+      onUpdate: locate,
+      onRefresh: (self) => self.progress > 0 && locate(),
     })
   } else {
     steps.forEach((step) => ScrollTrigger.create({ trigger: step.querySelector('.d6-lot-screen'), start: 'top 75%', once: true, onEnter: () => play(step) }))

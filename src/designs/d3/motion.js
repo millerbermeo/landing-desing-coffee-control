@@ -1,4 +1,4 @@
-import { ScrollTrigger, SplitText, gsap } from '../../motion/engine.js'
+import { ScrollTrigger, SplitText, enterBatch, gsap } from '../../motion/engine.js'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Movimiento de "Bento": físico y juguetón. Las piezas caen en su sitio de forma
@@ -14,22 +14,12 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
   const cells = $$('[data-cell]')
   gsap.set(cells, { opacity: 0, y: full ? 90 : 44, scale: 0.9, rotationX: full ? -14 : 0, transformOrigin: '50% 100%' })
   let first = true
-  ScrollTrigger.batch(cells, {
+  const placed = { opacity: 1, y: 0, scale: 1, rotationX: 0, overwrite: true, clearProps: 'transform,opacity' }
+  enterBatch(cells, {
     start: 'top bottom',
-    once: true,
-    onEnter: (batch) => {
-      gsap.to(batch, {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        rotationX: 0,
-        duration: 0.8,
-        ease: 'back.out(1.25)',
-        stagger: 0.07,
-        delay: first ? delay : 0,
-        overwrite: true,
-        clearProps: 'transform,opacity',
-      })
+    done: (batch) => gsap.set(batch, placed),
+    enter: (batch) => {
+      gsap.to(batch, { ...placed, duration: 0.8, ease: 'back.out(1.25)', stagger: 0.07, delay: first ? delay : 0 })
       first = false
     },
   })
