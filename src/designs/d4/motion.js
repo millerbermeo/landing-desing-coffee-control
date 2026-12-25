@@ -1,4 +1,5 @@
 import { ScrollTrigger, gsap, revealBatch } from '../../motion/engine.js'
+import { cargo } from './three/cargo.js'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Movimiento de "Fique": cámara. Cada escena se recorre con el scroll (acercar,
@@ -20,7 +21,7 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
   intro.from($$('[data-leaves]'), { yPercent: -100, rotation: -2, duration: 0.8 }, 0.1)
   const inHero = (el) => el.closest('h1')
   intro.from($$('[data-stamp]').filter(inHero), { scale: 1.7, opacity: 0, transformOrigin: '20% 50%', duration: 0.5, ease: 'power4.in', stagger: 0.16 }, 0.15)
-  intro.from($$('[data-hero-in]'), { opacity: 0, y: 70, duration: 0.7, stagger: 0.08 }, 0.6)
+  intro.from($$('[data-hero-in]'), { opacity: 0, y: 70, duration: 0.7, stagger: 0.08, clearProps: 'all' }, 0.6)
 
   // ── Titulares estampados al llegar ─────────────────────────────────────────
   $$('[data-stamp]')
@@ -75,6 +76,13 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
     on($('[data-phone]'), 'pointerenter', () => shake.play(0))
   }
 
+  // ── Costal de la portada: da una vuelta con el scroll ──────────────────────
+  cargo.turn = 0
+  const sack = $('.d4-hero-sack')
+  if (sack && !full) {
+    gsap.fromTo(cargo, { turn: -0.5 }, { turn: 0.5, ease: 'none', scrollTrigger: { trigger: sack, start: 'top bottom', end: 'bottom top', scrub: true } })
+  }
+
   if (full) scenes()
   if (full && hover) {
     depth()
@@ -107,14 +115,15 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
         tl.to($('[data-hero-title]'), { scale: 2.5, opacity: 0, yPercent: -40, transformOrigin: '30% 60%', duration: 0.55, ease: 'power1.in' }, 0)
         tl.to($('[data-hero-copy]'), { x: -140, y: 200, opacity: 0, duration: 0.4, ease: 'power1.in' }, 0)
         tl.to($('[data-leaves]'), { yPercent: -75, scale: 1.35, duration: 0.7 }, 0)
+        tl.to(cargo, { turn: 1, duration: 1 }, 0)
         tl.to($('[data-hero-back]'), { scale: 1.3, duration: 1 }, 0)
         tl.to(
           $('[data-hero-art]'),
           {
             // del rincón al centro del cuadro
             x: () => -((window.innerWidth - $('[data-hero-art]').offsetWidth) / 2 - 24),
-            y: () => -(stageOf($('#inicio')).offsetHeight - $('[data-hero-art]').offsetHeight) / 2 + 20,
-            scale: 1.22,
+            y: () => (stageOf($('#inicio')).offsetHeight - $('.d4-hero-art').offsetHeight) / 2 - $('.d4-hero-art').offsetTop,
+            scale: () => Math.min(1.22, (stageOf($('#inicio')).offsetHeight - 48) / $('[data-hero-art]').offsetHeight),
             duration: 0.85,
             ease: 'power2.inOut',
           },

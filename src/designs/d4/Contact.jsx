@@ -23,7 +23,7 @@ export default function Contact() {
   return (
     <div className="d4-stage relative z-[1] bg-fique-400">
       <Layer depth={-0.25} className="absolute -inset-[4%]">
-        <div className="d4-burlap h-full w-full" />
+        <div className="d4-burlap d4-burlap-top h-full w-full" />
       </Layer>
       <HangingLeaves />
       <Container className="relative pb-24 pt-[150px] lg:pb-36 lg:pt-[min(12.5vw,18svh)]">

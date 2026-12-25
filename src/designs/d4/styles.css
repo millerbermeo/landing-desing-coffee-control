@@ -63,6 +63,65 @@ html[data-design='4'] {
   background: rgb(var(--fique-400)) url('./fique.jpg') 50% 0 / 1417px 321px repeat;
 }
 
+/* Fique aclarado: la trama no compite con las letras estarcidas */
+.d4 .d4-burlap-top {
+  background-image: linear-gradient(rgb(var(--fondo-fique) / 0.68) 300px, rgb(var(--fondo-fique) / 0) 760px), url('./fique.jpg');
+  background-position: 0 0, 50% 0;
+  background-size: 100% 100%, 1417px 321px;
+}
+
+.d4 .d4-burlap-soft {
+  position: relative;
+}
+
+.d4 .d4-burlap-soft::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(var(--fondo-fique) / 0.74) 45%, rgb(var(--fondo-fique) / 0.3) 85%);
+}
+
+@media (min-width: 1024px) {
+  .d4 .d4-burlap-soft::after {
+    background: linear-gradient(100deg, rgb(var(--fondo-fique) / 0.72) 35%, rgb(var(--fondo-fique) / 0.12) 78%);
+  }
+}
+
+.d4 .d4-title {
+  font-weight: 900;
+  letter-spacing: 0.005em;
+}
+
+/* Costal 3D de la portada, detrás de los equipos */
+.d4 .d4-hero-sack {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  margin-bottom: -30%;
+}
+
+.d4 .d4-hero-sack::before {
+  content: '';
+  position: absolute;
+  inset: 12% 14% 4%;
+  background: radial-gradient(closest-side, rgb(var(--cafe-950) / 0.5), transparent);
+  transform: translate(3%, 4%);
+}
+
+@media (min-width: 1024px) {
+  .d4 .d4-hero-art {
+    width: min(43vw, 52svh);
+  }
+}
+
+/* En pantallas altas y angostas la composición llena el cuadro */
+@media (min-width: 1024px) and (max-aspect-ratio: 4/5) {
+  .d4 .d4-hero-art {
+    width: 80vw;
+    bottom: 17svh;
+  }
+}
+
 .d4 .d4-foliage {
   background: url('./follaje.jpg') 0 0 / auto 100% repeat-x;
 }

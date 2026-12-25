@@ -1,10 +1,15 @@
+import { lazy } from 'react'
 import { ArrowDown, Play } from 'lucide-react'
 import { automate, callUs, contact, features, future, hero, smart } from '../../data/content.js'
 import { bg, img } from '../../data/assets.js'
 import Img from '../../shared/Img.jsx'
+import Scene3D from '../../shared/three/Scene3D.jsx'
 import VideoEmbed from '../../shared/VideoEmbed.jsx'
+import sackPoster from './three/costal.webp'
 import Pricing from './parts/Pricing.jsx'
 import { Button, Container, Foliage, Layer, Stamp, WhatsAppButton, rows } from './parts/ui.jsx'
+
+const SackScene = lazy(() => import('./three/SackScene.jsx'))
 
 // La composición de cada escena es su estado final. motion.js la recorre con el
 // scroll (data-pin) y mueve sus capas con el cursor (data-depth).
@@ -28,7 +33,7 @@ function Hero() {
     <section id="inicio" data-pin="hero" className="d4-scene z-[1]" style={{ '--len': 'calc(var(--stage-h) * 2.35)' }}>
       <div className="d4-stage bg-fique-400">
         <Layer depth={-0.25} className="absolute -inset-[5%]">
-          <div data-hero-back className="d4-burlap h-full w-full" />
+          <div data-hero-back className="d4-burlap d4-burlap-soft h-full w-full" />
         </Layer>
         <HangingLeaves />
         <Container className="relative flex h-full flex-col pb-14 pt-[112px] sm:pt-[124px] lg:pb-6 lg:pt-[min(9.6vw,13svh)] xl:pb-8">
@@ -37,7 +42,7 @@ function Hero() {
               <p data-hero-in className="d4-cap w-max max-w-full bg-cereza-700 px-3 py-1.5 text-[1.125rem] text-pergamino-100 lg:text-[clamp(1rem,1.4vw,1.375rem)]">
                 {hero.eyebrow}
               </p>
-              <Stamp as="h1" lines={rows(hero.title, 2)} className="mt-2 text-[13.8vw] text-cafe-950 sm:text-[13vw] lg:text-[min(8vw,13svh,10rem)]" />
+              <Stamp as="h1" lines={rows(hero.title, 2)} className="d4-title mt-3 text-[12.3vw] text-cafe-950 lg:text-[min(8vw,13svh,10rem)]" />
             </div>
           </Layer>
           <div className="mt-7 grid flex-1 items-end gap-x-10 gap-y-10 lg:mt-0 lg:grid-cols-12">
@@ -57,9 +62,13 @@ function Hero() {
                 </div>
               </div>
             </Layer>
-            <Layer depth={0.95} className="lg:absolute lg:bottom-[2svh] lg:right-6 lg:w-[min(43vw,63svh)]">
-              <div data-hero-art>
-                <Img data-hero-in asset={img.heroDevices} eager className="h-auto w-full" />
+            <Layer depth={0.95} className="d4-hero-art lg:absolute lg:bottom-[2svh] lg:right-6">
+              <div data-hero-art className="relative">
+                {/* Costal estampado: gira con el scroll detrás de los equipos */}
+                <div data-hero-in className="d4-hero-sack">
+                  <Scene3D scene={SackScene} poster={sackPoster} className="relative h-full w-full" />
+                </div>
+                <Img data-hero-in asset={img.heroDevices} eager className="relative h-auto w-full" />
               </div>
             </Layer>
           </div>

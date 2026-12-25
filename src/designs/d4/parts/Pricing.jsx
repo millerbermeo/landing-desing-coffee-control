@@ -10,7 +10,7 @@ const HEAD = ['bg-fique-200 text-cafe-950', 'bg-cereza-700 text-pergamino-100', 
    planes se comparan de lado a lado. En móvil se deslizan. */
 export default function Pricing() {
   return (
-    <section id="precios" className="d4-scene d4-over d4-burlap z-[3] overflow-x-clip pb-16 pt-16 lg:pb-20 lg:pt-16">
+    <section id="precios" className="d4-scene d4-over d4-burlap d4-burlap-top z-[3] overflow-x-clip pb-16 pt-16 lg:pb-20 lg:pt-16">
       <Container>
         <Stamp lines={[pricing.titleTop, pricing.titleBottom]} className="text-[17vw] text-cafe-950 lg:text-center lg:text-[min(8vw,8.5rem)] [&>span:last-child]:text-cereza-700" />
       </Container>
