@@ -13,7 +13,7 @@ Requiere **Node.js 20.19 o superior** (recomendado 22).
 
 ```bash
 pnpm install
-pnpm dev        # abre http://localhost:5173
+pnpm dev        # abre http://localhost:5279
 ```
 
 ```bash
@@ -36,7 +36,7 @@ Abajo a la izquierda hay una píldora compacta con el diseño activo (por ejempl
 
 - También funciona con las teclas **1 – 6**.
 - El diseño elegido se recuerda en el navegador.
-- Para abrir directamente un diseño: `http://localhost:5173/?d=3`
+- Para abrir directamente un diseño: `http://localhost:5279/?d=3`
 - En móvil y tableta, cerrada, es una pestaña fina pegada al borde izquierdo.
 - Se cierra con la flecha, con Escape o pulsando fuera.
 
