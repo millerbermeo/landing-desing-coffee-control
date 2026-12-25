@@ -1,11 +1,16 @@
+import { lazy } from 'react'
 import { ArrowDown, Play } from 'lucide-react'
 import { PageLink } from '../../app/AppContext.jsx'
 import { automate, callUs, contact, features, future, hero, smart } from '../../data/content.js'
 import { bg, img } from '../../data/assets.js'
 import Img from '../../shared/Img.jsx'
+import Scene3D from '../../shared/three/Scene3D.jsx'
 import VideoEmbed from '../../shared/VideoEmbed.jsx'
+import cherryPoster from './three/cereza.webp'
 import Pricing from './parts/Pricing.jsx'
 import { Container, SectionTitle, WhatsAppLink } from './parts/ui.jsx'
+
+const CherryScene = lazy(() => import('./three/CherryScene.jsx'))
 
 // Los movimientos de cada escena están en motion.js; aquí solo hay marcas
 // (data-…) para que los encuentre.
@@ -81,6 +86,12 @@ function Hero() {
             />
           </div>
         </Container>
+        {/* La cereza cuelga de la guirnalda y madura con el scroll */}
+        <div data-cherry className="d1-cherry pointer-events-none absolute z-10">
+          <div data-cherry-in className="h-full">
+            <Scene3D scene={CherryScene} poster={cherryPoster} className="relative h-full w-full" />
+          </div>
+        </div>
       </div>
     </section>
   )

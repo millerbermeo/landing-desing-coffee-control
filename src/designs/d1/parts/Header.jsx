@@ -175,7 +175,7 @@ function MobileMenu({ open, onClose }) {
 }
 
 // Etapas del grano, de la cereza al tueste oscuro: colores de la paleta.
-const RIPENESS = ['text-cereza-600', 'text-hoja-700', 'text-fique-400', 'text-cafe-600', 'text-cafe-950']
+const RIPENESS = ['text-hoja-700', 'text-pergamino-500', 'text-cereza-600', 'text-cafe-600', 'text-cafe-950']
 
 /** Avance de la lectura: un grano que rueda por la línea y cambia de etapa. */
 function Progress() {

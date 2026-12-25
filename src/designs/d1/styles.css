@@ -218,14 +218,39 @@
 }
 
 /* ── Hero ────────────────────────────────────────────────────────────────── */
-.d1[data-motion='full'] .d1-hero {
-  height: 160svh;
+/* La portada fija solo existe en pantallas apaisadas o casi cuadradas. En un
+   monitor vertical el hero toma el alto de su contenido, sin media pantalla vacía.
+   (motion.js usa la misma condición: COVER.) */
+@media (min-aspect-ratio: 4/5) {
+  .d1[data-motion='full'] .d1-hero {
+    height: 160svh;
+  }
+
+  .d1[data-motion='full'] .d1-hero-stage {
+    position: sticky;
+    top: var(--head-h);
+    height: var(--stage-h);
+  }
 }
 
-.d1[data-motion='full'] .d1-hero-stage {
-  position: sticky;
-  top: var(--head-h);
-  height: var(--stage-h);
+.d1 .d1-cherry {
+  top: 128px;
+  right: -40px;
+  width: 154px;
+  height: 154px;
+}
+
+@media (min-width: 1024px) {
+  .d1 .d1-cherry {
+    --lado: clamp(220px, 23vw, 380px);
+    top: 7vw;
+    right: 4vw;
+    width: var(--lado);
+    height: var(--lado);
+    /* Su sitio final: la esquina, encima de la ilustración */
+    transform: translate(2vw, -5vw) scale(0.5);
+    transform-origin: 100% 30%;
+  }
 }
 
 /* ── Rueda de características ─────────────────────────────────────────────── */

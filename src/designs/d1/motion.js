@@ -1,4 +1,5 @@
 import { ScrollTrigger, SplitText, gsap, revealBatch, riseLines } from '../../motion/engine.js'
+import { ripeness } from './three/ripeness.js'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Movimiento de "Cosecha": todo está atado al scroll. Las escenas fijas solo
@@ -6,13 +7,24 @@ import { ScrollTrigger, SplitText, gsap, revealBatch, riseLines } from '../../mo
 // parallax corto. Solo se animan transform y opacity.
 // ─────────────────────────────────────────────────────────────────────────────
 
+// Pantallas donde la portada queda fija (igual que en styles.css)
+const COVER = '(min-aspect-ratio: 4/5)'
+
 export default function setup({ root, $, $$, mode, hover, delay, on }) {
   if (mode === 'off') return undefined
   const full = mode === 'full'
 
+  const cover = gsap.matchMedia()
   progress()
   entrance({ $, $$, delay })
-  if (full && $('[data-hero-art]')) coverScene({ $ })
+  if ($('[data-hero-art]')) {
+    if (full) {
+      cover.add({ fixed: COVER, free: 'not all and (min-aspect-ratio: 4/5)' }, (ctx) => {
+        if (ctx.conditions.fixed) coverScene({ $ })
+        ripen({ trigger: '.d1-hero', start: 'top top+=68', end: ctx.conditions.fixed ? 'bottom bottom' : 'bottom 45%' })
+      })
+    } else ripen({ trigger: $('[data-cherry]'), start: 0, end: 'top 40' })
+  } else ripen({ trigger: root, start: 'top top', end: 'bottom bottom' })
   if (full && $('[data-wheel]')) wheelScene({ $, $$ })
 
   // ── Revelados ──────────────────────────────────────────────────────────────
@@ -120,20 +132,19 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
   })
 
   // ── Pie: el recorrido del café se descubre de izquierda a derecha ──────────
-  const walk = $('[data-walk]')
-  if (walk) {
+  $$('[data-walk]').forEach((walk) => {
+    if (!walk.offsetParent) return
     const st = { trigger: walk, start: 'top 95%', endTrigger: root, end: 'bottom bottom', scrub: 0.4 }
     gsap.from(walk, { xPercent: -100, ease: 'none', scrollTrigger: st })
     gsap.from(walk.querySelector('[data-walk-img]'), { xPercent: 100, ease: 'none', scrollTrigger: st })
-  }
+  })
 
-  return undefined
+  return () => cover.revert()
 
   // ── Funciones ──────────────────────────────────────────────────────────────
 
   function progress() {
     const bean = $('[data-track-bean]')
-    const ripe = $$('[data-ripe]')
     const travel = () => bean.parentElement.offsetWidth - bean.offsetWidth
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
@@ -142,7 +153,16 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
     tl.to($('[data-track-fill]'), { scaleX: 1, duration: 1 }, 0)
     tl.to(bean, { x: travel, duration: 1 }, 0)
     tl.to(bean, { rotation: 1440, duration: 1 }, 0)
-    ripe.slice(1).forEach((stage, i) => tl.to(stage, { opacity: 1, duration: 0.08 }, (i + 1) / ripe.length))
+  }
+
+  // La cereza del hero y el grano de la barra maduran a la vez. En Contacto, que
+  // no tiene cereza, el grano madura a lo largo de la página.
+  function ripen(range) {
+    const stages = $$('[data-ripe]')
+    ripeness.ripe = 0
+    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { ...range, scrub: 0.3, invalidateOnRefresh: true } })
+    tl.to(ripeness, { ripe: 1, duration: 1 }, 0)
+    stages.slice(1).forEach((stage, i) => tl.to(stage, { opacity: 1, duration: 0.1 }, (i + 1) / stages.length))
   }
 }
 
@@ -157,6 +177,8 @@ function entrance({ $, $$, delay }) {
   if (cta) tl.from([...cta.children], { opacity: 0, y: 24, duration: 0.6, stagger: 0.08 }, 0.5)
   const art = $('[data-hero-art-in]')
   if (art) tl.from(art, { opacity: 0, y: 120, duration: 0.8 }, 0.4)
+  const cherry = $('[data-cherry-in]')
+  if (cherry) tl.from(cherry, { opacity: 0, yPercent: -60, duration: 0.9, ease: 'back.out(1.3)' }, 0.5)
 }
 
 // Posición de un nodo dentro del escenario sin contar transformaciones.
@@ -206,6 +228,8 @@ function coverScene({ $ }) {
     0.14, // sale después del titular para no cruzarse con él
   )
   tl.fromTo(body, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 0.6)
+  // La cereza se aparta hacia la esquina cuando llega la ilustración
+  tl.fromTo($('[data-cherry]'), { x: 0, y: () => stage.offsetHeight * 0.13, scale: 1 }, { x: () => window.innerWidth * 0.02, y: () => window.innerWidth * -0.05, scale: 0.5, duration: 0.8 }, 0.1)
   tl.fromTo($('[data-garland]'), { yPercent: 0, scale: 1 }, { yPercent: -34, scale: 1.16 }, 0)
   tl.to({}, { duration: 0.3 }) // un respiro antes de soltar la escena
 }

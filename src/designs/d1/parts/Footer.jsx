@@ -7,6 +7,12 @@ import { WhatsAppIcon } from '../../../shared/icons.jsx'
 import { Container, external } from './ui.jsx'
 import { SocialLinks } from './Header.jsx'
 
+// Dónde se corta la tira de personajes (1140 px) en teléfonos
+const WALK_ROWS = [
+  { from: 0, to: 600 },
+  { from: 600, to: 1140 },
+]
+
 const rowLink = 'flex min-h-[44px] items-center gap-3'
 
 /**
@@ -60,14 +66,30 @@ export default function Footer({ band = true }) {
         </div>
 
         {/* El recorrido del café: se descubre de izquierda a derecha con el scroll
-            (dos capas que se mueven en sentido contrario). En teléfonos se desliza
-            de lado para que los personajes no queden diminutos. */}
-        <div className="-mx-6 mt-12 overflow-x-auto px-6 sm:mx-0 sm:px-0 lg:mt-16">
-          <div className="w-[720px] overflow-clip sm:w-full">
-            <div data-walk className="overflow-clip">
-              <Img data-walk-img asset={img.mascotTimeline} className="h-auto w-full" />
+            (dos capas que se mueven en sentido contrario). En teléfonos se parte en
+            dos renglones para que los personajes no queden diminutos. */}
+        <div className="mt-12 hidden sm:block lg:mt-16">
+          <div data-walk className="overflow-clip">
+            <div data-walk-img>
+              <Img asset={img.mascotTimeline} className="h-auto w-full" />
             </div>
           </div>
+        </div>
+        <div className="mt-12 grid gap-7 sm:hidden">
+          {WALK_ROWS.map(({ from, to }, i) => (
+            <div key={from} className={`overflow-clip ${i ? 'ml-auto' : ''}`} style={{ width: `${((to - from) / 600) * 100}%` }}>
+              <div data-walk className="overflow-clip">
+                <div data-walk-img>
+                  <Img
+                    asset={img.mascotTimeline}
+                    alt={i ? '' : undefined}
+                    className="h-auto max-w-none"
+                    style={{ width: `${(1140 / (to - from)) * 100}%`, marginLeft: `${(-from / (to - from)) * 100}%` }}
+                  />
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
 
         <div className="mt-10 flex flex-col gap-4 border-t border-cafe-200 pt-6 text-[0.9375rem] text-cafe-700 md:flex-row md:items-center md:justify-between lg:mt-14">
