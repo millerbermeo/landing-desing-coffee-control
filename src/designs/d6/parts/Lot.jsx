@@ -1,6 +1,10 @@
+import { lazy } from 'react'
 import { vitrina } from '../../../data/content.js'
+import Scene3D from '../../../shared/three/Scene3D.jsx'
+import scalePoster from '../three/bascula.webp'
 import { Container, Num, Screen, Tick } from './ui.jsx'
 
+const ScaleScene = lazy(() => import('../three/ScaleScene.jsx'))
 const { lot } = vitrina
 
 function Line({ label, children, strong = false }) {
@@ -25,12 +29,10 @@ function Ingreso() {
   const { bags, gross, tare, net } = lot.ingreso
   return (
     <>
-      <div className="grid grid-cols-10 gap-1.5">
-        {Array.from({ length: bags }, (_, i) => (
-          <span key={i} data-cell className="aspect-[0.82] rounded-[6px_6px_10px_10px] bg-fique-400 sm:aspect-[0.7]" />
-        ))}
+      <div data-scale className="d6-scale">
+        <Scene3D scene={ScaleScene} count={bags} poster={scalePoster} margin="600px" className="relative h-full w-full" />
       </div>
-      <div className="mt-6">
+      <div className="mt-4">
         <Line label="Peso bruto">
           <Num value={gross} /> kg
         </Line>

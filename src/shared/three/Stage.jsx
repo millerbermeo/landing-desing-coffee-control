@@ -5,7 +5,8 @@ import { NeutralToneMapping } from 'three'
 import { cssColor } from './tools.js'
 
 // Lienzo común de las escenas: fondo transparente, dpr máximo 2 y render
-// detenido fuera de pantalla. Al desmontarse, fiber libera el contexto WebGL.
+// detenido fuera de pantalla. `still`: la escena ya no se mueve y solo se vuelve a
+// pintar si cambia de tamaño. Al desmontarse, fiber libera el contexto WebGL.
 
 function Ready({ onReady }) {
   const frames = useRef(0)
@@ -16,12 +17,13 @@ function Ready({ onReady }) {
   return null
 }
 
-export default function Stage({ active = true, onReady, camera, children }) {
+export default function Stage({ active = true, still = false, shadows = false, onReady, camera, children }) {
   return (
     <Canvas
       aria-hidden="true"
       dpr={[1, 2]}
-      frameloop={active ? 'always' : 'never'}
+      frameloop={!active ? 'never' : still ? 'demand' : 'always'}
+      shadows={shadows}
       gl={{ alpha: true, antialias: true, powerPreference: 'low-power', toneMapping: NeutralToneMapping }}
       camera={{ fov: 28, position: [0, 0, 6], ...camera }}
       style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}

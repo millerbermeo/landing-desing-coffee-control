@@ -66,8 +66,17 @@ function Week() {
   return (
     <div className="p-4 sm:p-6 lg:px-7">
       <svg aria-hidden="true" className="absolute h-0 w-0">
-        <symbol id="d6-bean" viewBox="0 0 24 18">
+        {/* Volumen: luz arriba a la izquierda, sombra abajo y sombra sobre el de atrás */}
+        <radialGradient id="d6-bean-light" cx="0.34" cy="0.24" r="0.85">
+          <stop offset="0" stopColor="rgb(var(--blanco))" stopOpacity="0.42" />
+          <stop offset="0.42" stopColor="rgb(var(--blanco))" stopOpacity="0" />
+          <stop offset="0.6" stopColor="rgb(var(--cafe-950))" stopOpacity="0" />
+          <stop offset="1" stopColor="rgb(var(--cafe-950))" stopOpacity="0.55" />
+        </radialGradient>
+        <symbol id="d6-bean" viewBox="0 0 24 18" overflow="visible">
+          <ellipse cx="12.8" cy="11" rx="11" ry="8" fill="rgb(var(--cafe-950) / 0.2)" />
           <ellipse cx="12" cy="9" rx="11" ry="8" fill="currentColor" />
+          <ellipse cx="12" cy="9" rx="11" ry="8" fill="url(#d6-bean-light)" />
           <path d="M2 10.5C7 13 9 6.5 13 7.5s5 3 9 .2" fill="none" stroke="var(--crease)" strokeWidth="1.7" strokeLinecap="round" />
         </symbol>
       </svg>
@@ -97,7 +106,7 @@ function Week() {
           >
             <span className="d6-heap">
               {Array.from({ length: Math.round(d.kg / data.beanKg) }, (_, k) => (
-                <span key={k} data-bean className="d6-bean">
+                <span key={k} data-bean data-back={k % 3 === 1 || undefined} className="d6-bean">
                   <svg style={{ transform: `rotate(${((i * 53 + k * 97) % 70) - 35}deg)` }}>
                     <use href="#d6-bean" />
                   </svg>

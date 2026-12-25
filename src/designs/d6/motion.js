@@ -1,5 +1,6 @@
 import { ScrollTrigger, enterBatch, gsap, riseLines } from '../../motion/engine.js'
 import { format } from './parts/ui.jsx'
+import { stack } from './three/stack.js'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Movimiento de "Vitrina": el de un sistema que trabaja. Las cifras cuentan, los
@@ -136,7 +137,7 @@ export default function setup({ $, $$, mode, delay, hover, on }) {
       const targets = inside(step, selector)
       if (targets.length) gsap.fromTo(targets, a, { ...b, overwrite: true })
     }
-    from('[data-cell]', { opacity: 0, y: -26 }, { opacity: 1, y: 0, stagger: 0.03, duration: 0.45 })
+    if (step.querySelector('[data-scale]')) stack.play()
     from('[data-row]', { scaleX: 0 }, { scaleX: 1, stagger: 0.07, duration: 0.8 })
     from('[data-arc]', { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 1.1 })
   }

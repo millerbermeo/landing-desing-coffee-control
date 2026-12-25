@@ -235,6 +235,7 @@ html[data-design='6'] {
 
 /* Los granos se apilan de abajo hacia arriba */
 .d6 .d6-heap {
+  position: relative;
   display: flex;
   height: 168px;
   flex-wrap: wrap-reverse;
@@ -253,6 +254,27 @@ html[data-design='6'] {
   width: 100%;
   height: 100%;
   overflow: visible;
+}
+
+/* Dos planos: uno de cada tres granos queda detrás, más pequeño y en sombra */
+.d6 .d6-bean {
+  position: relative;
+  z-index: 1;
+}
+
+.d6 .d6-bean[data-back] {
+  z-index: 0;
+  filter: brightness(0.8);
+  scale: 0.9;
+}
+
+/* Sombra de cada montón sobre la mesa */
+.d6 .d6-heap::before {
+  content: '';
+  position: absolute;
+  inset: auto 4% -5px;
+  height: 12px;
+  background: radial-gradient(closest-side, rgb(var(--cafe-950) / 0.32), transparent);
 }
 
 .d6 .d6-bean-key {
@@ -491,6 +513,14 @@ html[data-design='6'] {
 }
 
 /* ── El recorrido del lote ───────────────────────────────────────────────── */
+/* Báscula 3D con las tulas del lote */
+.d6 .d6-scale {
+  height: clamp(150px, 23vh, 230px);
+  margin: -8px -8px 0;
+  /* Las tulas entran por arriba sin cortarse en seco */
+  mask-image: linear-gradient(transparent, black 24%);
+}
+
 .d6 .d6-lot-rail {
   display: none;
 }

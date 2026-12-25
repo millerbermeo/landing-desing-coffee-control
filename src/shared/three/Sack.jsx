@@ -6,7 +6,7 @@ const H = 1365
 
 // Tejido de fique: hilos cruzados con tono irregular. Con `relief` sale en grises
 // para el mapa de relieve.
-function weave(ctx, w, h, step, relief) {
+export function weave(ctx, w, h, step, relief) {
   const rnd = random(11)
   ctx.fillStyle = relief ? 'rgb(90 90 90)' : cssRgb('fique-600')
   ctx.fillRect(0, 0, w, h)
