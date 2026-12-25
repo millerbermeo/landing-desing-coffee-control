@@ -1,4 +1,13 @@
 import { ScrollTrigger, SplitText, gsap, revealBatch, riseLines, scrollToTarget } from '../../motion/engine.js'
+import { trip } from './three/trip.js'
+
+const clamp01 = gsap.utils.clamp(0, 1)
+const mix = gsap.utils.interpolate
+// Avance suave entre dos marcas
+const glide = (n, a, b) => {
+  const t = clamp01((n - a) / (b - a))
+  return t * t * (3 - 2 * t)
+}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Movimiento de "Ruta": precisión. Nada se mueve sin razón: el grano marca dónde
@@ -13,13 +22,10 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
 
   // ── Entrada: el grano rueda y deja la línea de puntos ──────────────────────
   riseLines($('[data-hero-title]'), { scroll: false, delay: delay + 0.05 })
-  const route = $('[data-hero-route]')
-  const beanEl = $('[data-hero-bean]')
-  const far = () => route.offsetWidth - beanEl.offsetWidth
+  const start = { t: 0 }
   gsap
     .timeline({ delay })
-    .from(beanEl, { x: () => -far(), duration: 0.8, ease: 'power2.inOut' }, 0.3)
-    .from(beanEl.firstElementChild, { rotation: -720, duration: 0.8, ease: 'power2.inOut' }, 0.3)
+    .to(start, { t: 1, duration: 0.8, ease: 'power2.inOut' }, 0.3)
     .from($('[data-hero-dots]'), { xPercent: -100, duration: 0.8, ease: 'power2.inOut' }, 0.3)
     .from($$('[data-hero-art]'), { opacity: 0, y: 60, scale: 0.94, duration: 0.8 }, 0.35)
     .from($$('[data-hero-fade]'), { opacity: 0, y: 24, stagger: 0.08 }, 0.5)
@@ -94,8 +100,8 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
   if (full) {
     tour()
     drift()
-    routeRail()
   }
+  travel()
   if (full && hover) {
     magnets()
     cursor()
@@ -108,7 +114,6 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
     if (!section) return
     const panels = $$('[data-panel]')
     const stops = $$('[data-stop]')
-    const bean = $('[data-tour-bean]')
     const last = panels.length - 1
     let current = -1
 
@@ -130,9 +135,6 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
         }
         stops[k].dataset.active = k === i
       })
-      const x = () => stops[i].offsetWidth * i
-      gsap.to(bean, { x, duration, ease: 'power3.inOut', overwrite: true })
-      gsap.to(bean.firstElementChild, { rotation: i * 360, duration, ease: 'power3.inOut', overwrite: true })
       current = i
     }
     show(0, true)
@@ -142,7 +144,6 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
       start: 'top top',
       end: 'bottom bottom',
       onUpdate: (self) => show(Math.min(last, Math.floor(self.progress * panels.length))),
-      onRefresh: () => gsap.set(bean, { x: stops[Math.max(0, current)].offsetWidth * Math.max(0, current) }),
     })
     stops.forEach((stop, i) => on(stop, 'click', () => scrollToTarget(st.start + ((st.end - st.start) * (i + 0.5)) / panels.length)))
   }
@@ -157,16 +158,106 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
     )
   }
 
-  // ── La ruta de la derecha ──────────────────────────────────────────────────
-  function routeRail() {
-    const bean = $('[data-route-bean]')
-    if (!bean) return
-    $$('[data-route-stop]').forEach((stop, i) => {
-      const go = () => {
-        gsap.to(bean, { y: i * 44, duration: 0.6, ease: 'power3.inOut', overwrite: true })
-        gsap.to(bean.firstElementChild, { rotation: i * 180, duration: 0.6, ease: 'power3.inOut', overwrite: true })
+  // ── El viaje del grano ─────────────────────────────────────────────────────
+  // Un solo grano: sale por la línea del titular, dobla hacia la ruta lateral,
+  // baja a la línea de las características y vuelve a la ruta hasta el final.
+  // Todo sale de la posición del scroll, así que ir y volver da lo mismo.
+  function travel() {
+    const bean = $('[data-traveler]')
+    const line = $('[data-hero-route]')
+    const nav = $('[data-route]')
+    const margin = $('[data-margin]')
+    const section = full ? $('.d5-tour') : null
+    const at = {}
+
+    const measure = () => {
+      const y0 = window.scrollY
+      const vh = window.innerHeight
+      const hero = line.getBoundingClientRect()
+      at.vh = vh
+      at.hero = { from: hero.left + 18, to: hero.right - 22, y: hero.top + y0 + hero.height / 2, scale: window.innerWidth < 1024 ? 0.58 : 0.72 }
+      const rail = nav?.getBoundingClientRect()
+      const side = margin?.getBoundingClientRect()
+      at.rail = null
+      if (rail?.width) {
+        // La parada cambia cuando la sección cruza el centro de la pantalla
+        const tops = $$('[data-route-stop]').map((s) => $(`#${s.dataset.routeStop}`).getBoundingClientRect().top + y0 - vh / 2)
+        at.rail = { x: rail.left + rail.width / 2, y: rail.top + 22, step: 44, scale: 0.56, tops }
+      } else if (side?.height) {
+        at.rail = { x: side.left + side.width / 2, y: side.top, length: side.height, scale: 0.4 }
       }
-      ScrollTrigger.create({ trigger: `#${stop.dataset.routeStop}`, start: 'top 50%', end: 'bottom 50%', onToggle: (self) => self.isActive && go() })
+      at.tour = null
+      if (section) {
+        const box = section.getBoundingClientRect()
+        const row = $('[data-tour-line]').getBoundingClientRect()
+        const frame = section.firstElementChild.getBoundingClientRect()
+        at.tour = { top: box.top + y0, bottom: box.bottom + y0, x: row.left + 5, y: row.top - frame.top + 22, step: row.width / 6 }
+      }
+      last = ''
+    }
+
+    // Lugar en la ruta lateral: descansa en la parada y rueda al cambiar de sección
+    const onRail = (y) => {
+      const { rail, vh } = at
+      if (rail.length) {
+        const run = clamp01(y / Math.max(1, ScrollTrigger.maxScroll(window))) * rail.length
+        return { y: rail.y + run, turns: run / 46 }
+      }
+      let p = 0
+      for (let i = 1; i < rail.tops.length; i += 1) p += glide(y, rail.tops[i] - vh * 0.22, rail.tops[i] + vh * 0.22)
+      return { y: rail.y + p * rail.step, turns: p }
+    }
+
+    let last = ''
+    const place = () => {
+      const y = window.scrollY
+      const key = `${y}|${start.t}`
+      if (key === last) return
+      last = key
+      const { hero, rail, tour, vh } = at
+      let px = mix(hero.from, hero.to, start.t)
+      let py = hero.y - y
+      let { scale } = hero
+      let turns = start.t * 6
+      let lean = 0
+      if (rail) {
+        // Dobla la esquina: primero de lado, luego hacia abajo
+        const out = y / Math.min(vh * 0.6, hero.y)
+        const stop = onRail(y)
+        px = mix(px, rail.x, glide(out, 0, 0.6))
+        py = mix(py, stop.y, glide(out, 0.15, 1))
+        lean = glide(out, 0.2, 0.9)
+        scale = mix(scale, rail.scale, glide(out, 0, 0.8))
+        turns += stop.turns + glide(out, 0, 1)
+      }
+      if (tour) {
+        const enter = (y - (tour.top - vh)) / vh
+        const leave = (y - (tour.bottom - vh)) / vh
+        const on = Math.min(clamp01((enter - 0.3) / 0.7), 1 - clamp01(leave / 0.7))
+        if (on > 0) {
+          const p = clamp01((y - tour.top) / (tour.bottom - tour.top - vh)) * 6
+          const i = Math.min(5, Math.floor(p))
+          const step = i < 5 ? i + glide(p - i, 0.55, 1) : 5
+          const frame = Math.max(0, tour.top - y) + Math.min(0, tour.bottom - vh - y)
+          px = mix(px, tour.x + step * tour.step, glide(on, 0.3, 1))
+          py = Math.min(vh - 40, mix(py, tour.y + frame, glide(on, 0, 0.55)))
+          lean *= 1 - glide(on, 0.2, 0.6)
+          scale = mix(scale, 0.8, glide(on, 0, 1))
+          turns += step * 2 - glide(enter, 0.3, 1) * 3 + glide(leave, 0, 0.7)
+        } else if (leave >= 0.7) turns += 8
+      }
+      gsap.set(bean, { x: px, y: py, scale, visibility: 'visible' })
+      trip.turns = turns
+      trip.lean = lean
+    }
+
+    measure()
+    ScrollTrigger.addEventListener('refresh', measure)
+    gsap.ticker.add(place)
+    cleanups.push(() => {
+      ScrollTrigger.removeEventListener('refresh', measure)
+      gsap.ticker.remove(place)
+      gsap.set(bean, { clearProps: 'all' })
     })
   }
 

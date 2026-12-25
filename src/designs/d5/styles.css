@@ -75,6 +75,48 @@ html[data-design='5'] {
   background-repeat: repeat-y;
 }
 
+/* Grano que viaja: la caja mide lo mismo siempre y motion.js la mueve y escala */
+.d5 .d5-traveler {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 31;
+  width: 88px;
+  height: 88px;
+  margin: -44px 0 0 -44px;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.d5 .d5-still {
+  visibility: hidden;
+}
+
+.d5[data-motion='off'] .d5-still {
+  visibility: visible;
+}
+
+/* La ruta en pantallas sin paradas laterales: una línea fina en el margen */
+.d5 .d5-margin {
+  position: fixed;
+  right: 10px;
+  top: 92px;
+  bottom: 92px;
+  z-index: 20;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.d5[data-motion='off'] .d5-margin {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .d5 .d5-margin {
+    display: none;
+  }
+}
+
 /* ── Botones ─────────────────────────────────────────────────────────────── */
 .d5 .d5-btn {
   position: relative;
@@ -245,7 +287,7 @@ html[data-design='5'] {
 
 /* ── Fotos que pasan alrededor de un titular quieto ──────────────────────── */
 .d5[data-motion='full'] .d5-drift {
-  height: 215svh;
+  height: 145svh;
 }
 
 .d5[data-motion='full'] .d5-drift-title {

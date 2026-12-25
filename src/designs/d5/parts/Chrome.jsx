@@ -159,7 +159,7 @@ const STOPS = [
   { id: 'llamanos', label: 'Contacto' },
 ]
 
-/** La ruta de la página: un grano sobre siete paradas. */
+/** La ruta de la página: siete paradas por las que pasa el grano. */
 export function Route() {
   return (
     <nav aria-label="Secciones" data-route className="fixed right-4 top-1/2 z-30 hidden -translate-y-1/2 xl:block">
@@ -176,9 +176,6 @@ export function Route() {
           </li>
         ))}
       </ul>
-      <span aria-hidden="true" data-route-bean className="pointer-events-none absolute left-0 top-0 grid h-11 w-11 place-items-center">
-        <Bean size={20} />
-      </span>
     </nav>
   )
 }

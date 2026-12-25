@@ -1,8 +1,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // DISEÑO 5 · RUTA — minimalista premium
-// Blanco, una idea por pantalla. Un grano color cereza es el hilo de todo:
-// rueda bajo el titular, marca la sección, recorre las características y es el
-// cursor.
+// Blanco, una idea por pantalla. Un grano color cereza es el hilo de todo: el
+// mismo grano 3D rueda bajo el titular, recorre las características y baja por
+// la ruta hasta el final.
 //
 //   motion.js          todas las animaciones
 //   Home.jsx           vista Inicio (una función por pantalla)
@@ -10,6 +10,7 @@
 //   parts/Chrome.jsx   cabecera, menú móvil, ruta lateral, cinta de precios, pie
 //   parts/Pricing.jsx  selector de plan
 //   parts/ui.jsx       grano, botones magnéticos, cifras
+//   three/             escena del grano 3D y el estado del viaje
 // ─────────────────────────────────────────────────────────────────────────────
 import '@fontsource-variable/bricolage-grotesque/standard.css'
 import '@fontsource-variable/instrument-sans/standard.css'
@@ -21,7 +22,7 @@ import { WhatsAppIcon } from '../../shared/icons.jsx'
 import Contact from './Contact.jsx'
 import Home from './Home.jsx'
 import { Footer, Header, PriceTape, Route } from './parts/Chrome.jsx'
-import { Bean, external } from './parts/ui.jsx'
+import { Bean, Traveler, external } from './parts/ui.jsx'
 import setup from './motion.js'
 
 const MAIN_ID = 'd5-contenido'
@@ -43,7 +44,13 @@ export default function Design({ page }) {
         {page === 'contacto' ? <Contact /> : <Home />}
       </main>
       <Footer />
-      {page === 'contacto' ? null : <Route />}
+      {page === 'contacto' ? null : (
+        <>
+          <Route />
+          <span aria-hidden="true" data-margin className="d5-dots-y d5-margin" />
+        </>
+      )}
+      <Traveler />
       <a
         href={whatsappFab.href}
         {...external}

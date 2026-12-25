@@ -1,6 +1,6 @@
 import { FileDown, Mail, MapPin, Phone } from 'lucide-react'
 import { contactPage } from '../../data/content.js'
-import { Bean, Button, Container, external } from './parts/ui.jsx'
+import { Bean, Button, Container, StillBean, external } from './parts/ui.jsx'
 
 function Row({ icon: Icon, href, out = false, children }) {
   const Tag = href ? 'a' : 'div'
@@ -23,9 +23,7 @@ export default function Contact() {
       </h1>
       <div aria-hidden="true" data-hero-route className="relative mt-6 overflow-hidden py-3 lg:mt-10">
         <div data-hero-dots className="d5-dots-x w-full" />
-        <span data-hero-bean className="absolute right-0 top-1/2 -mt-[14px]">
-          <Bean size={20} />
-        </span>
+        <StillBean />
       </div>
       <p data-hero-fade className="mt-5 max-w-[34rem] text-[1.375rem] font-medium leading-[1.4] text-cafe-700 lg:text-[1.625rem]">
         {contactPage.subtitle}

@@ -1,5 +1,10 @@
+import { lazy } from 'react'
 import { PageLink } from '../../../app/AppContext.jsx'
 import { WhatsAppIcon } from '../../../shared/icons.jsx'
+import Scene3D from '../../../shared/three/Scene3D.jsx'
+import beanPoster from '../three/grano.webp'
+
+const TripScene = lazy(() => import('../three/TripScene.jsx'))
 
 export const external = { target: '_blank', rel: 'noopener noreferrer' }
 
@@ -11,7 +16,7 @@ export function Container({ as: Tag = 'div', className = '', children, ...rest }
   )
 }
 
-/** El grano: la única figura del diseño. Marca posición, cursor y ruta. */
+/** El grano plano: cursor y señal de los enlaces de Contacto. */
 export function Bean({ size = 22, className = '', ...rest }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 22 30" width={size} height={(size * 30) / 22} className={className} {...rest}>
@@ -19,6 +24,20 @@ export function Bean({ size = 22, className = '', ...rest }) {
       <path d="M12.5 1.6c-5 5 3.6 8.2-1.2 13.4s2.6 8.4-1.6 13.4" fill="none" stroke="rgb(var(--fondo-ruta))" strokeWidth="2" strokeLinecap="round" />
     </svg>
   )
+}
+
+/** El grano 3D de la ruta: hay uno solo y motion.js lo lleva por toda la página. */
+export function Traveler() {
+  return (
+    <div aria-hidden="true" data-traveler className="d5-traveler">
+      <Scene3D scene={TripScene} poster={beanPoster} className="relative h-full w-full" />
+    </div>
+  )
+}
+
+/** Con menos movimiento no hay viaje: el grano queda quieto al final de la línea. */
+export function StillBean() {
+  return <img src={beanPoster} alt="" className="d5-still absolute right-0 top-1/2 h-9 w-9 -translate-y-1/2" />
 }
 
 /** Botón magnético: motion.js mueve el contenedor y, un poco más, el texto. */

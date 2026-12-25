@@ -4,7 +4,7 @@ import { img } from '../../data/assets.js'
 import Img from '../../shared/Img.jsx'
 import VideoEmbed from '../../shared/VideoEmbed.jsx'
 import Pricing from './parts/Pricing.jsx'
-import { Bean, Button, Container, Count } from './parts/ui.jsx'
+import { Button, Container, Count, StillBean } from './parts/ui.jsx'
 
 /* Una línea, dos botones juntos, una imagen. Un grano rueda por debajo del titular. */
 function Hero() {
@@ -16,11 +16,9 @@ function Hero() {
       <h1 data-hero-title className="d5-type mt-4 text-[14.5vw] sm:text-[11vw] lg:whitespace-nowrap lg:text-[min(5.9vw,7.5rem)]">
         {hero.title}
       </h1>
-      <div aria-hidden="true" data-hero-route className="relative mt-7 w-full max-w-[1200px] xl:max-w-[min(1200px,calc(100%-88px))] overflow-hidden py-3 lg:mt-5">
+      <div aria-hidden="true" data-hero-route className="relative mt-7 w-full max-w-[1200px] xl:max-w-[min(1200px,calc(100%-88px))] overflow-hidden py-3 lg:mt-6">
         <div data-hero-dots className="d5-dots-x w-full" />
-        <span data-hero-bean className="absolute right-0 top-1/2 -mt-[14px]">
-          <Bean size={20} />
-        </span>
+        <StillBean />
       </div>
       <div data-hero-fade className="mt-5 flex w-full flex-wrap justify-center gap-3 lg:mt-3">
         <Button page="inicio" section={hero.ctaPrimary.section} wrapClassName="flex-1 sm:flex-none">
@@ -78,7 +76,7 @@ function Tour() {
           </ul>
         </Container>
         <Container className="d5-stops pb-[64px]">
-          <div className="relative">
+          <div data-tour-line className="relative">
             <span aria-hidden="true" className="d5-dots-x absolute left-0 top-[20px] w-[calc(100%*5/6)]" />
             <ol className="relative grid grid-cols-6">
               {features.items.map((item) => (
@@ -92,9 +90,6 @@ function Tour() {
                 </li>
               ))}
             </ol>
-            <span aria-hidden="true" data-tour-bean className="pointer-events-none absolute -left-[8px] top-[4px]">
-              <Bean size={26} />
-            </span>
           </div>
         </Container>
       </div>
@@ -160,10 +155,10 @@ function Film() {
 }
 
 const DRIFT = [
-  { '--y': '12%', '--l': 'max(3.5vw, 50vw - 900px)' },
-  { '--y': '32%', '--r': 'max(6vw, 50vw - 860px)' },
-  { '--y': '53%', '--l': 'max(6vw, 50vw - 860px)' },
-  { '--y': '74%', '--r': 'max(4.5vw, 50vw - 900px)' },
+  { '--y': '8%', '--l': 'max(3.5vw, 50vw - 900px)' },
+  { '--y': '25%', '--r': 'max(6vw, 50vw - 860px)' },
+  { '--y': '50%', '--l': 'max(6vw, 50vw - 860px)' },
+  { '--y': '68%', '--r': 'max(4.5vw, 50vw - 900px)' },
 ]
 
 /* El titular se queda quieto en el centro y las fotos pasan a los lados. La
