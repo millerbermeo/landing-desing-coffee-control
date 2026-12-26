@@ -10,7 +10,9 @@
 //   parts/Minis.jsx    mini ilustraciones de las características
 //   parts/Pricing.jsx  planes y tablero comparador
 //   parts/Footer.jsx   pie de página
-//   parts/ui.jsx       pieza del mosaico, flecha, botón de WhatsApp
+//   parts/ui.jsx       pieza del mosaico, flecha, botones y rótulos
+//   parts/BeanTile.jsx pieza del grano 3D
+//   parts/Schedule.jsx horario de oficina
 // ─────────────────────────────────────────────────────────────────────────────
 import '@fontsource-variable/gabarito/wght.css'
 import '@fontsource-variable/figtree/wght.css'
@@ -32,17 +34,17 @@ const MAIN_ID = 'd3-contenido'
 export default function Design({ page }) {
   const root = useDesignMotion(setup)
   return (
-    <div ref={root} className="d3 relative mx-auto min-h-screen max-w-[1920px] font-figtree xl:flex" style={{ '--burlap': bg(img.burlap) }}>
+    <div ref={root} className="d3 relative mx-auto min-h-screen max-w-[120rem] font-figtree xl:flex" style={{ '--burlap': bg(img.burlap) }}>
       <button
         type="button"
         onClick={() => document.getElementById(MAIN_ID)?.focus()}
-        className="fixed left-3 top-3 z-[90] min-h-[48px] -translate-y-[200%] rounded-[18px] bg-cafe-900 px-5 font-bold text-cafe-50 focus:translate-y-0"
+        className="fixed left-3 top-3 z-[90] min-h-[3rem] -translate-y-[200%] rounded-[1.125rem] bg-cafe-900 px-5 font-bold text-cafe-50 focus:translate-y-0"
       >
         Saltar al contenido
       </button>
-      <Rail />
+      <Rail page={page} />
       <TopBar />
-      <div className="min-w-0 flex-1 overflow-x-clip p-3">
+      <div className="min-w-0 flex-1 overflow-x-clip p-[var(--gap)]">
         <PriceStrip />
         <main id={MAIN_ID} tabIndex={-1} className="outline-none">
           {page === 'contacto' ? <Contact /> : <Home />}
@@ -53,7 +55,7 @@ export default function Design({ page }) {
         href={whatsappFab.href}
         {...external}
         aria-label={whatsappFab.label}
-        className="cc-fab d3-btn !fixed bottom-3 right-3 z-40 !min-h-[48px] w-12 lg:bottom-4 lg:right-4 lg:h-14 lg:w-14 !rounded-[20px] d3-btn-wa !p-0 shadow-[0_12px_26px_-10px_rgb(var(--cafe-950)/0.8)]"
+        className="cc-fab d3-btn !fixed bottom-3 right-3 z-40 !min-h-[3rem] w-12 lg:bottom-4 lg:right-4 lg:h-14 lg:w-14 !rounded-[1.25rem] d3-btn-wa !p-0 shadow-[0_0.75rem_1.625rem_-0.625rem_rgb(var(--cafe-950)/0.8)]"
       >
         <WhatsAppIcon aria-hidden="true" className="h-7 w-7" />
       </a>

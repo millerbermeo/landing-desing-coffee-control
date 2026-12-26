@@ -7,6 +7,7 @@ import Img from '../../../shared/Img.jsx'
 import Marquee from '../../../shared/Marquee.jsx'
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from '../../../shared/icons.jsx'
 import { useEscape, useLockBodyScroll } from '../../../shared/motion.jsx'
+import { Chapters } from './Reel.jsx'
 import { external } from './ui.jsx'
 
 export const SOCIALS = [
@@ -40,7 +41,7 @@ export function Socials({ className = '' }) {
             aria-label={label}
             className="grid h-11 w-11 place-items-center transition-transform duration-300 hover:-translate-y-1 hover:text-pergamino-200 active:scale-90"
           >
-            <Icon aria-hidden="true" className="h-[18px] w-[18px]" />
+            <Icon aria-hidden="true" className="h-[1.125rem] w-[1.125rem]" />
           </a>
         </li>
       ))}
@@ -63,7 +64,7 @@ function MobileMenu({ open, onClose }) {
       ref={panel}
       inert={!open}
       data-lenis-prevent
-      className={`fixed inset-x-0 bottom-0 top-[64px] z-[45] overflow-y-auto bg-cafe-950 text-pergamino-100 transition duration-500 [transition-timing-function:var(--out)] lg:hidden ${
+      className={`fixed inset-x-0 bottom-0 top-[4rem] z-[45] overflow-y-auto bg-cafe-950 text-pergamino-100 transition duration-500 [transition-timing-function:var(--out)] lg:hidden ${
         open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-8 opacity-0'
       }`}
     >
@@ -75,7 +76,7 @@ function MobileMenu({ open, onClose }) {
               className={`transition duration-500 [transition-timing-function:var(--out)] ${open ? 'translate-x-0 opacity-100' : '-translate-x-16 opacity-0'}`}
               style={{ transitionDelay: open ? `${100 + i * 60}ms` : '0ms' }}
             >
-              <NavItem item={item} onNavigate={onClose} className="d4-type flex min-h-[72px] items-center text-[3.75rem] aria-[current=page]:text-pergamino-200" />
+              <NavItem item={item} onNavigate={onClose} className="d4-type flex min-h-[4.5rem] items-center text-[3.75rem] aria-[current=page]:text-pergamino-200" />
             </li>
           ))}
         </ul>
@@ -83,7 +84,7 @@ function MobileMenu({ open, onClose }) {
           href={links.login}
           {...external}
           onClick={onClose}
-          className="d4-cap mt-5 flex min-h-[60px] items-center justify-center gap-3 bg-pergamino-200 text-[1.125rem] text-cafe-950"
+          className="d4-cap mt-5 flex min-h-[3.75rem] items-center justify-center gap-3 bg-pergamino-200 text-[1.125rem] text-cafe-950"
         >
           <Img asset={img.mascotFace} alt="" className="h-9 w-auto" />
           {loginLabel}
@@ -91,19 +92,19 @@ function MobileMenu({ open, onClose }) {
       </nav>
       <ul className="px-5 pb-28 pt-7 font-semibold">
         <li>
-          <a href={links.whatsapp} {...external} className="flex min-h-[44px] items-center gap-3">
-            <WhatsAppIcon aria-hidden="true" className="h-[18px] w-[18px] text-hoja-500" />
+          <a href={links.whatsapp} {...external} className="flex min-h-[2.75rem] items-center gap-3">
+            <WhatsAppIcon aria-hidden="true" className="h-[1.125rem] w-[1.125rem] text-hoja-500" />
             {topbar.supportLabel}
           </a>
         </li>
         <li>
-          <a href={contact.emailHref} className="flex min-h-[44px] items-center gap-3">
-            <Mail aria-hidden="true" size={18} className="text-pergamino-200" />
+          <a href={contact.emailHref} className="flex min-h-[2.75rem] items-center gap-3">
+            <Mail aria-hidden="true" size="1.125rem" className="text-pergamino-200" />
             {topbar.email}
           </a>
         </li>
-        <li className="flex min-h-[44px] items-center gap-3">
-          <Clock aria-hidden="true" size={18} className="text-pergamino-200" />
+        <li className="flex min-h-[2.75rem] items-center gap-3">
+          <Clock aria-hidden="true" size="1.125rem" className="text-pergamino-200" />
           {topbar.hours}
         </li>
         <li className="-ml-3 mt-2">
@@ -133,7 +134,7 @@ export function TopBar() {
 
   return (
     <>
-      <header data-bar="top" className="sticky top-0 z-50 h-[64px] bg-cafe-950 text-pergamino-100">
+      <header data-bar="top" className="sticky top-0 z-50 h-[4rem] bg-cafe-950 text-pergamino-100">
         <div className="flex h-full items-center justify-between px-5 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-4">
           <nav aria-label="Principal" className="hidden h-full lg:block">
             <ul className="flex h-full">
@@ -149,7 +150,7 @@ export function TopBar() {
             aria-label="Coffee Control, ir al inicio"
             className="transition-transform duration-300 hover:scale-105 active:scale-95"
           >
-            <Img asset={img.logo} eager className="h-[48px] w-auto" />
+            <Img asset={img.logo} eager className="h-[3rem] w-auto" />
           </PageLink>
           <div className="hidden h-full items-center justify-end lg:flex">
             <Socials className="mr-2 !hidden xl:!flex" />
@@ -166,7 +167,7 @@ export function TopBar() {
             onClick={() => (open ? close() : setOpen(true))}
             className="d4-cap flex h-11 items-center gap-2.5 bg-pergamino-200 px-4 text-[1rem] text-cafe-950 active:scale-95 lg:hidden"
           >
-            {open ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
+            {open ? <X aria-hidden="true" size="1.25rem" /> : <Menu aria-hidden="true" size="1.25rem" />}
             {open ? 'Cerrar' : 'Menú'}
           </button>
         </div>
@@ -177,17 +178,18 @@ export function TopBar() {
 }
 
 /** Barra inferior: completa el formato de cine y deja sitio al selector. */
-export function BottomBar() {
+export function BottomBar({ page }) {
   return (
-    <div data-bar="bottom" className="pointer-events-none fixed inset-x-0 bottom-0 z-40 hidden h-[80px] bg-cafe-950 text-cafe-100 lg:block">
-      <ul className="pointer-events-auto absolute inset-y-0 right-[104px] flex items-center gap-8 text-[0.9375rem] font-medium">
-        <li className="hidden items-center gap-2.5 xl:flex">
-          <Clock aria-hidden="true" size={16} className="text-pergamino-200" />
+    <div data-bar="bottom" className="pointer-events-none fixed inset-x-0 bottom-0 z-40 hidden h-[4.25rem] bg-cafe-950 text-cafe-100 lg:block">
+      {page === 'inicio' ? <Chapters /> : null}
+      <ul className="pointer-events-auto absolute inset-y-0 right-[6.5rem] flex items-center gap-8 text-[0.9375rem] font-medium">
+        <li className="hidden items-center gap-2.5 min-[1340px]:flex">
+          <Clock aria-hidden="true" size="1rem" className="text-pergamino-200" />
           {topbar.hours}
         </li>
         <li>
           <a href={contact.emailHref} className="flex h-11 items-center gap-2.5">
-            <Mail aria-hidden="true" size={16} className="text-pergamino-200" />
+            <Mail aria-hidden="true" size="1rem" className="text-pergamino-200" />
             <span className="d4-ul">{topbar.email}</span>
           </a>
         </li>
@@ -198,7 +200,7 @@ export function BottomBar() {
           </a>
         </li>
       </ul>
-      <span aria-hidden="true" data-reel className="absolute inset-x-0 top-0 block h-[4px] origin-left bg-pergamino-200" style={{ transform: 'scaleX(0)' }} />
+      <span aria-hidden="true" data-reel className="absolute inset-x-0 top-0 block h-[0.25rem] origin-left bg-pergamino-200" style={{ transform: 'scaleX(0)' }} />
     </div>
   )
 }

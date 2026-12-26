@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import { Check } from 'lucide-react'
 import { vitrina, whatsappWith } from '../../../data/content.js'
 import { WhatsAppIcon } from '../../../shared/icons.jsx'
 
@@ -34,6 +35,7 @@ export default function CallMe() {
           <label htmlFor={`${id}-tel`} className="sr-only">
             {callMe.field}
           </label>
+          <div className="relative min-w-0 sm:flex-1">
           <input
             id={`${id}-tel`}
             type="tel"
@@ -47,10 +49,16 @@ export default function CallMe() {
             }}
             aria-invalid={error}
             aria-describedby={`${id}-msg`}
-            className="h-[54px] w-full min-w-0 rounded-[14px] border-0 bg-superficie-clara px-5 text-[1.0625rem] text-cafe-950 placeholder:text-cafe-600 sm:flex-1"
+            className="h-[3.375rem] w-full min-w-0 rounded-[0.875rem] border-0 bg-superficie-clara pl-5 pr-12 text-[1.0625rem] text-cafe-950 placeholder:text-cafe-600"
           />
-          <button type="submit" className="d6-btn d6-btn-wa !min-h-[54px]">
-            <WhatsAppIcon aria-hidden="true" className="h-[18px] w-[18px]" />
+            {clean(phone).length === 10 ? (
+              <span aria-hidden="true" className="d6-ok">
+                <Check size="0.875rem" strokeWidth={3.4} />
+              </span>
+            ) : null}
+          </div>
+          <button type="submit" className="d6-btn d6-btn-wa !min-h-[3.375rem]">
+            <WhatsAppIcon aria-hidden="true" className="h-[1.125rem] w-[1.125rem]" />
             <span>{callMe.cta}</span>
           </button>
         </div>

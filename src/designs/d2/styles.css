@@ -19,8 +19,8 @@
 }
 
 .d2 :focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
+  outline: 0.125rem solid currentColor;
+  outline-offset: 0.25rem;
 }
 
 .d2 .d2-type {
@@ -72,9 +72,9 @@
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  min-height: 56px;
+  min-height: 3.5rem;
   padding: 0 1.75rem;
-  border-radius: 6px;
+  border-radius: 0.375rem;
   font-weight: 700;
   font-size: 1rem;
   white-space: nowrap;
@@ -108,7 +108,7 @@
 
 @media (hover: hover) {
   .d2 .d2-btn-sun:hover svg {
-    transform: translateY(4px);
+    transform: translateY(0.25rem);
   }
 
   .d2 .d2-btn-wa:hover {
@@ -120,21 +120,164 @@
   }
 }
 
-/* ── Portada: el grano 3D queda detrás del título ────────────────────────── */
+/* ── Tonos de tueste: capas de café derivadas de la paleta ───────────────── */
+.d2 {
+  --brasa: color-mix(in srgb, rgb(var(--cafe-900)) 52%, rgb(var(--fondo-tueste)));
+  --caoba: color-mix(in srgb, rgb(var(--cereza-800)) 30%, rgb(var(--cafe-950)));
+  /* Grano de papel, teñido con el crema de la marca */
+  --trama: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .9 0 0 0 0 .84 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: var(--trama);
+}
+
+.d2 .d2-s-brasa {
+  background:
+    var(--trama),
+    radial-gradient(70rem 44rem at 88% 0%, color-mix(in srgb, rgb(var(--cafe-600)) 38%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--brasa), color-mix(in srgb, var(--brasa) 40%, rgb(var(--fondo-tueste))));
+}
+
+.d2 .d2-s-caoba {
+  background:
+    var(--trama),
+    radial-gradient(60rem 40rem at 8% 12%, color-mix(in srgb, rgb(var(--cereza-700)) 40%, transparent), transparent 70%),
+    radial-gradient(50rem 36rem at 96% 92%, color-mix(in srgb, rgb(var(--cafe-600)) 36%, transparent), transparent 70%),
+    var(--caoba);
+}
+
+/* El pliego de precios: papel crema que entra sobre la noche */
+.d2 .d2-papel {
+  background: linear-gradient(180deg, rgb(var(--cafe-50)) 55%, rgb(var(--cafe-100)));
+  border-radius: 1.75rem;
+}
+
+.d2 .d2-fique {
+  background-size: 38.75rem auto;
+}
+
+/* Placa de miel para las ilustraciones */
+.d2 .d2-placa {
+  background: radial-gradient(120% 90% at 50% 10%, rgb(var(--pergamino-50)), rgb(var(--pergamino-200)));
+}
+
+/* Raya fina del color del texto, sirva en claro o en oscuro */
+.d2 .d2-renglon {
+  border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.d2 .d2-velo {
+  background: linear-gradient(0deg, color-mix(in srgb, rgb(var(--cafe-950)) 70%, transparent), color-mix(in srgb, rgb(var(--cafe-700)) 22%, transparent));
+}
+
+.d2 .d2-play {
+  display: grid;
+  place-items: center;
+  width: clamp(4.5rem, 9vw, 8rem);
+  aspect-ratio: 1;
+  border-radius: 62.4375rem;
+  background: rgb(var(--pergamino-200));
+  color: rgb(var(--cafe-950));
+  box-shadow: 0 0 0 0.75rem rgb(var(--pergamino-200) / 0.18);
+  transition: transform 0.5s var(--out), box-shadow 0.5s var(--out);
+}
+
+@media (hover: hover) {
+  .d2 .group:hover .d2-play {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 1.625rem rgb(var(--pergamino-200) / 0.14);
+  }
+}
+
+/* ── Portada: el grano 3D con su halo de brasa ───────────────────────────── */
+.d2 .d2-hero {
+  isolation: isolate;
+}
+
 .d2 .d2-roast {
-  --lado: 112vw;
-  top: 1.5rem;
-  right: -34vw;
-  width: var(--lado);
-  height: var(--lado);
+  position: relative;
+  width: 100%;
+  height: min(74vw, 44svh);
+  max-height: 35rem;
+  margin-bottom: -4vw;
+  pointer-events: none;
+}
+
+.d2 .d2-roast::before {
+  content: '';
+  position: absolute;
+  inset: -12% 0;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, rgb(var(--cereza-600)) 50%, transparent),
+    color-mix(in srgb, rgb(var(--cafe-600)) 30%, transparent) 55%,
+    transparent
+  );
+}
+
+.d2 .d2-roast-contacto {
+  height: 58vw;
+  max-height: 27.5rem;
+}
+
+.d2 .d2-sombra {
+  text-shadow: 0 0.125rem 1.75rem rgb(var(--fondo-tueste) / 0.65);
 }
 
 @media (min-width: 1024px) {
   .d2 .d2-roast {
-    --lado: min(94svh, 62vw);
-    top: -4svh;
-    right: max(-3vw, calc(50vw - 860px));
+    --lado: min(92svh, 58vw);
+    position: absolute;
+    top: -5svh;
+    right: max(-2vw, calc(50vw - 53.75rem));
+    width: var(--lado);
+    height: var(--lado);
+    max-height: none;
+    margin: 0;
   }
+
+  .d2 .d2-roast-contacto {
+    --lado: min(66svh, 40vw);
+    top: -2svh;
+  }
+}
+
+/* ── Cintas cruzadas ─────────────────────────────────────────────────────── */
+.d2 .d2-cinta {
+  width: 110%;
+  margin-left: -5%;
+  overflow: clip;
+}
+
+.d2 .d2-cinta-miel {
+  position: relative;
+  z-index: 1;
+  background: rgb(var(--pergamino-200));
+  color: rgb(var(--cafe-950));
+  transform: rotate(-2.2deg);
+}
+
+.d2 .d2-cinta-noche {
+  margin-top: -1.2vw;
+  background: var(--caoba);
+  border-block: 1px solid rgb(var(--cafe-700));
+  transform: rotate(1.4deg);
+}
+
+/* ── Barra de tueste ─────────────────────────────────────────────────────── */
+.d2 .d2-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 0.1875rem;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, rgb(var(--pergamino-200)), rgb(var(--cafe-400)), rgb(var(--cereza-400)));
+}
+
+/* ── Botones magnéticos: la posición la lleva el guion, sin transición ───── */
+.d2 .d2-btn[data-iman] {
+  transition-property: background-color;
 }
 
 /* ── Cabecera: se retira al bajar y vuelve al subir ──────────────────────── */
@@ -190,40 +333,181 @@
   transition-delay: calc(0.28s + var(--i) * 0.06s);
 }
 
-/* ── Índice de características ───────────────────────────────────────────── */
-.d2 .d2-row-title,
-.d2 .d2-row-body,
-.d2 .d2-row {
-  transition: transform 0.6s var(--out), opacity 0.4s ease;
+.d2 .d2-menu-list a {
+  transition: opacity 0.35s ease;
 }
 
-.d2 .d2-peek {
-  display: none;
-  visibility: hidden; /* la muestra motion.js cuando el cursor entra al índice */
-}
-
-@media (hover: hover) and (min-width: 1024px) {
-  .d2 .d2-peek {
-    display: block;
+@media (hover: hover) {
+  .d2 .d2-menu-list:hover a {
+    opacity: 0.55;
   }
 
-  .d2 .d2-index:hover .d2-row {
-    opacity: 0.6;
-  }
-
-  .d2 .d2-index .d2-row:hover {
+  .d2 .d2-menu-list a:hover {
     opacity: 1;
   }
+}
 
-  .d2 .d2-row:hover .d2-row-title {
-    transform: translateX(3vw);
+/* ── Índice de características ───────────────────────────────────────────── */
+.d2 .d2-row-title,
+.d2 .d2-row-num {
+  color: rgb(var(--cafe-50));
+  transition: color 0.4s ease, transform 0.6s var(--out);
+}
+
+.d2 .d2-visor {
+  position: sticky;
+  top: 6.5rem;
+  height: min(72svh, 38.75rem);
+}
+
+.d2 .d2-foto {
+  padding-bottom: 5rem;
+  opacity: 0;
+  transform: translateY(8%) scale(0.94);
+  transition: opacity 0.45s ease, transform 0.7s var(--out);
+}
+
+.d2 .d2-foto[data-on='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (min-width: 1024px) {
+  .d2 .d2-row-title,
+  .d2 .d2-row-num {
+    color: rgb(var(--cafe-400));
   }
+
+  .d2 .d2-row[data-on='true'] .d2-row-title,
+  .d2 .d2-row[data-on='true'] .d2-row-num {
+    color: rgb(var(--pergamino-200));
+  }
+
+  .d2 .d2-row[data-on='true'] .d2-row-title {
+    transform: translateX(0.875rem);
+  }
+}
+
+/* ── Galería ─────────────────────────────────────────────────────────────── */
+.d2 .d2-pista {
+  display: grid;
+  gap: 3.5rem 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .d2 .d2-pista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.d2 .d2-pista-barra {
+  display: none;
+}
+
+.d2[data-motion='full'] .d2-galeria-marco {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100vh;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 5.25rem 2rem;
+}
+
+.d2[data-motion='full'] .d2-pista {
+  display: flex;
+  width: max-content;
+}
+
+.d2[data-motion='full'] .d2-lamina {
+  width: min(44vw, calc((100svh - 26.875rem) * 1.736), 43.75rem);
+}
+
+.d2[data-motion='full'] .d2-pista-barra {
+  display: block;
+  height: 0.125rem;
+  background: rgb(var(--cafe-700));
+}
+
+.d2 .d2-pista-barra > span {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: rgb(var(--pergamino-200));
+}
+
+.d2 .d2-lamina img {
+  transition: transform 0.8s var(--out);
+}
+
+@media (hover: hover) {
+  .d2 .d2-lamina:hover img {
+    transform: scale(1.06);
+  }
+}
+
+/* ── Contacto ────────────────────────────────────────────────────────────── */
+.d2 .d2-punto {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 62.4375rem;
+  background: rgb(var(--cafe-400));
+}
+
+.d2 .d2-punto[data-on='true'] {
+  background: rgb(var(--hoja-400));
+  box-shadow: 0 0 0 0.3125rem rgb(var(--hoja-400) / 0.25);
+}
+
+.d2 .d2-fila {
+  transition: padding 0.45s var(--out);
+}
+
+.d2 .d2-flecha {
+  transition: transform 0.45s var(--out);
+}
+
+@media (hover: hover) {
+  .d2 .d2-fila:hover {
+    padding-left: 0.75rem;
+  }
+
+  .d2 .d2-fila:hover .d2-flecha {
+    transform: rotate(45deg);
+  }
+}
+
+/* ── Interruptor de la tabla ─────────────────────────────────────────────── */
+.d2 .d2-switch-track {
+  display: flex;
+  width: 2.875rem;
+  height: 1.625rem;
+  flex-shrink: 0;
+  padding: 0.1875rem;
+  border-radius: 62.4375rem;
+  background: rgb(var(--cafe-600));
+  transition: background-color 0.3s ease;
+}
+
+.d2 .d2-switch-track i {
+  width: 1.25rem;
+  border-radius: 62.4375rem;
+  background: rgb(var(--cafe-50));
+  transition: transform 0.35s var(--out);
+}
+
+.d2 .d2-switch[aria-pressed='true'] .d2-switch-track {
+  background: rgb(var(--cafe-950));
+}
+
+.d2 .d2-switch[aria-pressed='true'] i {
+  transform: translateX(1.25rem);
 }
 
 /* ── Marquee con contorno ────────────────────────────────────────────────── */
 .d2 .d2-outline {
   color: transparent;
-  -webkit-text-stroke: 1.5px rgb(var(--cafe-400));
+  -webkit-text-stroke: 0.09375rem rgb(var(--cafe-400));
 }
 
 /* ── Tabla de precios ────────────────────────────────────────────────────── */
@@ -239,7 +523,7 @@
 /* El encabezado se queda arriba; baja lo justo cuando vuelve la cabecera */
 .d2 .d2-table-head > * {
   position: sticky;
-  top: 84px;
+  top: 5.25rem;
   z-index: 2;
   background: rgb(var(--cafe-50));
   box-shadow: inset 0 -1px rgb(var(--cafe-950));
@@ -249,17 +533,17 @@
   top: 0;
 }
 
-/* Premium, resaltado con un fondo de miel muy suave */
+/* Premium: columna de café oscuro, como una portadilla */
 .d2 .d2-table tr > :last-child {
-  background: color-mix(in srgb, rgb(var(--pergamino-200)) 34%, rgb(var(--cafe-50)));
+  background: rgb(var(--cafe-950));
 }
 
 .d2 .d2-table-head > :last-child {
-  border-radius: 8px 8px 0 0;
+  border-radius: 0.875rem 0.875rem 0 0;
 }
 
 .d2 .d2-table tbody tr:last-child > :last-child {
-  border-radius: 0 0 8px 8px;
+  border-radius: 0 0 0.875rem 0.875rem;
 }
 
 .d2 .d2-table tbody th > span {
@@ -272,8 +556,12 @@
     background: rgb(var(--pergamino-200));
   }
 
+  .d2 .d2-table tbody tr:hover > :last-child {
+    background: rgb(var(--cafe-800));
+  }
+
   .d2 .d2-table tbody tr:hover th > span {
-    transform: translateX(16px);
+    transform: translateX(1rem);
   }
 }
 
@@ -298,8 +586,8 @@
 .d2 .d2-ul::after {
   content: '';
   position: absolute;
-  inset: auto 0 -3px;
-  height: 1.5px;
+  inset: auto 0 -0.1875rem;
+  height: 0.09375rem;
   background: currentColor;
   transform-origin: left;
   transition: transform 0.5s var(--out);
@@ -337,5 +625,15 @@
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
     animation: none !important;
+  }
+}
+
+/* ── Pantallas grandes ────────────────────────────────────────────────────────
+   Por encima de 1920 px el diseño entero crece en proporción en lugar de quedar
+   pequeño entre márgenes: por eso las medidas de este diseño van en rem. El
+   tope por alto evita que una pantalla ancha y baja se quede sin sitio. */
+@media (min-width: 1921px) {
+  html:has(.d2) {
+    font-size: clamp(16px, min(0.8333vw, 1.8vh), 32px);
   }
 }

@@ -6,11 +6,11 @@
    ───────────────────────────────────────────────────────────────────────────── */
 
 html[data-design='4'] {
-  --cc-scroll-offset: 64px;
+  --cc-scroll-offset: 4rem;
 }
 
 .d4 {
-  --top: 64px;
+  --top: 4rem;
   --bottom: 0px;
   --stage-h: calc(100svh - var(--top) - var(--bottom));
   --out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -21,7 +21,7 @@ html[data-design='4'] {
 
 @media (min-width: 1024px) {
   .d4 {
-    --bottom: 80px;
+    --bottom: 4.25rem;
   }
 }
 
@@ -31,8 +31,8 @@ html[data-design='4'] {
 }
 
 .d4 :focus-visible {
-  outline: 3px solid rgb(var(--pergamino-200));
-  outline-offset: 3px;
+  outline: 0.1875rem solid rgb(var(--pergamino-200));
+  outline-offset: 0.1875rem;
 }
 
 .d4 .d4-type {
@@ -60,14 +60,14 @@ html[data-design='4'] {
 
 /* Tela de fique sin costuras: sus bordes encajan al repetirse */
 .d4 .d4-burlap {
-  background: rgb(var(--fique-400)) url('./fique.jpg') 50% 0 / 1417px 321px repeat;
+  background: rgb(var(--fique-400)) url('./fique.jpg') 50% 0 / 88.5625rem 20.0625rem repeat;
 }
 
 /* Fique aclarado: la trama no compite con las letras estarcidas */
 .d4 .d4-burlap-top {
-  background-image: linear-gradient(rgb(var(--fondo-fique) / 0.68) 300px, rgb(var(--fondo-fique) / 0) 760px), url('./fique.jpg');
+  background-image: linear-gradient(rgb(var(--fondo-fique) / 0.68) 18.75rem, rgb(var(--fondo-fique) / 0) 47.5rem), url('./fique.jpg');
   background-position: 0 0, 50% 0;
-  background-size: 100% 100%, 1417px 321px;
+  background-size: 100% 100%, 88.5625rem 20.0625rem;
 }
 
 .d4 .d4-burlap-soft {
@@ -92,6 +92,14 @@ html[data-design='4'] {
   letter-spacing: 0.005em;
 }
 
+/* Halo claro bajo el estarcido oscuro: despega las letras de la trama */
+.d4 .d4-title,
+.d4 .d4-burlap-top .d4-type {
+  text-shadow:
+    0 0.125rem 0 rgb(var(--fondo-fique) / 0.9),
+    0 0 1.75rem rgb(var(--fondo-fique) / 0.85);
+}
+
 /* Costal 3D de la portada, detrás de los equipos */
 .d4 .d4-hero-sack {
   position: relative;
@@ -106,6 +114,14 @@ html[data-design='4'] {
   inset: 12% 14% 4%;
   background: radial-gradient(closest-side, rgb(var(--cafe-950) / 0.5), transparent);
   transform: translate(3%, 4%);
+}
+
+/* En tableta el costal y los equipos no ocupan toda la pantalla */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .d4 .d4-hero-art {
+    width: min(100%, 34rem);
+    margin-inline: auto;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -161,7 +177,7 @@ html[data-design='4'] {
 }
 
 .d4 .d4-3d {
-  perspective: 1100px;
+  perspective: 68.75rem;
 }
 
 /* ── Etiqueta cosida ─────────────────────────────────────────────────────── */
@@ -174,8 +190,8 @@ html[data-design='4'] {
 .d4 .d4-label::before {
   content: '';
   position: absolute;
-  inset: 8px;
-  border: 2px dashed rgb(var(--fique-500));
+  inset: 0.5rem;
+  border: 0.125rem dashed rgb(var(--fique-500));
   pointer-events: none;
 }
 
@@ -208,7 +224,7 @@ html[data-design='4'] {
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  min-height: 56px;
+  min-height: 3.5rem;
   padding: 0 1.75rem;
   font-weight: 800;
   font-size: 1.0625rem;
@@ -250,7 +266,7 @@ html[data-design='4'] {
 .d4 .d4-btn::before {
   z-index: -2;
   background: rgb(var(--cafe-950));
-  transform: translate(7px, 7px);
+  transform: translate(0.4375rem, 0.4375rem);
   transition: transform 0.25s var(--out);
 }
 
@@ -271,7 +287,7 @@ html[data-design='4'] {
 
 @media (hover: hover) {
   .d4 .d4-btn:hover {
-    transform: translate(-4px, -4px);
+    transform: translate(-0.25rem, -0.25rem);
   }
 
   .d4 .d4-btn:hover::after {
@@ -279,7 +295,7 @@ html[data-design='4'] {
   }
 
   .d4 .d4-btn:hover::before {
-    transform: translate(12px, 12px);
+    transform: translate(0.75rem, 0.75rem);
   }
 
   .d4 .d4-btn:hover svg {
@@ -288,7 +304,7 @@ html[data-design='4'] {
 }
 
 .d4 .d4-btn:active {
-  transform: translate(6px, 6px);
+  transform: translate(0.375rem, 0.375rem);
   transition-duration: 0.08s;
 }
 
@@ -321,7 +337,7 @@ html[data-design='4'] {
 }
 
 .d4 .d4-nav[aria-current='page']::before {
-  transform: translateY(calc(100% - 5px));
+  transform: translateY(calc(100% - 0.3125rem));
 }
 
 @media (hover: hover) {
@@ -369,7 +385,7 @@ html[data-design='4'] {
 /* Sin escenas fijas en pantalla ancha: cada una ocupa su cuadro, quieta */
 @media (min-width: 1024px) {
   .d4:not([data-motion='full']) .d4-scene[data-pin] > .d4-stage {
-    height: max(var(--stage-h), 620px);
+    height: max(var(--stage-h), 38.75rem);
   }
 
   .d4:not([data-motion='full']) .d4-journey[data-pin] > .d4-stage {
@@ -404,7 +420,7 @@ html[data-design='4'] {
   }
 
   .d4:not([data-motion='full']) .d4-track img {
-    width: min(18vw, 280px);
+    width: min(18vw, 17.5rem);
   }
 }
 
@@ -440,8 +456,8 @@ html[data-design='4'] {
 .d4 .d4-ul::after {
   content: '';
   position: absolute;
-  inset: auto 0 -2px;
-  height: 3px;
+  inset: auto 0 -0.125rem;
+  height: 0.1875rem;
   background: currentColor;
   transform: scaleX(0);
   transform-origin: right;
@@ -453,10 +469,509 @@ html[data-design='4'] {
   transform-origin: left;
 }
 
+/* ── Fondos de escena: luz dentro de la misma familia ────────────────────── */
+.d4 .d4-journey > .d4-stage {
+  background-image: radial-gradient(120% 80% at 50% 58%, rgb(var(--hoja-800) / 0.55), transparent 65%);
+}
+
+.d4 .d4-future {
+  background-image: radial-gradient(90% 90% at 76% 62%, rgb(var(--cereza-600) / 0.5), transparent 70%);
+}
+
+.d4 .d4-cinema {
+  background-image: radial-gradient(70% 80% at 68% 45%, rgb(var(--cafe-800) / 0.85), transparent 72%);
+}
+
+.d4 .d4-wall {
+  background-image: radial-gradient(80% 90% at 68% 40%, rgb(var(--cafe-500) / 0.45), transparent 70%),
+    linear-gradient(transparent 55%, rgb(var(--cafe-950) / 0.35));
+}
+
+/* El follaje se funde con el verde del fondo */
+.d4 .d4-journey .d4-foliage {
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+
+/* ── Índice, número de fondo y riel del recorrido ────────────────────────── */
+.d4 .d4-index button {
+  display: flex;
+  width: 100%;
+  min-height: max(2.75rem, 5.2svh);
+  align-items: center;
+  gap: 0.75rem;
+  border-top: 0.125rem dashed rgb(var(--pergamino-200) / 0.28);
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+  transition:
+    color 0.25s,
+    border-color 0.25s;
+}
+
+.d4 .d4-index b {
+  font-size: 0.875rem;
+  color: rgb(var(--pergamino-200));
+  font-variant-numeric: tabular-nums;
+}
+
+.d4 .d4-index svg {
+  margin-left: auto;
+  opacity: 0;
+  transform: translateX(-0.625rem);
+  transition:
+    opacity 0.25s,
+    transform 0.35s var(--out);
+}
+
+.d4 .d4-index button:hover,
+.d4 .d4-index button:focus-visible {
+  border-color: rgb(var(--pergamino-200));
+  color: rgb(var(--pergamino-200));
+}
+
+.d4 .d4-index button:hover svg,
+.d4 .d4-index button:focus-visible svg {
+  opacity: 1;
+  transform: none;
+}
+
+.d4 .d4-ghost {
+  position: absolute;
+  left: -0.05em;
+  top: 50%;
+  translate: 0 -62%;
+  font-size: clamp(9rem, 38svh, 20rem);
+  line-height: 1;
+  color: rgb(var(--pergamino-200) / 0.09);
+  pointer-events: none;
+}
+
+.d4 .d4-halo {
+  position: absolute;
+  inset: 4% 8%;
+  background: radial-gradient(closest-side, rgb(var(--pergamino-200) / 0.2), transparent);
+  pointer-events: none;
+}
+
+.d4 .d4-rail {
+  --fill: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 1rem 1.25rem 0;
+}
+
+.d4 .d4-rail::before,
+.d4 .d4-rail::after {
+  content: '';
+  position: absolute;
+  top: 1.3125rem;
+  left: calc(100% / 12);
+  right: calc(100% / 12);
+  height: 0.125rem;
+  background: rgb(var(--pergamino-200) / 0.25);
+}
+
+.d4 .d4-rail::after {
+  background: rgb(var(--pergamino-200));
+  transform: scaleX(var(--fill));
+  transform-origin: left;
+  transition: transform 0.4s var(--out);
+}
+
+.d4 .d4-stop {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  min-height: 2.75rem;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 0.9375rem;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: rgb(var(--texto-claro-2));
+}
+
+.d4 .d4-stop i {
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 0.125rem solid rgb(var(--pergamino-200));
+  background: rgb(var(--hoja-900));
+  rotate: 45deg;
+  transition:
+    scale 0.3s var(--out),
+    background-color 0.3s;
+}
+
+.d4 .d4-stop[data-past] i,
+.d4 .d4-stop[aria-current] i {
+  background: rgb(var(--pergamino-200));
+}
+
+.d4 .d4-stop[aria-current] {
+  color: rgb(var(--pergamino-200));
+}
+
+.d4 .d4-stop[aria-current] i {
+  scale: 1.4;
+}
+
+.d4 .d4-stop:hover {
+  color: rgb(var(--pergamino-100));
+}
+
+.d4 .d4-stop:hover i {
+  scale: 1.25;
+}
+
+@media (min-width: 1024px) {
+  /* Sin escena fija se ve la rejilla completa: el riel sobra */
+  .d4 .d4-rail {
+    display: none;
+  }
+
+  .d4[data-motion='full'] .d4-rail {
+    display: grid;
+    position: absolute;
+    left: 50%;
+    bottom: 1.5svh;
+    width: min(55rem, 90vw);
+    margin: 0;
+    translate: -50% 0;
+  }
+
+  .d4[data-motion='full'] .d4-track {
+    padding-bottom: 6svh;
+  }
+}
+
+/* ── Índice de escenas en la barra inferior ──────────────────────────────── */
+.d4 .d4-chapters {
+  position: absolute;
+  inset: 0 auto 0 6.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.d4 .d4-tick {
+  position: relative;
+  display: grid;
+  width: 1.875rem;
+  height: 2.75rem;
+  place-items: center;
+}
+
+.d4 .d4-tick span {
+  width: 1.375rem;
+  height: 0.375rem;
+  background: rgb(var(--cafe-200) / 0.3);
+  transition:
+    background-color 0.3s,
+    scale 0.3s var(--out);
+}
+
+.d4 .d4-tick[data-past] span {
+  background: rgb(var(--fique-500));
+}
+
+.d4 .d4-tick[aria-current] span {
+  background: rgb(var(--pergamino-200));
+  scale: 1 2;
+}
+
+.d4 .d4-tick:hover span {
+  background: rgb(var(--pergamino-100));
+  scale: 1 2;
+}
+
+.d4 .d4-tick em {
+  position: absolute;
+  bottom: calc(100% + 0.625rem);
+  left: 0;
+  padding: 0.375rem 0.625rem;
+  background: rgb(var(--pergamino-200));
+  color: rgb(var(--cafe-950));
+  font-size: 0.8125rem;
+  font-style: normal;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  translate: 0 0.375rem;
+  pointer-events: none;
+  transition:
+    opacity 0.2s,
+    translate 0.3s var(--out);
+}
+
+.d4 .d4-tick:hover em,
+.d4 .d4-tick:focus-visible em {
+  opacity: 1;
+  translate: 0;
+}
+
+/* ── Rótulo y cenefa del telón ───────────────────────────────────────────── */
+.d4 .d4-marquee {
+  position: absolute;
+  inset: 40% 0 auto;
+  display: flex;
+  align-items: center;
+  height: min(11vw, 22svh);
+  background: rgb(var(--cafe-950));
+  border-block: 0.1875rem solid rgb(var(--pergamino-200));
+  color: rgb(var(--pergamino-200));
+  font-size: min(6.4vw, 13svh);
+  white-space: nowrap;
+}
+
+.d4 .d4-valance {
+  display: none;
+}
+
+.d4[data-motion='full'] .d4-valance {
+  display: block;
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 45;
+  height: 2.75rem;
+  box-shadow: inset 0 0 0 6.25rem rgb(var(--cafe-950) / 0.45);
+  -webkit-mask: radial-gradient(2.125rem at 50% 0, #000 98%, transparent) 0 100% / 4.25rem 1.25rem repeat-x,
+    linear-gradient(#000 0 0) top / 100% calc(100% - 1.1875rem) no-repeat;
+  mask: radial-gradient(2.125rem at 50% 0, #000 98%, transparent) 0 100% / 4.25rem 1.25rem repeat-x,
+    linear-gradient(#000 0 0) top / 100% calc(100% - 1.1875rem) no-repeat;
+  pointer-events: none;
+}
+
+/* ── Fotos cosidas ───────────────────────────────────────────────────────── */
+.d4 .d4-photo {
+  position: relative;
+}
+
+.d4 .d4-photo::before {
+  content: '';
+  position: absolute;
+  inset: 0.3125rem;
+  border: 0.125rem dashed rgb(var(--fique-500));
+  pointer-events: none;
+}
+
+.d4 .d4-photo img {
+  transition: scale 0.7s var(--out);
+}
+
+.d4 .d4-photo:hover img {
+  scale: 1.07;
+}
+
+/* ── Planes ──────────────────────────────────────────────────────────────── */
+.d4 .d4-row {
+  transition:
+    background-color 0.2s,
+    opacity 0.3s;
+}
+
+.d4 .d4-row[data-dim] {
+  opacity: 0.32;
+}
+
+.d4 .d4-row[data-lit] {
+  background: rgb(var(--pergamino-200));
+  color: rgb(var(--cafe-950));
+  opacity: 1;
+}
+
+.d4 .d4-meter {
+  display: block;
+  height: 0.5rem;
+  margin-top: 0.375rem;
+  background: rgb(var(--fique-200));
+}
+
+.d4 .d4-meter i {
+  display: block;
+  height: 100%;
+  background: rgb(var(--hoja-800));
+}
+
+.d4 .d4-switch,
+.d4 .d4-tab,
+.d4 .d4-up,
+.d4 .d4-copybtn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0 1rem;
+  border: 0.125rem solid currentColor;
+  font-size: 0.875rem;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    transform 0.15s;
+}
+
+.d4 .d4-switch,
+.d4 .d4-tab,
+.d4 .d4-copybtn {
+  background: rgb(var(--fondo-fique));
+  color: rgb(var(--cafe-950));
+}
+
+.d4 .d4-tab {
+  flex: 1;
+}
+
+.d4 .d4-switch:hover,
+.d4 .d4-tab:hover,
+.d4 .d4-copybtn:hover {
+  background: rgb(var(--pergamino-200));
+}
+
+.d4 .d4-tab[aria-pressed='true'],
+.d4 .d4-copybtn[data-done] {
+  background: rgb(var(--cafe-950));
+  border-color: rgb(var(--cafe-950));
+  color: rgb(var(--pergamino-200));
+}
+
+.d4 .d4-switch span {
+  position: relative;
+  width: 2.125rem;
+  height: 1.125rem;
+  background: rgb(var(--fique-300));
+}
+
+.d4 .d4-switch span::after {
+  content: '';
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  background: rgb(var(--cafe-950));
+  transition: translate 0.3s var(--out);
+}
+
+.d4 .d4-switch[aria-pressed='true'] span {
+  background: rgb(var(--hoja-700));
+}
+
+.d4 .d4-switch[aria-pressed='true'] span::after {
+  background: rgb(var(--fondo-fique));
+  translate: 1rem 0;
+}
+
+.d4 .d4-up {
+  color: rgb(var(--pergamino-200));
+}
+
+.d4 .d4-up:hover {
+  background: rgb(var(--pergamino-200));
+  color: rgb(var(--cafe-950));
+}
+
+.d4 .d4-up svg {
+  transition: translate 0.3s var(--out);
+}
+
+.d4 .d4-up:hover svg {
+  translate: 0 -0.1875rem;
+}
+
+.d4 .d4-switch:active,
+.d4 .d4-tab:active,
+.d4 .d4-up:active,
+.d4 .d4-copybtn:active {
+  transform: scale(0.96);
+}
+
+.d4 .d4-switch:focus-visible,
+.d4 .d4-tab:focus-visible,
+.d4 .d4-copybtn:focus-visible {
+  outline-color: rgb(var(--cereza-700));
+}
+
+/* ── Contacto ────────────────────────────────────────────────────────────── */
+.d4 .d4-line {
+  transition: translate 0.3s var(--out);
+}
+
+.d4 a.d4-line:hover {
+  translate: 0.375rem 0;
+}
+
+.d4 .d4-face {
+  transition: rotate 0.4s var(--out);
+}
+
+.d4 article:hover .d4-face {
+  rotate: -8deg;
+}
+
+@media (max-width: 639px) {
+  .d4 .d4-copybtn-sm {
+    width: 2.75rem;
+    padding: 0;
+  }
+
+  .d4 .d4-copybtn-sm span[aria-live] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Portada: el texto se lee a buen tamaño en pantallas grandes */
+@media (min-width: 1280px) and (min-height: 801px) {
+  .d4 [data-hero-copy] .d4-copy {
+    max-width: 38rem;
+    font-size: 1.0625rem;
+  }
+}
+
+/* Portátiles muy bajos (1024x640): los botones quedan por encima de la barra inferior */
+@media (min-width: 1024px) and (max-height: 700px) {
+  .d4 [data-hero-wrap] {
+    padding-top: 2.5rem;
+  }
+
+  .d4 [data-hero-title] h1 {
+    font-size: min(8vw, 11svh);
+  }
+
+  .d4 [data-hero-copy] .d4-copy {
+    padding-block: 0.875rem;
+  }
+
+  .d4 .d4-hero-cta {
+    margin-top: 0.75rem;
+  }
+
+  .d4 .d4-hero-cta .d4-btn {
+    min-height: 3rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .d4 *,
   .d4 *::before,
   .d4 *::after {
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Pantallas grandes ────────────────────────────────────────────────────────
+   Por encima de 1920 px el diseño entero crece en proporción en lugar de quedar
+   pequeño entre márgenes: por eso las medidas de este diseño van en rem. El
+   tope por alto evita que una pantalla ancha y baja se quede sin sitio. */
+@media (min-width: 1921px) {
+  html:has(.d4) {
+    font-size: clamp(16px, min(0.8333vw, 1.8vh), 32px);
   }
 }

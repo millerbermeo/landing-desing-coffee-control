@@ -2,7 +2,7 @@ import { lazy } from 'react'
 import { vitrina } from '../../../data/content.js'
 import Scene3D from '../../../shared/three/Scene3D.jsx'
 import scalePoster from '../three/bascula.webp'
-import { Container, Num, Screen, Tick } from './ui.jsx'
+import { Container, Num, Screen, SectionHead, Tick, format } from './ui.jsx'
 
 const ScaleScene = lazy(() => import('../three/ScaleScene.jsx'))
 const { lot } = vitrina
@@ -29,8 +29,9 @@ function Ingreso() {
   const { bags, gross, tare, net } = lot.ingreso
   return (
     <>
-      <div data-scale className="d6-scale">
+      <div data-scale className="d6-bascula">
         <Scene3D scene={ScaleScene} count={bags} poster={scalePoster} margin="600px" className="relative h-full w-full" />
+        <span className="d6-bascula-tag">{bags} tulas en báscula</span>
       </div>
       <div className="mt-4">
         <Line label="Peso bruto">
@@ -56,7 +57,7 @@ function Factor() {
   const [[x1, y1], [x2, y2]] = [mark(76), mark(104)]
   return (
     <>
-      <div className="relative mx-auto w-full max-w-[330px]">
+      <div className="relative mx-auto w-full max-w-[20.625rem]">
         <svg viewBox="0 0 220 120" className="w-full" fill="none" strokeWidth="16">
           <path d={ARC} stroke="rgb(var(--cafe-950) / 0.1)" strokeLinecap="round" />
           <path data-arc d={ARC} pathLength="100" stroke="rgb(var(--pergamino-400))" strokeLinecap="round" strokeDasharray={`${at(value) * 100} 200`} />
@@ -70,7 +71,7 @@ function Factor() {
         <Line label="Muestra">{sample}</Line>
         <Line label="Almendra sana">{good}</Line>
         <Line label="Factor base">{base}</Line>
-        <p className="mt-2 flex items-center gap-2.5 rounded-[12px] bg-pergamino-200 px-4 py-3 font-semibold">
+        <p className="mt-2 flex items-center gap-2.5 rounded-[0.75rem] bg-pergamino-200 px-4 py-3 font-semibold">
           <Tick className="bg-cafe-950 text-pergamino-200" />
           Rinde mejor que la base: sube el precio
         </p>
@@ -115,13 +116,36 @@ function Liquidacion() {
           {final}
         </Line>
       </div>
-      <div className="mt-auto rounded-[18px] bg-cafe-950 p-6 text-claro">
+      <div className="mt-auto rounded-[1.125rem] bg-cafe-950 p-6 text-claro">
         <p className="text-claro-2">Total a pagar</p>
-        <p className="mt-2 text-[2.125rem] font-semibold leading-none tracking-[-0.04em] tabular-nums text-pergamino-400 sm:text-[3rem]">
+        <p className="mt-2 whitespace-nowrap text-[clamp(1.75rem,4.5vw,3rem)] font-semibold leading-none tracking-[-0.04em] tabular-nums text-pergamino-400">
           $ <Num value={total} />
         </p>
       </div>
     </>
+  )
+}
+
+// A cada paso se le suma un dato al mismo ingreso.
+const RECORD = [
+  { key: 'ingreso', label: 'Peso neto', value: `${format(lot.ingreso.net)} kg` },
+  { key: 'factor', label: 'Factor', value: format(lot.factor.value, 1) },
+  { key: 'taza', label: 'Taza', value: format(lot.taza.score, 1) },
+  { key: 'liquidacion', label: 'Pago', value: `$ ${format(lot.liquidacion.total)}` },
+]
+const STATUS = ['Pesado', 'Analizado', 'Catado', 'Liquidado']
+
+/** La ficha del lote: lo que ya se sabe de él al llegar a cada paso. */
+function Record({ step }) {
+  return (
+    <ul className="d6-record">
+      {RECORD.map((item, i) => (
+        <li key={item.key} data-state={i < step ? 'done' : i === step ? 'now' : 'next'}>
+          <span>{item.label}</span>
+          <strong>{i <= step ? item.value : '—'}</strong>
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -135,12 +159,7 @@ export default function Lot() {
       <div className="d6-lot-stage">
         <Container className="py-20 lg:py-24">
           <div className="d6-lot-body relative">
-            <h2 data-rise className="d6-title text-[2.25rem] sm:text-[3rem]">
-              {lot.title}
-            </h2>
-            <p data-reveal className="d6-lot-intro mt-4 max-w-[32rem] text-[1.0625rem] text-cafe-700">
-              {lot.intro}
-            </p>
+            <SectionHead className="d6-lot-head" kicker="El recorrido" title={lot.title} lead={lot.intro} />
             <ol className="d6-lot-steps mt-10 space-y-14">
               {lot.steps.map((step, i) => {
                 const Body = SCREENS[step.key]
@@ -149,7 +168,7 @@ export default function Lot() {
                 const title = (
                   <>
                     {lot.name}
-                    {i ? <span className="max-sm:hidden">: {step.title}</span> : null}
+                    {i ? <span className="max-lg:hidden">: {step.title}</span> : null}
                   </>
                 )
                 return (
@@ -158,13 +177,21 @@ export default function Lot() {
                       <span aria-hidden="true" className="d6-lot-rail">
                         <span data-lot-fill />
                       </span>
-                      <h3 className="text-[1.5rem] font-semibold leading-tight tracking-[-0.02em]">{step.title}</h3>
-                      <p className="mt-1.5 max-w-[26rem] text-cafe-700">{step.body}</p>
+                      <h3 className="flex items-center gap-3 text-[1.375rem] font-semibold leading-tight tracking-[-0.02em]">
+                        <span aria-hidden="true" className="d6-lot-num">
+                          {i + 1}
+                        </span>
+                        {step.title}
+                      </h3>
+                      <p className="mt-1.5 max-w-[26rem] pl-[2.625rem] text-cafe-700">{step.body}</p>
+                      {/* Solo con la escena fija (styles.css): lleva el scroll a este paso */}
+                      <button type="button" data-lot-go={i} className="d6-lot-go" aria-label={`Ver el paso ${i + 1}: ${step.title}`} />
                     </div>
-                    <Screen title={title} aria-hidden="true" className="d6-lot-screen flex flex-col">
-                      <div className="flex min-h-[380px] flex-1 flex-col p-5 sm:p-7">
+                    <Screen title={title} status={STATUS[i]} aria-hidden="true" className="d6-lot-screen flex flex-col">
+                      <div className="d6-lot-view flex min-h-[23.75rem] flex-1 flex-col p-5 sm:p-7">
                         <Body />
                       </div>
+                      <Record step={i} />
                     </Screen>
                   </li>
                 )

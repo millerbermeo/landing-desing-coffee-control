@@ -32,8 +32,16 @@ function Embers() {
 
 function Roasted() {
   const group = useRef(null)
+  const bean = useRef(null)
+  // Tinte que multiplica la piel: blanco al llegar, café quemado al bajar.
+  const tones = useMemo(() => [cssColor('blanco'), cssColor('cafe-400')], [])
   useFrame(({ clock }, delta) => {
     const t = clock.elapsedTime
+    const dark = smooth(roast.scroll, 0.05, 0.7)
+    const { material } = bean.current
+    material.color.lerpColors(tones[0], tones[1], dark)
+    material.clearcoat = 0.35 + dark * 0.5
+    material.roughness = 0.42 - dark * 0.14
     const { rotation, position } = group.current
     rotation.x = ease(rotation.x, -0.25 + roast.scroll * 1.1 + roast.y * 0.12, 5, delta)
     rotation.y = ease(rotation.y, -0.42 + roast.scroll * 2.4 + Math.sin(t * 0.35) * 0.22 + roast.x * 0.18, 5, delta)
@@ -42,8 +50,45 @@ function Roasted() {
   })
   return (
     <group ref={group} rotation={[-0.25, -0.42, -0.5]} position={[0, -0.42, 0]} scale={1.08}>
-      <Bean tone="tostado" detail={1.4} />
+      <Bean ref={bean} tone="tostado" detail={1.4} />
     </group>
+  )
+}
+
+// Chispas del tambor: puntos de brasa que suben alrededor del grano.
+function Sparks({ count = 70 }) {
+  const points = useRef(null)
+  const color = useMemo(() => cssColor('pergamino-400'), [])
+  const seeds = useMemo(() => {
+    const rnd = random(5)
+    return Array.from({ length: count }, () => ({
+      x: (rnd() - 0.5) * 3.6,
+      z: (rnd() - 0.5) * 2,
+      born: rnd(),
+      pace: 0.05 + rnd() * 0.09,
+      sway: rnd() * 6,
+    }))
+  }, [count])
+  const start = useMemo(() => new Float32Array(count * 3), [count])
+
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime
+    const { position } = points.current.geometry.attributes
+    seeds.forEach((p, i) => {
+      const life = (p.born + t * p.pace) % 1
+      position.setXYZ(i, p.x + Math.sin(life * 7 + p.sway) * 0.18, -1.9 + life * 3.8, p.z)
+    })
+    position.needsUpdate = true
+    points.current.material.opacity = 0.45 + roast.scroll * 0.4
+  })
+
+  return (
+    <points ref={points} frustumCulled={false}>
+      <bufferGeometry>
+        <bufferAttribute attach="attributes-position" args={[start, 3]} />
+      </bufferGeometry>
+      <pointsMaterial color={color} size={0.032} transparent depthWrite={false} />
+    </points>
   )
 }
 
@@ -110,6 +155,7 @@ export default function RoastScene(props) {
       <Embers />
       <Roasted />
       <Smoke />
+      <Sparks />
     </Stage>
   )
 }

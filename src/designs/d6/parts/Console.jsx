@@ -10,6 +10,7 @@ export const MODULE_ICONS = { inventarios: Warehouse, trazabilidad: Route, liqui
 const data = vitrina.console
 const VISIBLE = 4
 const BEST = data.week.reduce((best, d, i, week) => (d.kg > week[best].kg ? i : best), 0)
+const weekTotal = data.week.reduce((sum, d) => sum + d.kg, 0)
 const stockTotal = data.stock.reduce((sum, s) => sum + s.kg, 0)
 const STOCK_COLORS = ['bg-fique-400', 'bg-cafe-500', 'bg-cafe-800', 'bg-cafe-950']
 
@@ -34,13 +35,13 @@ function Feed() {
 
   const size = data.feed.length
   return (
-    <ul ref={box} className="mt-2 h-[232px] overflow-hidden">
+    <ul ref={box} className="mt-2 h-[14.5rem] overflow-hidden">
       {Array.from({ length: VISIBLE + 1 }, (_, i) => {
         const n = tick - i
         const item = data.feed[((n % size) + size) % size]
         return (
           <li key={n} className={i === 0 && tick > 0 ? 'd6-feed-new' : undefined}>
-            <div className="flex h-[58px] items-center gap-3 border-b border-cafe-950/10">
+            <div className="flex h-[3.625rem] items-center gap-3 border-b border-cafe-950/10">
               <span className={`h-2 w-2 shrink-0 rounded-full ${i === 0 ? 'bg-pergamino-400' : 'bg-cafe-200'}`} />
               <span className="min-w-0 flex-1 leading-tight">
                 <span className="block text-[0.8125rem] text-cafe-600">{item.label}</span>
@@ -62,6 +63,7 @@ function Week() {
     { label: now.name, value: format(now.kg), unit: 'kg' },
     { label: data.purchases, value: now.purchases },
     { label: data.factor, value: format(now.factor, 1) },
+    { label: 'En la semana', value: format(weekTotal), unit: 'kg', wide: true },
   ]
   return (
     <div className="p-4 sm:p-6 lg:px-7">
@@ -80,12 +82,12 @@ function Week() {
           <path d="M2 10.5C7 13 9 6.5 13 7.5s5 3 9 .2" fill="none" stroke="var(--crease)" strokeWidth="1.7" strokeLinecap="round" />
         </symbol>
       </svg>
-      <dl aria-live="polite" className="grid grid-cols-[1.5fr_1fr_1fr] items-end gap-3 sm:gap-6 lg:max-w-[560px]">
+      <dl aria-live="polite" className="grid grid-cols-[1.5fr_1fr_1fr] items-end gap-3 sm:gap-6 md:grid-cols-[1.4fr_1fr_1.2fr_1.4fr]">
         {facts.map((fact, i) => (
-          <div key={i}>
+          <div key={i} className={fact.wide ? 'border-l border-cafe-950/10 pl-4 max-md:hidden' : undefined}>
             <dt className="text-[0.8125rem] leading-tight text-cafe-600 sm:text-[0.9375rem]">{fact.label}</dt>
             <dd className="mt-1 overflow-hidden text-[1.5rem] font-semibold leading-[1.15] tracking-[-0.035em] tabular-nums sm:text-[2.25rem]">
-              <span key={day} className="d6-swap block">
+              <span key={fact.wide ? 'semana' : day} className={`block ${fact.wide ? 'text-cafe-600' : 'd6-swap'}`}>
                 {fact.value}
                 {fact.unit ? <span className="ml-1.5 text-[0.55em] font-medium tracking-normal text-cafe-600">{fact.unit}</span> : null}
               </span>
@@ -128,6 +130,8 @@ function Week() {
 }
 
 function Stock() {
+  const [lit, setLit] = useState(-1)
+  const light = (i) => ({ onPointerEnter: () => setLit(i), onPointerLeave: () => setLit(-1) })
   return (
     <div className="border-t border-cafe-950/10 bg-cafe-50 p-4 sm:p-6 lg:px-7 lg:py-5">
       <div className="flex items-baseline justify-between gap-4">
@@ -136,18 +140,19 @@ function Stock() {
           <Num value={stockTotal} /> <span className="text-[0.875rem] font-medium tracking-normal text-cafe-600">kg</span>
         </p>
       </div>
-      <div aria-hidden="true" data-row className="mt-3 flex h-2.5 origin-left gap-[3px] overflow-hidden rounded-full">
+      <div aria-hidden="true" data-row className="d6-stockbar mt-3 flex h-2.5 origin-left gap-[0.1875rem] overflow-hidden rounded-full" data-lit={lit >= 0}>
         {data.stock.map((s, i) => (
-          <span key={s.label} className={STOCK_COLORS[i]} style={{ flexGrow: s.kg, flexBasis: 0 }} />
+          <span key={s.label} data-on={lit === i} {...light(i)} className={STOCK_COLORS[i]} style={{ flexGrow: s.kg, flexBasis: 0 }} />
         ))}
       </div>
-      <ul className="mt-4 grid grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-4">
+      <ul className="mt-3 grid grid-cols-2 gap-x-2 gap-y-1 sm:grid-cols-4">
         {data.stock.map((s, i) => (
-          <li key={s.label} className="flex items-center gap-2.5 leading-tight">
+          <li key={s.label} data-on={lit === i} {...light(i)} className="d6-stockkey flex items-center gap-2.5 leading-tight">
             <Grain stage={i + 1} size={34} />
             <span>
               <span className="block text-[0.8125rem] text-cafe-600">{s.label}</span>
               <span className="font-semibold tabular-nums">{format(s.kg)}</span>
+              <span className="ml-1.5 text-[0.75rem] tabular-nums text-cafe-600">{Math.round((s.kg / stockTotal) * 100)} %</span>
             </span>
           </li>
         ))}
@@ -163,7 +168,7 @@ function Phone() {
     <div aria-hidden="true" className="d6-phone">
       <div className="d6-phone-face">
         <Img asset={img.logo} alt="" eager className="mx-auto h-9 w-auto" />
-        <div className="mt-4 rounded-[18px] bg-cafe-950 p-4 text-claro">
+        <div className="mt-4 rounded-[1.125rem] bg-cafe-950 p-4 text-claro">
           <p className="text-[0.8125rem] text-claro-2">{paid.label}</p>
           <p className="mt-1 text-[1.625rem] font-semibold leading-tight tracking-[-0.035em] text-pergamino-300">
             $ <Num value={paid.total} />
@@ -171,12 +176,15 @@ function Phone() {
           <p className="mt-3 flex items-center justify-between text-[0.8125rem]">
             <span className="text-claro-2">{paid.lot}</span>
             <span data-paid className="flex items-center gap-1.5 rounded-full bg-pergamino-300 py-1 pl-1.5 pr-2.5 font-semibold text-cafe-950">
-              <Check size={13} strokeWidth={3.2} />
+              <Check size="0.8125rem" strokeWidth={3.2} />
               {paid.done}
             </span>
           </p>
         </div>
-        <p className="mt-5 font-semibold">{data.feedTitle}</p>
+        <p className="mt-5 flex items-center justify-between font-semibold">
+          {data.feedTitle}
+          <span className="d6-pulse-dot" />
+        </p>
         <Feed />
       </div>
     </div>
@@ -187,15 +195,15 @@ function Phone() {
 export default function Console() {
   return (
     <div className="cc-claro relative text-cafe-950">
-      <Screen title={data.title} className="lg:mr-[150px]">
-        <div className="lg:pr-[150px]">
+      <Screen title={data.title} className="lg:mr-[9.375rem]">
+        <div className="lg:pr-[9.375rem]">
           <Week />
         </div>
-        <div className="bg-cafe-50 lg:pr-[150px]">
+        <div className="bg-cafe-50 lg:pr-[9.375rem]">
           <Stock />
         </div>
       </Screen>
-      <div data-hero-phone className="absolute right-0 top-[84px] hidden lg:block">
+      <div data-hero-phone className="absolute right-0 top-[5.25rem] hidden lg:block">
         <Phone />
       </div>
     </div>

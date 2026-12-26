@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Check, ChevronDown, FileDown, Minus } from 'lucide-react'
 import { links, pricing, vitrina } from '../../../data/content.js'
 import { ScrollTrigger } from '../../../motion/engine.js'
-import { Button, Container, Tick, external, planIndex } from './ui.jsx'
+import { Button, Container, SectionHead, Tick, external, planIndex } from './ui.jsx'
 
 const { plans, comparison, totalFeatures } = pricing
 const copy = vitrina.pricing
@@ -22,7 +22,7 @@ const gains = plans.map((plan, i) => {
 /** Marca lo que necesitas y sale el plan más económico que lo cubre. */
 function Finder({ picked, toggle, clear, fit }) {
   return (
-    <fieldset data-reveal className="mt-10 rounded-[24px] bg-cafe-50 p-5 sm:p-7">
+    <fieldset data-reveal className="d6-finder mt-10 rounded-[1.5rem] bg-cafe-50 p-5 sm:p-7">
       <legend className="sr-only">{copy.ask}</legend>
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
         <div>
@@ -42,7 +42,7 @@ function Finder({ picked, toggle, clear, fit }) {
           <label key={need} className="d6-need">
             <input type="checkbox" checked={picked.includes(need)} onChange={() => toggle(need)} className="sr-only" />
             <span aria-hidden="true" className="d6-need-box">
-              <Check size={12} strokeWidth={3.6} />
+              <Check size="0.75rem" strokeWidth={3.6} />
             </span>
             {need}
           </label>
@@ -51,6 +51,26 @@ function Finder({ picked, toggle, clear, fit }) {
       <p className="sr-only" role="status">
         {picked.length ? `Plan sugerido: ${plans[fit].name}` : ''}
       </p>
+      {picked.length ? (
+        <div className="d6-result">
+          <p className="min-w-0">
+            <span className="block text-[0.875rem] text-claro-2">
+              Para {picked.length === 1 ? 'lo que marcaste' : `las ${picked.length} funciones que marcaste`}, te sirve
+            </span>
+            <span className="block text-[1.375rem] font-semibold tracking-[-0.02em]">
+              <span key={fit} className="d6-swap inline-block">
+                {plans[fit].name}
+              </span>{' '}
+              <span className="whitespace-nowrap tabular-nums text-pergamino-300">
+                {pricing.currency} {plans[fit].price} <span className="text-[0.875rem] font-medium text-claro-2">{pricing.period}</span>
+              </span>
+            </span>
+          </p>
+          <Button tone="wa" href={plans[fit].href} className="!min-h-[3rem]">
+            Preguntar por este plan
+          </Button>
+        </div>
+      ) : null}
     </fieldset>
   )
 }
@@ -62,8 +82,8 @@ function Card({ plan, i, picked, fit }) {
   const missing = picked.filter((need) => planIndex(need) > i)
   return (
     <li data-reveal className="flex">
-      <article data-star={star} data-short={missing.length > 0} className={`d6-plan ${star ? 'cc-oscuro' : ''}`}>
-        <div className="flex min-h-[30px] items-center justify-between gap-3">
+      <article data-glow data-star={star} data-short={missing.length > 0} className={`d6-plan ${star ? 'cc-oscuro' : ''}`}>
+        <div className="flex min-h-[1.875rem] items-center justify-between gap-3">
           <h3 className="text-[1.5rem] font-semibold tracking-[-0.02em]">{plan.name}</h3>
           {star ? <span className="d6-badge">{asking ? copy.fit : copy.best}</span> : null}
         </div>
@@ -120,11 +140,14 @@ export default function Pricing() {
   }, [open])
 
   return (
-    <section id="precios" className="py-20 lg:py-32">
+    <section id="precios" className="d6-sec">
       <Container>
-        <h2 data-rise className="d6-title max-w-[16em] text-[2.25rem] sm:text-[3.25rem]">
-          {pricing.titleTop}: {pricing.titleBottom.charAt(0).toLowerCase() + pricing.titleBottom.slice(1)}
-        </h2>
+        <SectionHead
+          split
+          kicker="Planes por año"
+          title={`${pricing.titleTop}: ${pricing.titleBottom.charAt(0).toLowerCase() + pricing.titleBottom.slice(1)}`}
+          lead="Cada plan suma sobre el anterior. Marca lo que necesitas y te señalamos cuál te cubre."
+        />
         <Finder picked={picked} toggle={toggle} clear={() => setPicked([])} fit={fit} />
         <ul className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-3">
           {plans.map((plan, i) => (
@@ -134,10 +157,10 @@ export default function Pricing() {
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <button type="button" aria-expanded={open} aria-controls="d6-comparar" onClick={() => setOpen(!open)} className="d6-btn d6-btn-linea">
             <span>{open ? copy.hide : copy.compare}</span>
-            <ChevronDown aria-hidden="true" size={18} className={`transition-transform duration-300 motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} />
+            <ChevronDown aria-hidden="true" size="1.125rem" className={`transition-transform duration-300 motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} />
           </button>
           <a href={links.propuestaComercial} {...external} className="d6-btn d6-btn-linea">
-            <FileDown aria-hidden="true" size={18} />
+            <FileDown aria-hidden="true" size="1.125rem" />
             <span>{copy.proposal}</span>
           </a>
         </div>
@@ -147,9 +170,12 @@ export default function Pricing() {
             <thead>
               <tr>
                 <th scope="col">Función</th>
-                {plans.map((p) => (
-                  <th key={p.key} scope="col">
+                {plans.map((p, i) => (
+                  <th key={p.key} scope="col" data-fit={picked.length > 0 && i === fit}>
                     {p.name}
+                    <span className="d6-table-price">
+                      {pricing.currency} {p.price}
+                    </span>
                   </th>
                 ))}
               </tr>
@@ -159,7 +185,7 @@ export default function Pricing() {
                 <tr key={row.label}>
                   <th scope="row">{row.label}</th>
                   {row.values.map((value, i) => (
-                    <td key={plans[i].key}>
+                    <td key={plans[i].key} data-fit={picked.length > 0 && i === fit}>
                       <Cell value={value} />
                     </td>
                   ))}

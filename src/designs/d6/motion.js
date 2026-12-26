@@ -1,4 +1,4 @@
-import { ScrollTrigger, enterBatch, gsap, riseLines } from '../../motion/engine.js'
+import { ScrollTrigger, enterBatch, gsap, riseLines, scrollToTarget } from '../../motion/engine.js'
 import { format } from './parts/ui.jsx'
 import { stack } from './three/stack.js'
 
@@ -36,6 +36,33 @@ export default function setup({ $, $$, mode, delay, hover, on }) {
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: paint, onRefresh: paint })
   gsap.fromTo($('[data-progress]'), { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } })
 
+  // ── Puntero ────────────────────────────────────────────────────────────────
+  // La luz de botones y fichas sigue al cursor (styles.css la pinta)
+  if (hover) {
+    on(header.parentElement, 'pointermove', (e) => {
+      for (let el = e.target.closest?.('[data-glow], .d6-btn'); el; el = el.parentElement?.closest('[data-glow]')) {
+        const box = el.getBoundingClientRect()
+        el.style.setProperty('--x', `${e.clientX - box.left}px`)
+        el.style.setProperty('--y', `${e.clientY - box.top}px`)
+      }
+    })
+    if (full) {
+      $$('[data-magnet]').forEach((el) => {
+        const x = gsap.quickTo(el, 'x', { duration: 0.4 })
+        const y = gsap.quickTo(el, 'y', { duration: 0.4 })
+        on(el, 'pointermove', (e) => {
+          const box = el.getBoundingClientRect()
+          x((e.clientX - box.left - box.width / 2) * 0.14)
+          y((e.clientY - box.top - box.height / 2) * 0.24)
+        })
+        on(el, 'pointerleave', () => {
+          x(0)
+          y(0)
+        })
+      })
+    }
+  }
+
   // ── Entrada ────────────────────────────────────────────────────────────────
   riseLines($('[data-hero-title]'), { scroll: false, delay: delay + 0.05 })
   gsap.from($$('[data-hero]'), { opacity: 0, y: 24, stagger: 0.08, delay: delay + 0.25 })
@@ -52,6 +79,10 @@ export default function setup({ $, $$, mode, delay, hover, on }) {
 
     // Los granos caen y llenan la semana, columna por columna
     const heaps = inside(win, '.d6-heap').map((heap) => inside(heap, '[data-bean]'))
+    // La pantalla llega inclinada, como una maqueta, y se endereza al bajar
+    if (full)
+      gsap.fromTo(win.firstElementChild, { rotationX: 9, transformPerspective: 1600, transformOrigin: '50% 0%' }, { rotationX: 0, ease: 'none', scrollTrigger: { start: 0, end: 380, scrub: 0.4 } })
+
     const chart = $('[data-beans]')
     gsap.set(heaps.flat(), { opacity: 0 })
     ScrollTrigger.create({
@@ -132,7 +163,8 @@ export default function setup({ $, $$, mode, delay, hover, on }) {
   // ── El recorrido del lote ──────────────────────────────────────────────────
   const steps = $$('[data-lot-step]')
   const play = (step) => {
-    inside(step, '[data-num]').forEach((el) => count(el, { overwrite: true }))
+    // El peso sube a la par de las tulas que van cayendo
+    inside(step, '[data-num]').forEach((el) => count(el, { overwrite: true, duration: step.querySelector('[data-scale]') ? 1.9 : 1.1 }))
     const from = (selector, a, b) => {
       const targets = inside(step, selector)
       if (targets.length) gsap.fromTo(targets, a, { ...b, overwrite: true })
@@ -146,7 +178,10 @@ export default function setup({ $, $$, mode, delay, hover, on }) {
     let current = -1
     const show = (i) => {
       if (i === current) return
-      steps.forEach((s, k) => (s.dataset.active = k === i))
+      steps.forEach((s, k) => {
+        s.dataset.active = k === i
+        s.dataset.done = k < i
+      })
       current = i
       play(steps[i])
     }
@@ -158,6 +193,13 @@ export default function setup({ $, $$, mode, delay, hover, on }) {
       const progress = -box.top / (box.height - window.innerHeight)
       show(gsap.utils.clamp(0, steps.length - 1, Math.floor(progress * steps.length)))
     }
+    $$('[data-lot-go]').forEach((button) =>
+      on(button, 'click', () => {
+        const box = $('.d6-lot').getBoundingClientRect()
+        const step = (Number(button.dataset.lotGo) + 0.5) / steps.length
+        scrollToTarget(window.scrollY + box.top + step * (box.height - window.innerHeight))
+      }),
+    )
     ScrollTrigger.create({
       trigger: '.d6-lot',
       start: 'top 40%',
@@ -172,7 +214,10 @@ export default function setup({ $, $$, mode, delay, hover, on }) {
 
   return () => {
     finals.forEach((text, el) => (el.textContent = text))
-    steps.forEach((s, k) => (s.dataset.active = k === 0))
+    steps.forEach((s, k) => {
+      s.dataset.active = k === 0
+      delete s.dataset.done
+    })
     delete header.dataset.solid
   }
 }

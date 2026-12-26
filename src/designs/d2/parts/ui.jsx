@@ -5,9 +5,32 @@ export const external = { target: '_blank', rel: 'noopener noreferrer' }
 
 export function Container({ as: Tag = 'div', className = '', children, ...rest }) {
   return (
-    <Tag className={`mx-auto w-full max-w-[1680px] px-5 sm:px-8 lg:px-14 ${className}`} {...rest}>
+    <Tag className={`mx-auto w-full max-w-[105rem] px-5 sm:px-8 lg:px-14 ${className}`} {...rest}>
       {children}
     </Tag>
+  )
+}
+
+/** Grano dibujado: separa palabras en las cintas y marca los rótulos. */
+export function Grain({ className = '' }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 32" className={`shrink-0 ${className}`} fill="currentColor">
+      <path d="M10.600 1.100C4.600 2 1 8.600 1 16s3.900 14.200 9.900 14.900c-2.600-4.600-1.900-8.600.2-12.600 2.100-4 2.800-9.500-.5-17.200Z" />
+      <path d="M13.800 1.100c2.900 7.800 2.200 13.600.1 17.700-2 3.900-2.600 7.500-.3 12.100C19.500 30.200 23 23.600 23 16S19.600 1.900 13.800 1.100Z" />
+    </svg>
+  )
+}
+
+/** Folio de revista: número de capítulo, raya y nombre. */
+export function Folio({ n, children, className = '' }) {
+  return (
+    <p className={`flex items-center gap-4 text-[0.9375rem] font-bold ${className}`}>
+      <span aria-hidden="true" className="d2-type tabular-nums">
+        {n}
+      </span>
+      <span aria-hidden="true" data-rule className="h-px w-12 origin-left bg-current lg:w-24" />
+      <span>{children}</span>
+    </p>
   )
 }
 

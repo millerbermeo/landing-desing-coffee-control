@@ -53,6 +53,22 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
     })
   })
 
+  // Las seis etapas se encienden al mismo paso que la cifra
+  const stages = $('[data-stages]')
+  if (stages) {
+    const items = [...stages.children]
+    const light = (p) => items.forEach((li, i) => (li.dataset.on = p * items.length > i + 0.15))
+    light(0)
+    ScrollTrigger.create({
+      trigger: stages,
+      start: full ? 'top 102%' : 'top 90%',
+      end: full ? 'top 58%' : 'top 45%',
+      onUpdate: (self) => light(self.progress),
+      onRefresh: (self) => light(self.progress),
+    })
+    cleanups.push(() => items.forEach((li) => (li.dataset.on = true)))
+  }
+
   const words = $('[data-words]')
   if (words) {
     SplitText.create(words, {
@@ -93,8 +109,12 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
   ScrollTrigger.create({
     start: 0,
     end: 'max',
-    onUpdate: (self) => setHeader(self.direction === 1 && self.scroll() > 140 && header.dataset.open !== 'true'),
+    onUpdate: (self) => {
+      header.dataset.scrolled = self.scroll() > 8
+      setHeader(self.direction === 1 && self.scroll() > 140 && header.dataset.open !== 'true')
+    },
   })
+  cleanups.push(() => delete header.dataset.scrolled)
   on(header, 'focusin', () => setHeader(false))
 
   if (full) {
@@ -119,7 +139,7 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
 
     const parts = panels.map((p) => ({
       img: p.querySelector('[data-panel-img]'),
-      text: [p.querySelector('[data-panel-title]'), p.querySelector('[data-panel-body]')],
+      text: ['index', 'title', 'body', 'facts'].map((k) => p.querySelector(`[data-panel-${k}]`)),
     }))
 
     const show = (i, instant = false) => {
@@ -129,7 +149,7 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
       parts.forEach(({ img, text }, k) => {
         if (k === i) {
           gsap.fromTo(img, { opacity: 0, scale: 0.7, rotation: dir * 24 }, { opacity: 1, scale: 1, rotation: 0, duration, overwrite: true })
-          gsap.fromTo(text, { opacity: 0, x: dir * 90 }, { opacity: 1, x: 0, duration, stagger: instant ? 0 : 0.07, overwrite: true })
+          gsap.fromTo(text, { opacity: 0, x: dir * 90 }, { opacity: 1, x: 0, duration, stagger: instant ? 0 : 0.05, overwrite: true })
         } else {
           gsap.to([img, ...text], { opacity: 0, duration: k === current && !instant ? 0.2 : 0, overwrite: true })
         }
@@ -184,8 +204,9 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
         const tops = $$('[data-route-stop]').map((s) => $(`#${s.dataset.routeStop}`).getBoundingClientRect().top + y0 - vh / 2)
         at.rail = { x: rail.left + rail.width / 2, y: rail.top + 22, step: 44, scale: 0.56, tops }
       } else if (side?.height) {
-        at.rail = { x: side.left + side.width / 2, y: side.top, length: side.height, scale: 0.4 }
+        at.rail = { x: side.left + side.width / 2, y: side.top, length: side.height, scale: 0.32 }
       }
+      at.fill = $('[data-tour-fill]')
       at.tour = null
       if (section) {
         const box = section.getBoundingClientRect()
@@ -238,17 +259,32 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
           const p = clamp01((y - tour.top) / (tour.bottom - tour.top - vh)) * 6
           const i = Math.min(5, Math.floor(p))
           const step = i < 5 ? i + glide(p - i, 0.55, 1) : 5
+          if (at.fill) at.fill.style.transform = `scaleX(${step / 5})`
           const frame = Math.max(0, tour.top - y) + Math.min(0, tour.bottom - vh - y)
           px = mix(px, tour.x + step * tour.step, glide(on, 0.3, 1))
           py = Math.min(vh - 40, mix(py, tour.y + frame, glide(on, 0, 0.55)))
           lean *= 1 - glide(on, 0.2, 0.6)
           scale = mix(scale, 0.8, glide(on, 0, 1))
           turns += step * 2 - glide(enter, 0.3, 1) * 3 + glide(leave, 0, 0.7)
-        } else if (leave >= 0.7) turns += 8
+        } else {
+          if (at.fill) at.fill.style.transform = `scaleX(${leave >= 0.7 ? 1 : 0})`
+          if (leave >= 0.7) turns += 8
+        }
       }
       gsap.set(bean, { x: px, y: py, scale, visibility: 'visible' })
+      at.pos = { x: px, y: py }
       trip.turns = turns
       trip.lean = lean
+    }
+
+    // El grano se asoma hacia el cursor
+    if (hover) {
+      on(window, 'pointermove', (e) => {
+        if (!at.pos) return
+        trip.lookX = gsap.utils.clamp(-1, 1, (e.clientX - at.pos.x) / 500)
+        trip.lookY = gsap.utils.clamp(-1, 1, (e.clientY - at.pos.y) / 400)
+      })
+      cleanups.push(() => Object.assign(trip, { lookX: 0, lookY: 0 }))
     }
 
     measure()

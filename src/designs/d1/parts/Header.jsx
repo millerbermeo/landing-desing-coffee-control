@@ -28,7 +28,7 @@ export function SocialLinks({ className = '' }) {
             aria-label={label}
             className="d1-disc h-11 w-11 text-cafe-800"
           >
-            <Icon aria-hidden="true" className="h-[17px] w-[17px]" />
+            <Icon aria-hidden="true" className="h-[1.0625rem] w-[1.0625rem]" />
           </a>
         </li>
       ))}
@@ -122,10 +122,10 @@ function MobileMenu({ open, onClose }) {
       }`}
     >
       <div aria-hidden="true" className="d1-garland shrink-0" style={{ backgroundImage: bg(img.foliage) }} />
-      <div className="flex h-[68px] shrink-0 items-center justify-between px-6">
+      <div className="flex h-[4.25rem] shrink-0 items-center justify-between px-6">
         <Img asset={img.logo} alt="" className="h-12 w-auto" />
         <button ref={closeBtn} type="button" onClick={onClose} className="d1-btn d1-btn-line d1-btn-sm">
-          <X aria-hidden="true" size={18} />
+          <X aria-hidden="true" size="1.125rem" />
           Cerrar
         </button>
       </div>
@@ -141,30 +141,30 @@ function MobileMenu({ open, onClose }) {
               <NavItem
                 item={item}
                 onNavigate={onClose}
-                className="d1-display flex min-h-[64px] items-center justify-between text-[2rem] text-cafe-950 aria-[current=page]:text-cafe-600"
+                className="d1-display flex min-h-[4rem] items-center justify-between text-[2rem] text-cafe-950 aria-[current=page]:text-cafe-600"
               />
             </li>
           ))}
         </ul>
-        <LoginLink onNavigate={onClose} className="mt-7 w-full !min-h-[52px] !text-[1.0625rem]" />
+        <LoginLink onNavigate={onClose} className="mt-7 w-full !min-h-[3.25rem] !text-[1.0625rem]" />
       </nav>
 
       <div className="mt-auto px-6 pb-24 pt-10">
         <ul className="space-y-1 text-[1rem] font-semibold text-cafe-800">
           <li>
-            <a href={links.whatsapp} {...external} onClick={onClose} className="flex min-h-[44px] items-center gap-3">
-              <WhatsAppIcon aria-hidden="true" className="h-[18px] w-[18px] text-hoja-700" />
+            <a href={links.whatsapp} {...external} onClick={onClose} className="flex min-h-[2.75rem] items-center gap-3">
+              <WhatsAppIcon aria-hidden="true" className="h-[1.125rem] w-[1.125rem] text-hoja-700" />
               {topbar.supportLabel}
             </a>
           </li>
           <li>
-            <a href={contact.emailHref} onClick={onClose} className="flex min-h-[44px] items-center gap-3">
-              <Mail aria-hidden="true" size={18} className="text-cafe-600" />
+            <a href={contact.emailHref} onClick={onClose} className="flex min-h-[2.75rem] items-center gap-3">
+              <Mail aria-hidden="true" size="1.125rem" className="text-cafe-600" />
               {topbar.email}
             </a>
           </li>
-          <li className="flex min-h-[44px] items-center gap-3">
-            <Clock aria-hidden="true" size={18} className="text-cafe-600" />
+          <li className="flex min-h-[2.75rem] items-center gap-3">
+            <Clock aria-hidden="true" size="1.125rem" className="text-cafe-600" />
             {topbar.hours}
           </li>
         </ul>
@@ -184,7 +184,7 @@ function Progress() {
       <div data-track-fill className="d1-track-fill" />
       <div data-track-bean className="d1-track-bean">
         {RIPENESS.map((tone, i) => (
-          <CoffeeBeanIcon key={tone} data-ripe size={30} className={tone} style={{ opacity: i ? 0 : 1 }} />
+          <CoffeeBeanIcon key={tone} data-ripe size="1.875rem" className={tone} style={{ opacity: i ? 0 : 1 }} />
         ))}
       </div>
     </div>
@@ -216,18 +216,18 @@ export default function Header() {
         <Container>
           <ul className="flex h-10 items-center gap-7 text-[0.875rem] font-semibold">
             <li className="hidden items-center gap-2 lg:flex">
-              <Clock aria-hidden="true" size={15} className="text-pergamino-200" />
+              <Clock aria-hidden="true" size="0.9375rem" className="text-pergamino-200" />
               {topbar.hours}
             </li>
             <li>
               <a href={contact.emailHref} className="flex h-10 items-center gap-2">
-                <Mail aria-hidden="true" size={15} className="text-pergamino-200" />
+                <Mail aria-hidden="true" size="0.9375rem" className="text-pergamino-200" />
                 <span className="d1-ul">{topbar.email}</span>
               </a>
             </li>
             <li>
               <a href={links.whatsapp} {...external} className="flex h-10 items-center gap-2">
-                <WhatsAppIcon aria-hidden="true" className="h-[15px] w-[15px] text-pergamino-200" />
+                <WhatsAppIcon aria-hidden="true" className="h-[0.9375rem] w-[0.9375rem] text-pergamino-200" />
                 <span className="d1-ul">{topbar.supportLabel}</span>
               </a>
             </li>
@@ -241,7 +241,7 @@ export default function Header() {
                       aria-label={label}
                       className="grid h-10 w-10 place-items-center transition-transform duration-300 hover:-translate-y-0.5 hover:text-pergamino-200 active:scale-90"
                     >
-                      <Icon aria-hidden="true" className="h-[15px] w-[15px]" />
+                      <Icon aria-hidden="true" className="h-[0.9375rem] w-[0.9375rem]" />
                     </a>
                   </li>
                 ))}
@@ -253,21 +253,21 @@ export default function Header() {
 
       <ReferencePrices />
 
-      <header className="sticky top-0 z-50 bg-fondo-cosecha">
-        <Container className="flex h-[68px] items-center justify-between gap-6">
+      <header data-head className="d1-head sticky top-0 z-50">
+        <Container className="flex h-[4.25rem] items-center justify-between gap-6">
           <PageLink
             page="inicio"
             aria-label="Coffee Control, ir al inicio"
             className="shrink-0 transition-transform duration-300 hover:scale-[1.04] active:scale-95"
           >
-            <Img asset={img.logo} eager className="h-[50px] w-auto" />
+            <Img asset={img.logo} eager className="h-[3.125rem] w-auto" />
           </PageLink>
 
           <nav aria-label="Principal" className="hidden md:block">
-            <ul className="flex items-center gap-2 lg:gap-6">
+            <ul className="d1-nav flex items-center gap-1 lg:gap-2">
               {nav.map((item) => (
                 <li key={item.label}>
-                  <NavItem item={item} className="flex h-11 items-center px-3 text-[1.0625rem] font-bold text-cafe-900" />
+                  <NavItem item={item} className="d1-nav-link flex h-11 items-center rounded-full px-3 text-[1.0625rem] font-bold text-cafe-900 lg:px-5" />
                 </li>
               ))}
             </ul>
@@ -283,7 +283,7 @@ export default function Header() {
             onClick={() => setOpen(true)}
             className="d1-btn d1-btn-line d1-btn-sm md:!hidden"
           >
-            <Menu aria-hidden="true" size={18} />
+            <Menu aria-hidden="true" size="1.125rem" />
             Menú
           </button>
         </Container>

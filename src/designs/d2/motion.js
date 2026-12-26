@@ -11,6 +11,25 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
   if (mode === 'off') return undefined
   const full = mode === 'full'
 
+  // ── Galería lateral: la sección se alarga lo que sobresale la pista ────────
+  // Va primero para que todo lo de abajo calcule su sitio con el alto final.
+  const gallery = full ? $('[data-galeria]') : null
+  const track = gallery?.querySelector('[data-pista]')
+  const travel = () => {
+    const box = track.parentElement
+    return Math.max(0, track.scrollWidth - box.clientWidth + 2 * parseFloat(getComputedStyle(box).paddingLeft))
+  }
+  const stretch = () => {
+    gallery.style.height = `${window.innerHeight + travel()}px`
+  }
+  if (gallery) {
+    stretch()
+    ScrollTrigger.addEventListener('refreshInit', stretch)
+    const scrub = () => ({ trigger: gallery, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true })
+    gsap.to(track, { x: () => -travel(), ease: 'none', scrollTrigger: scrub() })
+    gsap.fromTo($('[data-pista-barra]'), { scaleX: 0.08 }, { scaleX: 1, ease: 'none', scrollTrigger: scrub() })
+  }
+
   // ── Entrada: lo que ya está a la vista espera a la cortina ─────────────────
   const inHero = (el) => el.closest('[data-hero-title], h1')
   const heroLines = $$('[data-line]').filter(inHero)
@@ -18,7 +37,7 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
   gsap.from($$('[data-hero-fade]'), { opacity: 0, y: 28, stagger: 0.09, delay: delay + 0.35 })
   gsap.from($('[data-head]').firstElementChild, { opacity: 0, y: -24, duration: 0.6, delay: delay + 0.2 })
 
-  // ── Grano de la portada: gira con el scroll y la luz sigue al cursor ───────
+  // ── Grano de la portada: gira y se tuesta con el scroll; la luz sigue al cursor
   const grain = $('[data-roast]')
   if (grain) {
     gsap.from(grain, { opacity: 0, scale: 0.86, duration: 1.4, ease: 'power3.out', delay })
@@ -33,6 +52,50 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
         roast.y = (e.clientY / window.innerHeight) * 2 - 1
       })
     }
+  }
+
+  // ── Botones magnéticos: se acercan un poco al cursor ───────────────────────
+  if (hover && full) {
+    $$('[data-iman]').forEach((el) => {
+      const x = gsap.quickTo(el, 'x', { duration: 0.5 })
+      const y = gsap.quickTo(el, 'y', { duration: 0.5 })
+      on(el, 'pointermove', (e) => {
+        const r = el.getBoundingClientRect()
+        x((e.clientX - r.left - r.width / 2) * 0.18)
+        y((e.clientY - r.top - r.height / 2) * 0.3)
+      })
+      on(el, 'pointerleave', () => {
+        x(0)
+        y(0)
+      })
+    })
+  }
+
+  // ── Barra de tueste ────────────────────────────────────────────────────────
+  gsap.fromTo($('[data-progress]'), { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } })
+
+  // ── Cifra de reportes: cuenta al entrar ────────────────────────────────────
+  const counters = $$('[data-count]').map((el) => {
+    const end = Number(el.dataset.count)
+    const state = { v: 0 }
+    gsap.to(state, {
+      v: end,
+      duration: 1.4,
+      ease: 'power2.out',
+      onUpdate: () => {
+        el.textContent = Math.round(state.v)
+      },
+      scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+    })
+    return () => {
+      el.textContent = end
+    }
+  })
+
+  // ── Video: crece hasta ocupar su ancho ─────────────────────────────────────
+  const zoom = $('[data-zoom]')
+  if (zoom && full) {
+    gsap.fromTo(zoom, { scale: 0.86 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: zoom, start: 'top bottom', end: 'center center', scrub: true } })
   }
 
   // ── Titulares: suben al entrar ─────────────────────────────────────────────
@@ -50,7 +113,7 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
   )
   // …y se deslizan hacia lados opuestos mientras cruzan la pantalla
   $$('[data-slide]').forEach((el) => {
-    const pace = Number(el.dataset.slide) * (full ? 5 : 2)
+    const pace = Number(el.dataset.slide) * (full ? 3.2 : 2)
     if (!pace) return
     const first = !!el.closest('[data-hero-title]')
     gsap.fromTo(
@@ -108,16 +171,12 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
     })
   }
 
-  // ── Precios ────────────────────────────────────────────────────────────────
-  const rows = $$('[data-row]')
-  if (rows[0]?.offsetParent) {
-    revealBatch(rows, { y: 24, stagger: 0.03, start: 'top 95%', clearProps: 'transform' })
-    gsap.from($$('[data-price]'), {
-      yPercent: 125,
-      stagger: 0.1,
-      ease: 'power4.out',
-      scrollTrigger: { trigger: rows[0].closest('table'), start: 'top 75%', once: true },
-    })
+  // ── Precios: las cifras suben y las barras se llenan ───────────────────────
+  const prices = $$('[data-price]').filter((el) => el.offsetParent)
+  if (prices.length) {
+    const table = prices[0].closest('table')
+    gsap.from(prices, { yPercent: 125, stagger: 0.1, ease: 'power4.out', scrollTrigger: { trigger: table, start: 'top 92%', once: true } })
+    gsap.from(table.querySelectorAll('[data-meter]'), { scaleX: 0, duration: 1.1, stagger: 0.12, scrollTrigger: { trigger: table, start: 'top 70%', once: true } })
   }
 
   // ── Teléfono: los dígitos entran y hacen una ola al pasar el cursor ────────
@@ -159,62 +218,13 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
     },
   })
 
-  if (hover && full) peek()
   return () => {
     delete head.dataset.away
     delete head.dataset.solid
-  }
-
-  // Foto del índice: sigue al cursor, se descubre con máscara y se inclina con
-  // la velocidad del movimiento.
-  function peek() {
-    const box = $('[data-peek]')
-    if (!box) return
-    const mask = $('[data-peek-mask]')
-    const inner = $('[data-peek-in]')
-    const pics = $$('[data-peek-img]')
-    const list = $('.d2-index')
-    gsap.set(mask, { yPercent: 100 })
-    gsap.set(inner, { yPercent: -100 })
-    gsap.set(box, { autoAlpha: 0 })
-    const x = gsap.quickTo(box, 'x', { duration: 0.6 })
-    const y = gsap.quickTo(box, 'y', { duration: 0.6 })
-    const tilt = gsap.quickTo(box, 'rotation', { duration: 0.5 })
-    // La foto nunca tapa la columna de texto.
-    const besideText = (e) => Math.min(e.clientX + 36, window.innerWidth * 0.65 - 314)
-    let current = -1
-    let shown = false
-
-    const move = (e) => {
-      x(besideText(e))
-      y(e.clientY - 145)
-      tilt(gsap.utils.clamp(-10, 10, e.movementX * 0.7))
+    counters.forEach((reset) => reset())
+    if (gallery) {
+      ScrollTrigger.removeEventListener('refreshInit', stretch)
+      gallery.style.height = ''
     }
-    const reveal = (open) => {
-      if (open === shown) return
-      shown = open
-      if (open) gsap.set(box, { autoAlpha: 1 })
-      gsap.to(mask, { yPercent: open ? 0 : 100, duration: 0.5, ease: 'power3.out', overwrite: true })
-      gsap.to(inner, { yPercent: open ? 0 : -100, duration: 0.5, ease: 'power3.out', overwrite: true })
-    }
-    on(list, 'pointerenter', (e) => {
-      gsap.set(box, { x: besideText(e), y: e.clientY - 145 })
-      x(besideText(e))
-      y(e.clientY - 145)
-    })
-    on(list, 'pointermove', move)
-    on(list, 'pointerover', (e) => {
-      const row = e.target.closest('[data-index]')
-      if (!row) return
-      const i = Number(row.dataset.index)
-      if (i !== current) {
-        current = i
-        pics.forEach((p, k) =>
-          gsap.to(p, { opacity: k === i ? 1 : 0, scale: k === i ? 1 : 0.8, duration: 0.35, overwrite: true }),
-        )
-      }
-      reveal(true)
-    })
-    on(list, 'pointerleave', () => reveal(false))
   }
 }

@@ -10,15 +10,18 @@ import Modules from './parts/Modules.jsx'
 import Panels from './parts/Panels.jsx'
 import Pricing from './parts/Pricing.jsx'
 import Sale from './parts/Sale.jsx'
-import { Button, Container, Num, Tick } from './parts/ui.jsx'
+import { Button, Container, Num, SectionHead } from './parts/ui.jsx'
 
 function Features() {
   return (
-    <section id="modulos" className="overflow-x-clip py-20 lg:py-32">
+    <section id="modulos" className="d6-sec overflow-x-clip">
       <Container>
-        <h2 data-rise className="d6-title max-w-[14em] text-[2.25rem] sm:text-[3.25rem]">
-          {features.titleTop} {features.titleBottom}
-        </h2>
+        <SectionHead
+          split
+          kicker="Seis módulos"
+          title={`${features.titleTop} ${features.titleBottom}`}
+          lead="El ingreso que se pesa en la bodega es el mismo que se liquida, se vende y queda en el historial."
+        />
         <Modules />
       </Container>
     </section>
@@ -27,11 +30,9 @@ function Features() {
 
 function Smart() {
   return (
-    <section id="inteligente" className="pb-20 lg:pb-32">
+    <section id="inteligente" className="d6-sec !pt-0">
       <Container>
-        <h2 data-rise className="d6-title text-[2.25rem] sm:text-[3.25rem]">
-          {smart.title}
-        </h2>
+        <SectionHead split kicker="Todo conectado" title={smart.title} lead="Cuatro frentes del negocio en un mismo lugar. Abre cada uno y mira desde qué plan lo tienes." />
         <Panels />
       </Container>
     </section>
@@ -40,13 +41,16 @@ function Smart() {
 
 function Film() {
   return (
-    <section id="video" className="py-20 lg:py-32">
+    <section id="video" className="d6-sec">
       <Container className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.45fr]">
         <div>
-          <h2 data-rise className="d6-title text-[2.25rem] sm:text-[3rem]">
+          <p data-reveal className="d6-kicker">
+            En video
+          </p>
+          <h2 data-rise className="d6-title d6-h2">
             {automate.title}
           </h2>
-          <p data-reveal className="mt-5 text-cafe-700">
+          <p data-reveal className="d6-lead mt-5">
             {automate.body}
           </p>
         </div>
@@ -54,11 +58,11 @@ function Film() {
           <VideoEmbed
             id={automate.youtubeId}
             title={automate.videoTitle}
-            className="aspect-video w-full overflow-hidden rounded-[24px] bg-cafe-950"
+            className="aspect-video w-full overflow-hidden rounded-[1.5rem] bg-cafe-950"
             overlayClassName="bg-cafe-950/10"
             playButton={
               <span className="d6-play grid h-20 w-20 place-items-center rounded-full bg-pergamino-400 text-cafe-950 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none lg:h-24 lg:w-24">
-                <Play aria-hidden="true" className="h-8 w-8 translate-x-[2px] fill-current" />
+                <Play aria-hidden="true" className="h-8 w-8 translate-x-[0.125rem] fill-current" />
               </span>
             }
           />
@@ -72,10 +76,10 @@ function Future() {
   const { prefix, value, label } = future.stat
   return (
     <section id="futuro" className="lg:px-6">
-      <div className="mx-auto max-w-[1560px] bg-pergamino-400 lg:rounded-[36px]">
+      <div className="mx-auto max-w-[97.5rem] d6-future bg-pergamino-400 lg:rounded-[2.25rem]">
         <Container className="grid items-center gap-x-10 gap-y-8 py-16 lg:grid-cols-[1fr_1.15fr] lg:py-20">
           <div>
-            <h2 data-rise className="d6-title text-[2.25rem] sm:text-[3rem]">
+            <h2 data-rise className="d6-title d6-h2">
               {future.title}
             </h2>
             <p data-reveal className="mt-5 text-cafe-950 lg:text-[1.0625rem]">
@@ -115,8 +119,8 @@ function CallUs() {
               </span>
             ))}
           </h2>
-          <a data-reveal href={contact.phoneHref} className="mt-8 inline-flex min-h-[48px] items-center gap-3 text-[1.375rem] font-semibold tabular-nums transition-colors hover:text-pergamino-400">
-            <Phone aria-hidden="true" size={22} />
+          <a data-reveal href={contact.phoneHref} className="mt-8 inline-flex min-h-[3rem] items-center gap-3 text-[1.375rem] font-semibold tabular-nums transition-colors hover:text-pergamino-400">
+            <Phone aria-hidden="true" size="1.375rem" />
             {contact.phoneDisplay}
           </a>
           <p data-reveal className="mt-1 text-claro-2">
@@ -124,10 +128,10 @@ function CallUs() {
           </p>
         </div>
         <div>
-          <div data-pop className="mx-auto -mb-4 w-[190px] lg:ml-0 lg:mr-auto lg:w-[210px]">
+          <div data-pop className="mx-auto -mb-4 w-[11.875rem] lg:ml-0 lg:mr-auto lg:w-[13.125rem]">
             <Img asset={img.mascotPhone} className="h-auto w-full" />
           </div>
-          <div className="relative -mx-5 bg-superficie-oscura p-6 pb-12 sm:mx-0 sm:rounded-t-[28px] sm:p-8 lg:pb-12">
+          <div className="relative -mx-5 bg-superficie-oscura p-6 pb-12 sm:mx-0 sm:rounded-t-[1.75rem] sm:p-8 lg:pb-12">
             <CallMe />
           </div>
         </div>

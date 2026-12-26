@@ -80,7 +80,7 @@ export const hero = {
   eyebrow: 'Transformamos tu empresa',
   title: '¿Para qué sirve Coffee Control?',
   body:
-    'Digitaliza los procesos operativos y administrativos de tu cooperativa o compraventa de café, y automatiza sus cálculos. Coffee Control genera una trazabilidad completa desde que el café ingresa hasta que se vende y se despacha. Olvida los registros manuales o en Excel, con nuestro sistema tendrás información precisa y organizada en tiempo real',
+    'Digitaliza los procesos operativos y administrativos de tu cooperativa o compraventa de café, y automatiza sus cálculos. Coffee Control genera una trazabilidad completa desde que el café ingresa hasta que se vende y se despacha. Olvida los registros manuales o en Excel, con nuestro sistema tendrás información precisa y organizada en tiempo real.',
   // Cifra grande del diseño 5. Resume la trazabilidad completa que cuenta el texto.
   stat: { value: 100, suffix: '%', label: 'trazable, del ingreso al despacho' },
   ctaPrimary: { label: 'Precios', section: 'precios' }, // baja a la sección de precios

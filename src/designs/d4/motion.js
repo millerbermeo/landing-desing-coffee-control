@@ -56,6 +56,29 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
     }
   })
 
+  // ── Planes: el medidor de funciones se llena al llegar ─────────────────────
+  $$('[data-meter]').forEach((el) =>
+    gsap.from(el, { scaleX: 0, transformOrigin: '0 50%', duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }),
+  )
+
+  // ── Cifras que cuentan ─────────────────────────────────────────────────────
+  $$('[data-count]').forEach((el) => {
+    const goal = Number(el.dataset.count)
+    const n = { v: 0 }
+    gsap.to(n, {
+      v: goal,
+      duration: 1.2,
+      ease: 'power2.out',
+      onUpdate: () => {
+        el.textContent = Math.round(n.v)
+      },
+      scrollTrigger: { trigger: el.closest('.d4-scene'), start: 'top 40%', once: true },
+    })
+    cleanups.push(() => {
+      el.textContent = goal
+    })
+  })
+
   const drift = $('[data-slide-x]')
   gsap.fromTo(drift, { x: 0 }, { x: () => window.innerWidth * -0.1, ease: 'none', scrollTrigger: { trigger: drift, scrub: true } })
   const caravan = $('[data-caravan]')
@@ -97,13 +120,16 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
     // Tramo útil de la escena, sin contar el momento en que la tapa la siguiente
     const span = (scene) => scene.offsetHeight - stageOf(scene).offsetHeight - (covered(scene) ? stageOf(scene).offsetHeight : 0)
     const covered = (scene) => !!scene.nextElementSibling?.classList.contains('d4-over')
+    // `lead`: la escena empieza a moverse mientras todavía está subiendo, para
+    // que no haya tramos de scroll sin que pase nada.
+    const lead = { cinema: '45%', wall: '60%' }
     const scrubbed = (scene) =>
       gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
           trigger: scene,
-          start: () => `top ${topBar()}`,
-          end: () => `+=${span(scene)}`,
+          start: () => `top ${lead[scene.dataset.pin] ?? `${topBar()}px`}`,
+          end: () => `top+=${span(scene)} ${topBar()}px`,
           scrub: 0.6,
           invalidateOnRefresh: true,
         },
@@ -159,27 +185,27 @@ export default function setup({ root, $, $$, mode, hover, delay, on }) {
       },
 
       cinema(tl) {
-        const open = { duration: 0.6, ease: 'power2.inOut' }
-        tl.to($('[data-curtain="left"]'), { xPercent: -130, skewX: 5, ...open }, 0.04)
-        tl.to($('[data-curtain="right"]'), { xPercent: 130, skewX: -5, ...open }, 0.04)
-        tl.from($('[data-screen]'), { scale: 0.55, z: -300, rotationX: 24, duration: 0.7, ease: 'power2.out' }, 0.08)
-        tl.from($('[data-cinema-copy]'), { x: -80, opacity: 0, duration: 0.2, ease: 'power2.out' }, 0.3)
-        tl.to({}, { duration: 0.15 })
+        const open = { duration: 0.62, ease: 'power2.inOut' }
+        tl.to($('[data-curtain="left"]'), { xPercent: -130, skewX: 5, ...open }, 0.14)
+        tl.to($('[data-curtain="right"]'), { xPercent: 130, skewX: -5, ...open }, 0.14)
+        tl.from($('[data-screen]'), { scale: 0.6, z: -300, rotationX: 24, duration: 0.64, ease: 'power2.out' }, 0.22)
+        tl.from($('[data-cinema-copy]'), { x: -80, opacity: 0, duration: 0.24, ease: 'power2.out' }, 0.56)
+        tl.to({}, { duration: 0.08 })
       },
 
       wall(tl) {
         const title = $('[data-wall-title]')
         const centre = () => (window.innerWidth - title.offsetWidth) / 2 - title.getBoundingClientRect().left + Number(gsap.getProperty(title, 'x'))
-        tl.fromTo(title, { x: centre, scale: 1.5 }, { x: 0, scale: 1, duration: 0.3, ease: 'power2.inOut' }, 0)
+        tl.fromTo(title, { x: centre, scale: 1.4 }, { x: 0, scale: 1, duration: 0.26, ease: 'power2.inOut' }, 0.04)
         $$('[data-photo]').forEach((photo, i) => {
           tl.from(
             photo,
             { z: 1000, x: i % 2 ? 260 : -260, y: i < 2 ? -160 : 160, rotationZ: i % 2 ? 16 : -16, duration: 0.24, ease: 'power2.in' },
-            0.2 + i * 0.16,
+            0.12 + i * 0.16,
           )
-          tl.from(photo, { opacity: 0, duration: 0.08 }, 0.2 + i * 0.16)
+          tl.from(photo, { opacity: 0, duration: 0.08 }, 0.12 + i * 0.16)
         })
-        tl.to({}, { duration: 0.12 })
+        tl.to({}, { duration: 0.08 })
       },
     }
 

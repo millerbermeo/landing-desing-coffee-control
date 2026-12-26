@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Pause, Play } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import { features, vitrina, whatsappWith } from '../../../data/content.js'
 import { img } from '../../../data/assets.js'
 import Img from '../../../shared/Img.jsx'
@@ -13,7 +13,7 @@ const { items } = features
 function Ask({ item }) {
   return (
     <a href={whatsappWith(copy.message(item.title))} {...external} className="d6-ask">
-      <WhatsAppIcon aria-hidden="true" className="h-[18px] w-[18px]" />
+      <WhatsAppIcon aria-hidden="true" className="h-[1.125rem] w-[1.125rem]" />
       {copy.ask}
       <span className="sr-only">: {item.title}</span>
     </a>
@@ -62,9 +62,15 @@ function Tour() {
     return () => io.disconnect()
   }, [])
 
+  const pick = (i) => {
+    setActive((i + items.length) % items.length)
+    setAuto(false)
+  }
+  const Current = MODULE_ICONS[items[active].key]
+
   return (
     <div ref={box} data-run={auto && seen} className="d6-tour mt-14 hidden gap-12 lg:grid lg:grid-cols-[1fr_1.2fr]">
-      <div className="flex min-h-[590px] flex-col">
+      <div className="flex min-h-[35rem] flex-col">
         <ul>
           {items.map((item, i) => {
             const Icon = MODULE_ICONS[item.key]
@@ -76,20 +82,19 @@ function Tour() {
                     type="button"
                     aria-expanded={on}
                     aria-controls={`d6-modulo-${item.key}`}
-                    onClick={() => {
-                      setActive(i)
-                      setAuto(false)
-                    }}
-                    className="flex h-[66px] w-full items-center gap-4 text-left text-[1.375rem] font-semibold tracking-[-0.02em]"
+                    onClick={() => pick(i)}
+                    className="flex h-[3.875rem] w-full items-center gap-4 text-left text-[1.375rem] font-semibold tracking-[-0.02em]"
                   >
-                    <Icon aria-hidden="true" size={22} strokeWidth={1.9} />
+                    <span aria-hidden="true" className="d6-stop-icon">
+                      <Icon size="1.1875rem" strokeWidth={2} />
+                    </span>
                     {item.title}
                   </button>
                 </h3>
                 <div id={`d6-modulo-${item.key}`} inert={!on} className="d6-fold">
                   <div className="overflow-hidden">
-                    <p className="max-w-[30rem] pl-[38px] text-cafe-700">{item.body}</p>
-                    <div className="pb-5 pl-[38px] pt-3">
+                    <p className="max-w-[30rem] pl-[3.25rem] text-cafe-700">{item.body}</p>
+                    <div className="pb-5 pl-[3.25rem] pt-3">
                       <Ask item={item} />
                     </div>
                   </div>
@@ -102,15 +107,32 @@ function Tour() {
           })}
         </ul>
         <button type="button" onClick={() => setAuto(!auto)} className="d6-tour-toggle mt-auto flex h-11 items-center gap-2 self-start text-[0.9375rem] text-cafe-700 hover:text-cafe-950">
-          {auto ? <Pause aria-hidden="true" size={16} /> : <Play aria-hidden="true" size={16} />}
+          {auto ? <Pause aria-hidden="true" size="1rem" /> : <Play aria-hidden="true" size="1rem" />}
           {auto ? copy.pause : copy.play}
         </button>
       </div>
-      <div className="relative overflow-hidden rounded-[28px] bg-pergamino-200">
+      <div data-glow className="d6-stage relative overflow-hidden rounded-[1.75rem] bg-pergamino-200">
+        <div className="d6-stage-bar">
+          <span className="flex items-center gap-2.5 font-semibold">
+            <Current aria-hidden="true" size="1.125rem" />
+            {items[active].title}
+          </span>
+          <span className="flex items-center gap-1">
+            <span aria-hidden="true" className="mr-2 text-[0.875rem] tabular-nums text-cafe-700">
+              {active + 1} de {items.length}
+            </span>
+            <button type="button" onClick={() => pick(active - 1)} aria-label="Módulo anterior">
+              <ChevronLeft aria-hidden="true" size="1.25rem" />
+            </button>
+            <button type="button" onClick={() => pick(active + 1)} aria-label="Módulo siguiente">
+              <ChevronRight aria-hidden="true" size="1.25rem" />
+            </button>
+          </span>
+        </div>
         {items.map((item, i) => (
           <div key={item.key} data-active={i === active} className="d6-scene absolute inset-0">
-            <Img asset={img.features[item.key]} className="d6-scene-photo absolute left-[8%] top-[10%] h-[56%] w-auto" />
-            <Card item={item} className="d6-scene-card absolute bottom-[8%] right-[6%] w-[320px]" />
+            <Img asset={img.features[item.key]} className="d6-scene-photo absolute left-[8%] top-[16%] h-[54%] w-auto" />
+            <Card item={item} className="d6-scene-card absolute bottom-[8%] right-[6%] w-[20rem]" />
           </div>
         ))}
       </div>
@@ -120,21 +142,58 @@ function Tour() {
 
 /** Móvil y tableta: las mismas fichas en un carrusel que se arrastra. */
 function Carousel() {
+  const list = useRef(null)
+  const [at, setAt] = useState({ i: 0, p: 0 })
+  const move = () => {
+    const el = list.current
+    const p = el.scrollLeft / Math.max(1, el.scrollWidth - el.clientWidth)
+    setAt({ i: Math.round(p * (items.length - 1)), p })
+  }
+  const go = (i) => {
+    const el = list.current
+    const card = el.children[Math.max(0, Math.min(items.length - 1, i))]
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    el.scrollTo({ left: card.offsetLeft - (el.clientWidth - card.offsetWidth) / 2, behavior })
+  }
   return (
-    <ul tabIndex={0} aria-label={features.titleTop} className="d6-carousel relative -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 lg:hidden">
-      {items.map((item) => (
-        <li key={item.key} className="flex w-[84%] max-w-[380px] shrink-0 snap-center flex-col overflow-hidden rounded-[24px] bg-cafe-50">
-          <div className="grid h-[230px] place-items-center bg-pergamino-200">
-            <Img asset={img.features[item.key]} className="h-[196px] w-auto" />
-          </div>
-          <div className="flex flex-1 flex-col p-6">
-            <h3 className="text-[1.5rem] font-semibold tracking-[-0.02em]">{item.title}</h3>
-            <p className="mb-4 mt-2 flex-1 text-cafe-700">{item.body}</p>
-            <Ask item={item} />
-          </div>
-        </li>
-      ))}
-    </ul>
+    <div className="lg:hidden">
+      <ul ref={list} onScroll={move} tabIndex={0} aria-label={features.titleTop} className="d6-carousel relative -mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8">
+        {items.map((item) => {
+          const Icon = MODULE_ICONS[item.key]
+          return (
+            <li key={item.key} className="flex w-[84%] max-w-[23.75rem] shrink-0 snap-center flex-col overflow-hidden rounded-[1.5rem] bg-cafe-50 ring-1 ring-inset ring-cafe-950/10">
+              <div className="d6-stage grid h-[14.375rem] place-items-center bg-pergamino-200">
+                <Img asset={img.features[item.key]} className="h-[12.25rem] w-auto" />
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <h3 className="flex items-center gap-3 text-[1.5rem] font-semibold tracking-[-0.02em]">
+                  <Icon aria-hidden="true" size="1.375rem" />
+                  {item.title}
+                </h3>
+                <p className="mb-4 mt-2 flex-1 text-cafe-700">{item.body}</p>
+                <Ask item={item} />
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+      <div className="mt-4 flex items-center gap-4">
+        <div aria-hidden="true" className="h-1 flex-1 overflow-hidden rounded-full bg-cafe-950/10">
+          <span className="block h-full rounded-full bg-cafe-900" style={{ width: `${100 / items.length}%`, transform: `translateX(${at.p * (items.length - 1) * 100}%)` }} />
+        </div>
+        <span aria-hidden="true" className="text-[0.875rem] tabular-nums text-cafe-700">
+          {at.i + 1} de {items.length}
+        </span>
+        <div className="flex gap-2">
+          <button type="button" onClick={() => go(at.i - 1)} disabled={at.i === 0} aria-label="Módulo anterior" className="d6-round">
+            <ChevronLeft aria-hidden="true" size="1.25rem" />
+          </button>
+          <button type="button" onClick={() => go(at.i + 1)} disabled={at.i === items.length - 1} aria-label="Módulo siguiente" className="d6-round">
+            <ChevronRight aria-hidden="true" size="1.25rem" />
+          </button>
+        </div>
+      </div>
+    </div>
   )
 }
 

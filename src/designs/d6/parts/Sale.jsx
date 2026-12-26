@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUp, Check, Clock, Equal } from 'lucide-react'
 import { vitrina } from '../../../data/content.js'
 import { gsap } from '../../../motion/engine.js'
 import { Beans, Sack, SackGap, Truck } from './drawings.jsx'
-import { Container, format } from './ui.jsx'
+import { Container, SectionHead, format } from './ui.jsx'
 
 const { blend, load, log, ...copy } = vitrina.sale
 
@@ -67,7 +67,7 @@ function Live({ value, decimals = 0 }) {
 
 function Piece({ title, aside, body, className = '', children }) {
   return (
-    <article data-reveal className={`d6-piece ${className}`}>
+    <article data-reveal data-glow className={`d6-piece ${className}`}>
       <div className="flex items-center justify-between gap-4">
         <h3 className="text-[1.5rem] font-semibold leading-tight tracking-[-0.02em]">{title}</h3>
         {aside}
@@ -126,7 +126,7 @@ function Blend({ scene, mix, onToggle, playing }) {
           </div>
         </div>
         <div className="d6-scale-pivot" style={{ transform: `translateX(${at(factor)}%)` }}>
-          <svg viewBox="0 0 60 44" width="52">
+          <svg viewBox="0 0 60 44" width="3.25rem">
             <path d="M25.5 4.5a5.5 5.5 0 0 1 9 0l21 31c2.5 3.7 0 8.5-4.5 8.5H9c-4.5 0-7-4.8-4.5-8.5Z" fill="currentColor" />
           </svg>
           <p>
@@ -163,7 +163,7 @@ function Blend({ scene, mix, onToggle, playing }) {
             <li key={lot.id} data-own={lot.own}>
               <Tag {...(lot.own ? {} : { type: 'button', 'aria-pressed': on, onClick: () => onToggle(lot) })} data-on={on} className="d6-lot-chip">
                 <span aria-hidden="true" className="d6-lot-check">
-                  <Check size={13} strokeWidth={3.4} />
+                  <Check size="0.8125rem" strokeWidth={3.4} />
                 </span>
                 <span className="font-semibold">
                   <span className="sr-only">Lote </span>
@@ -200,7 +200,7 @@ function Load({ scene, order, loaded, onLoad }) {
       body={load.body}
       aside={
         <p data-full={!left} className="d6-load-state">
-          <State aria-hidden="true" size={15} strokeWidth={2.6} />
+          <State aria-hidden="true" size="0.9375rem" strokeWidth={2.6} />
           {left ? load.pending : load.complete}
         </p>
       }
@@ -268,7 +268,7 @@ function Log() {
             <span>{log.before}</span>
             <Live value={before} />
           </p>
-          <Sign size={26} strokeWidth={2.4} className="d6-log-sign" data-sign={Math.sign(after - before)} />
+          <Sign size="1.625rem" strokeWidth={2.4} className="d6-log-sign" data-sign={Math.sign(after - before)} />
           <p className="d6-log-kg">
             <span>{log.after}</span>
             <Live value={after} /> <small>kg</small>
@@ -337,16 +337,9 @@ export default function Sale() {
   const order = sum(mix, (lot) => lot.kg)
 
   return (
-    <section id="despacho" className="overflow-x-clip pt-20 lg:pt-32">
+    <section id="despacho" className="d6-sec overflow-x-clip !pb-0">
       <Container>
-        <div className="grid items-end gap-x-14 gap-y-4 lg:grid-cols-[1.35fr_1fr]">
-          <h2 data-rise className="d6-title text-[2.25rem] sm:text-[3.25rem]">
-            {copy.title}
-          </h2>
-          <p data-reveal className="text-cafe-700 [text-wrap:pretty] lg:text-[1.0625rem]">
-            {copy.intro}
-          </p>
-        </div>
+        <SectionHead split kicker="Después del pago" title={copy.title} lead={copy.intro} />
         <div className="mt-10 grid gap-3 lg:mt-12 lg:grid-cols-[1.25fr_1fr] lg:gap-4">
           <Blend
             scene={drop.scene}

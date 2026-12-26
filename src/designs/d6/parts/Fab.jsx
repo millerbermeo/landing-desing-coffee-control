@@ -1,18 +1,11 @@
 import { useEffect, useState } from 'react'
-import { links, officeHours, vitrina, whatsappFab } from '../../../data/content.js'
+import { links, vitrina, whatsappFab } from '../../../data/content.js'
 import { WhatsAppIcon } from '../../../shared/icons.jsx'
-import { external } from './ui.jsx'
-
-// ¿Hay alguien atendiendo? Siempre con la hora de Colombia, no la del visitante.
-function isOpen(now = new Date()) {
-  const { days, from, to, timeZone } = officeHours
-  const local = new Date(now.toLocaleString('en-US', { timeZone }))
-  return days.includes(local.getDay()) && local.getHours() >= from && local.getHours() < to
-}
+import { external, isOpen } from './ui.jsx'
 
 /** Botón de WhatsApp. El rótulo sale al apuntar o enfocar. */
 export default function Fab() {
-  const [open, setOpen] = useState(isOpen)
+  const [open, setOpen] = useState(() => isOpen())
   useEffect(() => {
     const timer = setInterval(() => setOpen(isOpen()), 60_000)
     return () => clearInterval(timer)
@@ -24,9 +17,9 @@ export default function Fab() {
         <span className="block text-[0.875rem] text-cafe-600">{open ? vitrina.fab.open : vitrina.fab.closed}</span>
         <span className="block font-semibold">{vitrina.fab.cta}</span>
       </span>
-      <span className="relative grid h-[56px] w-[56px] place-items-center rounded-[18px] bg-wa text-wa-texto transition-colors lg:h-[60px] lg:w-[60px]">
+      <span className="relative grid h-[3.5rem] w-[3.5rem] place-items-center rounded-[1.125rem] bg-wa text-wa-texto transition-colors lg:h-[3.75rem] lg:w-[3.75rem]">
         <WhatsAppIcon aria-hidden="true" className="h-7 w-7" />
-        {open ? <span className="absolute -right-1 -top-1 h-4 w-4 rounded-full border-[3px] border-fondo-vitrina bg-hoja-500" /> : null}
+        {open ? <span className="absolute -right-1 -top-1 h-4 w-4 rounded-full border-[0.1875rem] border-fondo-vitrina bg-hoja-500" /> : null}
       </span>
     </a>
   )

@@ -1,5 +1,6 @@
-import { Clock, Mail, Phone } from 'lucide-react'
+import { ArrowUp, Clock, Mail, Phone } from 'lucide-react'
 import { PageLink } from '../../../app/AppContext.jsx'
+import { scrollToTarget } from '../../../motion/engine.js'
 import { brand, contact, links, loginLabel, nav, topbar } from '../../../data/content.js'
 import { img } from '../../../data/assets.js'
 import Img from '../../../shared/Img.jsx'
@@ -13,7 +14,7 @@ const WALK_ROWS = [
   { from: 600, to: 1140 },
 ]
 
-const rowLink = 'flex min-h-[44px] items-center gap-3'
+const rowLink = 'flex min-h-[2.75rem] items-center gap-3'
 
 /**
  * Pie de página. `band` pinta la franja de fique que lo separa del contenido
@@ -30,10 +31,14 @@ export default function Footer({ band = true }) {
           aria-label="Coffee Control, ir al inicio"
           className={`inline-block ${band ? '-mt-11 lg:-mt-14' : ''}`}
         >
-          <Img asset={img.logo} className="h-[88px] w-auto lg:h-28" />
+          <Img asset={img.logo} className="h-[5.5rem] w-auto lg:h-28" />
         </PageLink>
 
-        <div className="mt-8 grid gap-x-8 gap-y-10 lg:mt-10 lg:grid-cols-12">
+        <p data-rise className="d1-display mt-8 max-w-[18ch] text-balance text-[clamp(2.25rem,5vw,4.5rem)] text-cafe-950 lg:mt-10">
+          Del cafetal al despacho, <span className="d1-italic text-cafe-600">todo en orden.</span>
+        </p>
+
+        <div className="mt-8 grid gap-x-8 gap-y-10 border-t border-cafe-200 pt-8 lg:mt-10 lg:grid-cols-12 lg:pt-10">
           <div className="lg:col-span-6">
             <p className="d1-lead max-w-[34rem] text-[1.375rem] text-cafe-900 lg:text-[1.625rem]">{brand.description}</p>
             <SocialLinks className="mt-7" />
@@ -42,24 +47,24 @@ export default function Footer({ band = true }) {
           <ul className="text-[1.0625rem] font-semibold text-cafe-800 lg:col-span-4 lg:col-start-8">
             <li>
               <a href={contact.phoneHref} className={rowLink}>
-                <Phone aria-hidden="true" size={18} className="shrink-0 text-cafe-600" />
+                <Phone aria-hidden="true" size="1.125rem" className="shrink-0 text-cafe-600" />
                 <span className="d1-ul lining-nums">{contact.phoneDisplay}</span>
               </a>
             </li>
             <li>
               <a href={contact.emailHref} className={rowLink}>
-                <Mail aria-hidden="true" size={18} className="shrink-0 text-cafe-600" />
+                <Mail aria-hidden="true" size="1.125rem" className="shrink-0 text-cafe-600" />
                 <span className="d1-ul">{topbar.email}</span>
               </a>
             </li>
             <li>
               <a href={links.whatsapp} {...external} className={rowLink}>
-                <WhatsAppIcon aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-hoja-700" />
+                <WhatsAppIcon aria-hidden="true" className="h-[1.125rem] w-[1.125rem] shrink-0 text-hoja-700" />
                 <span className="d1-ul">{topbar.supportLabel}</span>
               </a>
             </li>
-            <li className="flex min-h-[44px] items-center gap-3">
-              <Clock aria-hidden="true" size={18} className="shrink-0 text-cafe-600" />
+            <li className="flex min-h-[2.75rem] items-center gap-3">
+              <Clock aria-hidden="true" size="1.125rem" className="shrink-0 text-cafe-600" />
               {topbar.hours}
             </li>
           </ul>
@@ -98,24 +103,30 @@ export default function Footer({ band = true }) {
               {nav.map((item) => (
                 <li key={item.label}>
                   {item.type === 'page' ? (
-                    <PageLink page={item.page} className="flex min-h-[44px] items-center px-3">
+                    <PageLink page={item.page} className="flex min-h-[2.75rem] items-center px-3">
                       <span className="d1-ul">{item.label}</span>
                     </PageLink>
                   ) : (
-                    <a href={item.href} {...external} className="flex min-h-[44px] items-center px-3">
+                    <a href={item.href} {...external} className="flex min-h-[2.75rem] items-center px-3">
                       <span className="d1-ul">{item.label}</span>
                     </a>
                   )}
                 </li>
               ))}
               <li>
-                <a href={links.login} {...external} className="flex min-h-[44px] items-center px-3">
+                <a href={links.login} {...external} className="flex min-h-[2.75rem] items-center px-3">
                   <span className="d1-ul">{loginLabel}</span>
                 </a>
               </li>
             </ul>
           </nav>
-          <p>{brand.copyright}</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <p>{brand.copyright}</p>
+            <button type="button" onClick={() => scrollToTarget(0)} className="d1-copy -ml-4 md:ml-0">
+              <ArrowUp aria-hidden="true" size="1rem" />
+              Volver arriba
+            </button>
+          </div>
         </div>
       </Container>
     </footer>

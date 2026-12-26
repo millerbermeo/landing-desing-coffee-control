@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+import { Check, Copy } from 'lucide-react'
 import { PageLink } from '../../../app/AppContext.jsx'
 import { WhatsAppIcon } from '../../../shared/icons.jsx'
 
@@ -5,7 +7,7 @@ export const external = { target: '_blank', rel: 'noopener noreferrer' }
 
 export function Container({ as: Tag = 'div', className = '', children, ...rest }) {
   return (
-    <Tag className={`mx-auto w-full max-w-[1560px] px-5 sm:px-8 lg:px-16 ${className}`} {...rest}>
+    <Tag className={`mx-auto w-full max-w-[97.5rem] px-5 sm:px-8 lg:px-16 ${className}`} {...rest}>
       {children}
     </Tag>
   )
@@ -48,7 +50,7 @@ export function Button({ tone = 'sun', page, section, href, wrapClassName = '', 
 export function WhatsAppButton({ children, ...rest }) {
   return (
     <Button tone="wa" {...rest}>
-      <WhatsAppIcon aria-hidden="true" className="h-[22px] w-[22px]" />
+      <WhatsAppIcon aria-hidden="true" className="h-[1.375rem] w-[1.375rem]" />
       {children}
     </Button>
   )
@@ -91,4 +93,25 @@ export function rows(text, n) {
     else out[out.length - 1] = cur ? `${cur} ${w}` : w
   })
   return out
+}
+
+/** Copia un dato al portapapeles y lo confirma en el mismo botón. */
+export function CopyButton({ value, what, className = '' }) {
+  const [done, setDone] = useState(false)
+
+  useEffect(() => {
+    if (!done) return undefined
+    const timer = setTimeout(() => setDone(false), 2200)
+    return () => clearTimeout(timer)
+  }, [done])
+
+  const copy = () => navigator.clipboard?.writeText(value).then(() => setDone(true), () => {})
+
+  return (
+    <button type="button" onClick={copy} className={`d4-copybtn d4-cap ${className}`} data-done={done ? '' : undefined}>
+      {done ? <Check aria-hidden="true" size="1.125rem" strokeWidth={3} /> : <Copy aria-hidden="true" size="1.125rem" strokeWidth={2.4} />}
+      <span aria-live="polite">{done ? 'Copiado' : 'Copiar'}</span>
+      <span className="sr-only"> {what}</span>
+    </button>
+  )
 }

@@ -111,16 +111,16 @@ export default function Header() {
   return (
     <>
       <header data-header data-open={open} className="d6-header sticky top-0 z-50">
-        <Container className="flex h-[72px] items-center justify-between gap-6 lg:h-[80px]">
+        <Container className="flex h-[4.5rem] items-center justify-between gap-6 lg:h-[5rem]">
           <PageLink page="inicio" aria-label="Coffee Control, ir al inicio" onClick={() => setOpen(false)}>
-            <Img asset={img.logo} eager className="h-[46px] w-auto lg:h-[52px]" />
+            <Img asset={img.logo} eager className="h-[2.875rem] w-auto lg:h-[3.25rem]" />
           </PageLink>
           <Nav page={page} />
           <div className="hidden items-center gap-4 lg:flex xl:gap-6">
             <a href={links.login} {...external} className="d6-link flex h-11 items-center whitespace-nowrap font-medium">
               {loginLabel}
             </a>
-            <Button tone="wa" href={links.whatsappVentas} className="!min-h-[46px] !px-5">
+            <Button tone="wa" href={links.whatsappVentas} className="!min-h-[2.875rem] !px-5">
               Contactar
             </Button>
           </div>
@@ -140,12 +140,12 @@ export default function Header() {
       </header>
 
       <div id={MENU_ID} inert={!open} data-open={open} data-lenis-prevent className="d6-sheet lg:hidden">
-        <Container className="flex min-h-full flex-col pb-24 pt-[96px]">
+        <Container className="flex min-h-full flex-col pb-24 pt-[6rem]">
           <nav aria-label="Menú principal">
             <ul>
               {MENU.map((item, i) => (
                 <li key={item.label} className="d6-sheet-item border-b border-cafe-950/10" style={{ '--i': i }}>
-                  <NavItem item={item} onClick={pick(item)} className="flex min-h-[60px] items-center text-[1.75rem] font-semibold tracking-[-0.03em]" />
+                  <NavItem item={item} onClick={pick(item)} className="flex min-h-[3.75rem] items-center text-[1.75rem] font-semibold tracking-[-0.03em]" />
                 </li>
               ))}
             </ul>
@@ -159,13 +159,13 @@ export default function Header() {
             </Button>
           </div>
           <p className="mt-8 text-cafe-700">
-            <a href={contact.phoneHref} className="flex min-h-[44px] items-center">
+            <a href={contact.phoneHref} className="flex min-h-[2.75rem] items-center">
               {contact.phoneDisplay}
             </a>
-            <a href={contact.emailHref} className="flex min-h-[44px] items-center">
+            <a href={contact.emailHref} className="flex min-h-[2.75rem] items-center">
               {topbar.email}
             </a>
-            <span className="flex min-h-[44px] items-center">{topbar.hours}</span>
+            <span className="flex min-h-[2.75rem] items-center">{topbar.hours}</span>
           </p>
         </Container>
       </div>

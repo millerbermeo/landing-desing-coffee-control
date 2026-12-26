@@ -21,7 +21,7 @@ export function SocialLinks({ className = '' }) {
     <ul className={`flex flex-wrap gap-x-6 gap-y-1 ${className}`}>
       {SOCIALS.map(({ label, href, Icon }) => (
         <li key={label}>
-          <a href={href} {...external} className="flex min-h-[44px] items-center gap-2.5 font-bold">
+          <a href={href} {...external} className="flex min-h-[2.75rem] items-center gap-2.5 font-bold">
             <Icon aria-hidden="true" className="h-4 w-4" />
             <Roll>{label}</Roll>
           </a>
@@ -35,7 +35,7 @@ export function SocialLinks({ className = '' }) {
 export function PriceTicker({ data = referencePrices }) {
   if (!data?.items?.length) return null
   return (
-    <aside aria-label={data.label} className="relative z-10 mt-[84px] border-y border-cafe-800 py-3 text-[0.9375rem]">
+    <aside aria-label={data.label} className="relative z-10 mt-[5.25rem] border-y border-cafe-800 py-3 text-[0.9375rem]">
       <Marquee duration={36}>
         <span className="mx-8 font-bold text-pergamino-200">{data.label}</span>
         {data.items.map((item) => (
@@ -88,23 +88,26 @@ function Menu({ open, onClose }) {
     >
       <div data-lenis-prevent className="d2-menu-in h-full overflow-y-auto bg-pergamino-200 text-cafe-950">
         <Container className="flex min-h-full flex-col pb-24 lg:pb-12">
-          <div className="flex h-[84px] shrink-0 items-center justify-between">
+          <div className="flex h-[5.25rem] shrink-0 items-center justify-between">
             <Img asset={img.logo} alt="" className="h-12 w-auto" />
-            <button ref={closeBtn} type="button" onClick={onClose} className="d2-btn d2-btn-ink !min-h-[46px] !px-5">
+            <button ref={closeBtn} type="button" onClick={onClose} className="d2-btn d2-btn-ink !min-h-[2.875rem] !px-5">
               <Roll>Cerrar</Roll>
             </button>
           </div>
           <div className="grid flex-1 items-end gap-x-14 gap-y-12 pt-8 lg:grid-cols-12">
             <nav aria-label="Menú principal" className="lg:col-span-8">
-              <ul>
+              <ul className="d2-menu-list">
                 {nav.map((item, i) => {
                   const inner = (
                     <span className="d2-menu-line" style={{ '--i': i }}>
+                      <span aria-hidden="true" className="mr-4 inline-block w-8 align-middle text-[0.875rem] font-bold tabular-nums tracking-normal lg:mr-8">
+                        0{i + 1}
+                      </span>
                       <Roll>{item.label}</Roll>
                     </span>
                   )
                   const cls =
-                    'd2-type block overflow-clip text-[clamp(2.5rem,min(8.4vw,13.5svh),8rem)] font-light !leading-[1.12] aria-[current=page]:font-extrabold'
+                    'd2-type block overflow-clip border-b border-cafe-950/20 py-1 text-[clamp(2.25rem,min(7.6vw,12svh),7.25rem)] font-light !leading-[1.12] aria-[current=page]:font-extrabold'
                   return (
                     <li key={item.label}>
                       {item.type === 'page' ? (
@@ -126,14 +129,14 @@ function Menu({ open, onClose }) {
                 <Img asset={img.mascotFace} alt="" className="h-7 w-auto" />
                 <Roll>{loginLabel}</Roll>
               </a>
-              <p className="flex min-h-[40px] items-center">{topbar.hours}</p>
+              <p className="flex min-h-[2.5rem] items-center">{topbar.hours}</p>
               <p>
-                <a href={contact.emailHref} className="flex min-h-[44px] items-center">
+                <a href={contact.emailHref} className="flex min-h-[2.75rem] items-center">
                   <span className="d2-ul">{topbar.email}</span>
                 </a>
               </p>
               <p>
-                <a href={links.whatsapp} {...external} className="flex min-h-[44px] items-center">
+                <a href={links.whatsapp} {...external} className="flex min-h-[2.75rem] items-center">
                   <span className="d2-ul">{topbar.supportLabel}</span>
                 </a>
               </p>
@@ -157,7 +160,7 @@ export default function Header() {
   return (
     <>
       <header data-head className="d2-head fixed inset-x-0 top-0 z-50">
-        <Container className="flex h-[84px] items-center justify-between gap-4">
+        <Container className="flex h-[5.25rem] items-center justify-between gap-4">
           <PageLink page="inicio" aria-label="Coffee Control, ir al inicio" className="shrink-0">
             <Img asset={img.logo} eager className="h-12 w-auto lg:h-14" />
           </PageLink>
@@ -165,7 +168,7 @@ export default function Header() {
             <a
               href={links.login}
               {...external}
-              className="d2-btn !hidden !min-h-[46px] !px-4 sm:!inline-flex bg-cafe-900 text-cafe-50"
+              className="d2-btn !hidden !min-h-[2.875rem] !px-4 sm:!inline-flex bg-cafe-900 text-cafe-50"
             >
               <Img asset={img.mascotFace} alt="" eager className="h-7 w-auto" />
               <Roll>{loginLabel}</Roll>
@@ -176,17 +179,19 @@ export default function Header() {
               aria-expanded={open}
               aria-controls={MENU_ID}
               onClick={() => setOpen(true)}
-              className="d2-btn d2-btn-sun !min-h-[46px] !px-5"
+              className="d2-btn d2-btn-sun !min-h-[2.875rem] !px-5"
             >
-              <span aria-hidden="true" className="grid gap-[5px]">
-                <i className="block h-[2px] w-5 bg-current" />
-                <i className="block h-[2px] w-3 bg-current" />
+              <span aria-hidden="true" className="grid gap-[0.3125rem]">
+                <i className="block h-[0.125rem] w-5 bg-current" />
+                <i className="block h-[0.125rem] w-3 bg-current" />
               </span>
               <Roll>Menú</Roll>
             </button>
           </div>
         </Container>
       </header>
+      {/* Cuánto llevas tostado: avanza con el scroll */}
+      <span aria-hidden="true" data-progress className="d2-progress" />
       <Menu open={open} onClose={close} />
     </>
   )

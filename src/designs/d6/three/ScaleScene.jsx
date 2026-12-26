@@ -104,9 +104,35 @@ function Load({ count, run, active, onRest }) {
 }
 
 // En pantallas angostas la báscula se encoge para caber entera, igual que el póster
-function Fit({ children }) {
+function Fit({ active, children }) {
   const aspect = useThree((s) => s.size.width / s.size.height)
-  return <group scale={Math.min(1, aspect / 2)}>{children}</group>
+  const invalidate = useThree((s) => s.invalidate)
+  const group = useRef(null)
+  const yaw = useRef(0)
+
+  // Con puntero fino la báscula gira un poco hacia donde está el cursor
+  useEffect(() => {
+    if (!active || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return undefined
+    const move = (e) => {
+      yaw.current = (e.clientX / window.innerWidth - 0.5) * 0.5
+      invalidate()
+    }
+    window.addEventListener('pointermove', move, { passive: true })
+    return () => window.removeEventListener('pointermove', move)
+  }, [active, invalidate])
+
+  useFrame(() => {
+    const left = yaw.current - group.current.rotation.y
+    if (Math.abs(left) < 0.001) return
+    group.current.rotation.y += left * 0.08
+    invalidate()
+  })
+
+  return (
+    <group ref={group} scale={Math.min(1, aspect / 2)}>
+      {children}
+    </group>
+  )
 }
 
 export default function ScaleScene({ count, active, ...props }) {
@@ -139,7 +165,7 @@ export default function ScaleScene({ count, active, ...props }) {
         shadow-bias={-0.0006}
         shadow-normalBias={0.03}
       />
-      <Fit>
+      <Fit active={active}>
         <group position={[0, -1.25, 0]}>
           <Load count={count} run={run} active={active} onRest={() => setStill(true)} />
           {/* Base fija: el plato baja sobre ella con el peso */}

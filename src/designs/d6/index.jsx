@@ -61,7 +61,7 @@ export default function Design({ page }) {
       <button
         type="button"
         onClick={() => document.getElementById(MAIN_ID)?.focus()}
-        className="fixed left-4 top-4 z-[90] -translate-y-[300%] rounded-[12px] bg-cafe-900 px-5 py-3 font-semibold text-claro focus:translate-y-0"
+        className="fixed left-4 top-4 z-[90] -translate-y-[300%] rounded-[0.75rem] bg-cafe-900 px-5 py-3 font-semibold text-claro focus:translate-y-0"
       >
         Saltar al contenido
       </button>

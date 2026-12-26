@@ -18,19 +18,19 @@ export default function Panels() {
             <Img asset={img.smart[item.key]} alt="" className="d6-pane-photo absolute inset-0 h-full w-full object-cover" />
             <span aria-hidden="true" className="d6-pane-shade absolute inset-0" />
             <h3 className="d6-pane-title">
-              <button type="button" aria-expanded={on} aria-controls={`d6-pane-${item.key}`} onClick={() => setOpen(i)} className="flex w-full items-center justify-between gap-4 text-left after:absolute after:inset-0">
+              <button type="button" aria-expanded={on} aria-controls={`d6-pane-${item.key}`} onClick={() => setOpen(i)} className="flex min-h-[2.75rem] w-full items-center justify-between gap-4 text-left after:absolute after:inset-0">
                 {item.title}
-                <Plus aria-hidden="true" size={22} className="d6-pane-plus shrink-0" />
+                <Plus aria-hidden="true" size="1.375rem" className="d6-pane-plus shrink-0" />
               </button>
             </h3>
             <div id={`d6-pane-${item.key}`} inert={!on} className="d6-pane-body">
               <p className="text-claro">{copy.body}</p>
               <ul className="mt-4">
                 {copy.rows.map((row) => (
-                  <li key={row} className="flex min-h-[42px] items-center gap-3 border-t border-claro/20 py-2 leading-snug">
+                  <li key={row} className="flex min-h-[2.625rem] items-center gap-3 border-t border-claro/20 py-2 leading-snug">
                     <Tick />
                     <span className="flex-1">{row}</span>
-                    <span className="shrink-0 text-[0.875rem] text-claro-2">Desde {pricing.plans[planIndex(row)].name}</span>
+                    <span className="d6-from">Desde {pricing.plans[planIndex(row)].name}</span>
                   </li>
                 ))}
               </ul>

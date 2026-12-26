@@ -11,6 +11,8 @@
 //   parts/Pricing.jsx  planes
 //   parts/Footer.jsx   pie de página
 //   parts/ui.jsx       capas, titulares estampados, botones, follaje
+//   parts/Reel.jsx     índice de escenas y riel del recorrido (parts/nav.js)
+//   three/             costal estampado y granos suspendidos
 // ─────────────────────────────────────────────────────────────────────────────
 import '@fontsource-variable/big-shoulders-stencil/standard.css'
 import '@fontsource-variable/archivo/standard.css'
@@ -45,7 +47,7 @@ export default function Design({ page }) {
         {page === 'contacto' ? <Contact /> : <Home />}
       </main>
       <Footer />
-      <BottomBar />
+      <BottomBar page={page === 'contacto' ? 'contacto' : 'inicio'} />
       <a
         href={whatsappFab.href}
         {...external}
